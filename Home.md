@@ -1,3 +1,3 @@
 Installation tips:
 
-* [MacOSX with Homebrew](OSX+Homebrew)
+* [[MacOSX with Homebrew|OSX+Homebrew]]
