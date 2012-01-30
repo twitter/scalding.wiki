@@ -1,1 +1,2 @@
-Welcome to the scalding wiki!
+Installation tips:
+* [MacOSX with Homebrew](OSX+Homebrew)
