@@ -1,3 +1,6 @@
-Installation tips:
+Scalding is a Scala library built on top of [Cascading](http://www.cascading.org/) that makes it easier to write map-reduce jobs, using a functional syntax inspired by normal Scala collections.
 
-* [[MacOSX with Homebrew|OSX+Homebrew]]
+## Documentation
+* [[Getting Started]]
+
+Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
