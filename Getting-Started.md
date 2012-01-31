@@ -125,9 +125,9 @@ See [[scald.rb]] for more information, including instructions on how to set up t
 
 ## Next Steps
 
-To learn more about Scalding, check out the following resources:
+You now know the basics of Scalding! To learn more, check out the following resources:
 
 * [tutorial/](https://github.com/twitter/scalding/tree/master/tutorial): this folder contains a tutorially series of runnable jobs.
-* [Code Snippets](https://github.com/twitter/scalding/blob/master/tutorial/CodeSnippets.md): also under that folder is a list of code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join, and so on).
+* [Code Snippets](https://github.com/twitter/scalding/blob/master/tutorial/CodeSnippets.md): also under that folder is a list of code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join).
 
 Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
