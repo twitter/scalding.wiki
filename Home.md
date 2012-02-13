@@ -4,5 +4,6 @@ Scalding is a Scala library built on top of [Cascading](http://www.cascading.org
 * [[Getting Started]]
 * [[Using scalding with other versions of scala]]
 * [[Scala and sbt for Homebrew users]]
+* [[External Tutorials]]
 
 Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
