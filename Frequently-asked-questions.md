@@ -1,0 +1,20 @@
+Feel free to add new questions and ping [@scalding](http://twitter.com/scalding) for an answer.
+
+# Running Scalding
+
+### Can Scalding be run on Amazon's Elastic MapReduce?
+Yes. See: [cascading-user discussion](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/5RfJa8n1JPo).  We would like to see someone prepare a patch for scald.rb to handle submission of scalding jobs to EMR.
+
+# Writing Jobs
+
+### How do I do windowed calculations (for example, moving average) in Scalding?
+You want to use GroupBuilder.scanLeft.  A scanLeft is like a foldLeft except that you output each intermediate value.  Both of these functions are in the scala.  [See stackoverflow for scanLeft examples](http://stackoverflow.com/questions/6799441/in-scala-how-do-i-keep-track-of-running-totals-without-using-var).  For the specific example of moving averages with scalding, [see the cascading-user group discussion](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/CTYOjlHs6xE)
+
+### How do a read a single reduced value from a pipe?
+You can't do that.  Instead you should use RichPipe.crossWithTiny to efficiently do a cartesian product of a small set of values to a larger set.  The small set might be a single output, from say pipe.groupAll { _.size }.  Alternatively, you might kick off a subsequent job in Job.next, and use Source.readAtSubmitter to read the value before you get going (or even in Job.next to see if you need to kick off the next job).
+[discussion on cascading-user](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/kjpohwyC03Y)
+
+# Contributing code
+
+### Do you accept pull requests?
+Yes! By requesting a pull, you are agreeing to license your code under the same license as Scalding.
