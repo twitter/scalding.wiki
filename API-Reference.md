@@ -1,14 +1,14 @@
 Scalding functions can be divided into three types:
 
 * <a href="#wiki-map-functions">**Map-like** functions</a>
-* **Grouping/Reducing** functions, defined in [GroupBuilder.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBuilder.scala)
-* **Joining** operations, defined in [JoinAlgorithms.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/JoinAlgorithms.scala)
+* <a href="#wiki-grouping-functions">**Grouping/Reducing** functions</a>
+* <a href="#wiki-join-functions">**Joining** operations</a>
 
-# <a name="map-functions" href="#wiki-map-functions">**Map-like** functions</a>
+## <a name="map-functions" href="#wiki-map-functions">**Map-like** functions</a>
 
 Map-like functions operate over individual rows in a pipe, usually transforming them in some way. They are defined in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala).
 
-<a name="filter" href="#wiki-filter">#</a> pipe.**filter**(*fields*){*function*}
+### <a name="filter" href="#wiki-filter">#</a> pipe.**filter**(*fields*){*function*}
 
 Filters out rows.
 
@@ -27,7 +27,7 @@ val fastAndTallBirds =
   }
 ```
 
-<a name="map" href="#wiki-map">#</a> pipe.**map**(*existingFields* -> *additionalFields*){*function*}
+### <a name="map" href="#wiki-map">#</a> pipe.**map**(*existingFields* -> *additionalFields*){*function*}
 
 Adds new fields that are transformations of existing ones.
 
@@ -49,7 +49,7 @@ val britishBirds =
   }
 ```
 
-<a name="project" href="#wiki-project">#</a> pipe.**project**(*fields*)
+### <a name="project" href="#wiki-project">#</a> pipe.**project**(*fields*)
 
 Remove all unspecified fields.
 
@@ -58,7 +58,7 @@ Remove all unspecified fields.
 val onlyKeepWorkInfo = people.project('jobTitle, 'salary)
 ```
 
-<a name="discard" href="#wiki-discard">#</a> pipe.**discard**(*fields*)
+### <a name="discard" href="#wiki-discard">#</a> pipe.**discard**(*fields*)
 
 Removes specified fields. `discard` is the opposite of `project`.
 
@@ -66,57 +66,55 @@ Removes specified fields. `discard` is the opposite of `project`.
 val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
-pack
---------
-We can pack multiple fields into a single object, by using Java reflection.
-For now this only works for objects that have a default constructor that
-takes no arguments.  The Java reflection only happens once for each field,
-so the performance should be very good.
+### <a name="pack" href="#wiki-pack">#</a> pipe.**pack**(*Class*)(*fields* -> *object*)
 
-For example suppose that you have a class called ```Person```, with
-fields ```age``` and ```height```, and setters ```setAge``` and ```setHeight```.
-Then you can do the following to populate those fields:
+You can pack multiple fields into a single object, by using Java reflection. For now this only works for objects that have a default constructor that takes no arguments. The Java reflection only happens once for each field, so the performance should be very good.
+
+For example suppose that you have a class called `Person`, with fields `age` and `height`, and setters `setAge` and `setHeight`. Then you can do the following to populate those fields:
 
 ```scala
 val people = data.pack[Person](('age, 'height) -> 'person)
 ```
 
-unpack
---------
-Conversely, we can unpack the contents of an object into multiple fields
+### <a name="unpack" href="#wiki-unpack">#</a> pipe.**unpack**(*Class*)(*object* -> *fields*)
+
+Conversely, you can unpack the contents of an object into multiple fields
 
 ```scala
 val data = people.unpack[Person]('person -> ('age, 'height))
 ```
 
-The default reflection based unpacker works for case classes, standard Thrift and Protobuf generated
+The default reflection-based unpacker works for case classes, as well as standard Thrift- and Protobuf-generated
 classes.
 
-Defining custom packers and unpackers
--------------------------------------
-If you want to use tuple packing and unpacking for objects that do not
-depend on Java reflection, then you need to implement the
-```TuplePacker``` and ```TupleUnpacker``` abstract classes and define
-implicit conversions in the context of your ```Job``` class
-[see
-TuplePacker.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
+### Defining custom packers and unpackers
+
+If you want to use tuple packing and unpacking for objects that do not depend on Java reflection, then you need to implement the `TuplePacker` and `TupleUnpacker` abstract classes and define implicit conversions in the context of your ```Job``` class
+[see TuplePacker.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
 for more.
 
-mapTo
+### <a name="mapTo" href="#wiki-mapTo">#</a> pipe.**mapTo**(*existingFields* -> *newFields*){*function*}
 ------
 
-MapTo is equivalent to mapping and then projecting (but is more efficient).
+MapTo is equivalent to mapping and then projecting to the new fields (but it is more efficient). Thus, the following two lines produce the same result:
+
+```scala
+pipe.mapTo(existingFields -> newFields){ ... }
+pipe.map(existingFields -> newFields){ ... }.project(newFields)
+```
+
+Here is an example:
 
 ```scala
 val savings =
-  items
-    .mapTo(('price, 'discountedPrice) -> 'savings) {
-      x : (Float, Float) =>
-      val (price, discountedPrice) = x
-      price - discountedPrice
-    }
+  items.mapTo(('price, 'discountedPrice) -> 'savings) {
+    x : (Float, Float) =>
+    val (price, discountedPrice) = x
+    price - discountedPrice
+  }
+```
 
-// Equivalent to...
+```scala
 val savingsSame =
   items
     .map(('price, 'discountedPrice) -> 'savings) {
@@ -127,9 +125,9 @@ val savingsSame =
     .project('savings)
 ```
 
-flatMap, flatMapTo
-----------------------
-flatMap to can be used as a filter and map together.  Your function maps each element to
+### <a name="flatMap" href="#wiki-flatMap">#</a> pipe.**flatMap**(*originalFields* -> *newFields*){*function*}
+
+flatMap to can be used as a filter and map together. Your function maps each element to
 a list, and then that list is flattened (thus flat-map).
 
 ```scala
@@ -139,33 +137,35 @@ val words =
       text : String =>
       text.split("\\s+").map { word : String => word }
     }
-
-// Same as above, but keep only the word column.
-val wordsOther =
-  books
-    .flatMapTo('text -> 'word) {
-      text : String =>
-      text.split("\\s+").map { word : String => word }
-    }
 ```
 
-limit
------
+### <a name="flatMapTo" href="#wiki-flatMapTo">#</a> pipe.**flatMapTo**(*originalFields* -> *newFields*){*function*}
 
-Only allows a fixed number of items to pass in a pipe.
+The `mapTo` analogue of `flatMap`.
 
 ```scala
-// Keep 100 rows.
+val words =
+  books.flatMapTo('text -> 'word) { 
+    text : String => 
+    text.split("\\s+").map { word : String => word } 
+  }
+```
+
+### <a name="limit" href="#wiki-limit">#</a> pipe.**limit**(*number*)
+
+Allows only a fixed number of items to pass in a pipe.
+
+```scala
 val oneHundredPeople = people.limit(100)
 ```
 
-unique
-------
+### <a name="unique" href="#wiki-unique">#</a> pipe.**unique**(*fields*)
+
+Keeps only unique rows based on a specified set of fields.
+
 This looks like a mapping function, but it actually requires a map-reduce pair so doing this during
 one of your groupBy operations (if you can structure your algorithm to simultaneously do so) will
 save work.
-
-Keep only unique rows.
 
 ```scala
 // Keep only the unique (firstName, lastName) pairs. All other fields are discarded.
