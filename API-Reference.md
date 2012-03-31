@@ -190,7 +190,7 @@ Most of these functions were inspired by the [scala.collection.Iterable](http://
 
 ### groupBy, groupAll
 
-<a name="groupBy" href="#wiki-groupBy">#</a> pipe.**groupBy**(*fields*){ group => ... }
+<a name="groupBy" href="#wiki-groupBy">#</a> pipe.**groupBy**(*fields*){ *group => ...* }
 
 Groups your pipe by the values in the specified set of fields, and then applies a set of operations to the group to create a new set of fields.
 
@@ -207,7 +207,7 @@ Group operations chain together.
 val demographics = people.groupBy('country, 'sex) { _.size.average('age) }
 ```
 
-<a name="groupAll" href="#wiki-groupAll">#</a> pipe.**groupAll**{ group => ... }
+<a name="groupAll" href="#wiki-groupAll">#</a> pipe.**groupAll**{ *group => ...* }
 
 Creates a single group consisting of the entire pipe.
 
@@ -288,7 +288,7 @@ expenses.groupBy('shoppingLocation) { _.sum('cost) }
 expenses.groupBy('shoppingLocation) { _.sum('cost -> 'totalCost) }
 ```
 
-<a name="count" href="#wiki-count">#</a> group.**count**(*field*)
+<a name="count" href="#wiki-count">#</a> group.**count**(*field*){*function*}
 
 Counts the number of rows in a group that satisfy some predicate.
 
