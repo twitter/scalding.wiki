@@ -1,21 +1,24 @@
-Scalding functions are broken into three sets:
+Scalding functions can be divided into three types:
 
-* **Map-like** functions, defined in [RichPipe.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala)
+* <a href="#wiki-map-functions">**Map-like** functions</a>
 * **Grouping/Reducing** functions, defined in [GroupBuilder.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBuilder.scala)
 * **Joining** operations, defined in [JoinAlgorithms.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/JoinAlgorithms.scala)
 
-# Map-like functions
+# <a name="map-functions" href="#wiki-map-functions">**Map-like** functions</a>
 
-Map-like functions operate over individual rows in a pipe, usually transforming them in some way.
+Map-like functions operate over individual rows in a pipe, usually transforming them in some way. They are defined in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala).
 
-<a name="filter" href="#wiki-filter">#</a> **filter**(*fields*){*function*}
+<a name="filter" href="#wiki-filter">#</a> pipe.**filter**(*fields*){*function*}
 
 Filters out rows.
 
 ```scala
-val birds = animals.filter('type) { type : String => type == "Flying" }
+val birds = animals.filter('type) { type : String => type == "bird" }
+```
 
-// We can also filter on multiple fields at once.
+You can also filter over multiple fields at once.
+
+```scala
 val fastAndTallBirds =
   birds.filter('speed, 'height) { 
     fields : (Float, Float) =>
@@ -24,48 +27,43 @@ val fastAndTallBirds =
   }
 ```
 
-<a name="map" href="#wiki-map">#</a> **map**(*existingFields* -> *additionalFields*){*function*}
+<a name="map" href="#wiki-map">#</a> pipe.**map**(*existingFields* -> *additionalFields*){*function*}
 
 Adds new fields that are transformations of existing ones.
 
 ```scala
-// In addition to the existing `speedInMiles` field, the `birdsWithSpeedInKim`
-// will also contain a `speedInKm` field (plus any other fields that `birds` 
-// already contained).
-val birdsWithSpeedInKm =
-  birds.map('speedInMiles -> 'speedInKm) { 
-    speedInMiles : Int =>
-    val kmPerMile = 1.60944
-    speed * kmPerMile
-  }
-
-// We can also map from and to multiple fields at once.
-val birdsWithManyMoreFields =
-  birds.map(('weightInLbs, 'heightInFt) -> ('weightInKg, 'heightInInches)) {
-    x : (Float, Float) =>
-    val (weightInLbs, heightInFt) = x
-    (0.454 * weightInLbs, 12 * heightInFt)
-  }
-
-// Notes:
-// Generally, the mapped-to columns get added to the pipe.
-// If the mapped-to columns are a subset of the mapped-from columns (meaning that they have the same name), then the original columns get replaced with the new columns.
-val foo = bar.map(('a, 'b, 'c) -> ('a, 'b)) { ... } // This works. The new a and b columns replace the old a and b columns.
-// However, if the mapped-to columns intersect, but are not a subset of the mapped-from columns, you get an error.
-val foo = bar.map(('a, 'b, 'c) -> ('a, 'd)) { ... } // Error!
+// In addition to the existing `speed` field, the new `fasterBirds`
+// pipe will contain a new `doubledSpeed` field (plus any other 
+// fields that `birds` already contained).
+val fasterBirds = birds.map('speed -> 'doubledSpeed) { speed : Int => speed * 2 }
 ```
 
-discard, project
---------------------
-
-Remove columns from your pipe.
+You can also map from and to multiple fields at once.
 
 ```scala
-// We can remove fields we don't care about.
-val forgetBirth = people.discard('birthplace, 'birthday)
+val britishBirds =
+  birds.map(('weightInLbs, 'heightInFt) -> ('weightInKg, 'heightInMeters)) {
+    x : (Float, Float) =>
+    val (weightInLbs, heightInFt) = x
+    (0.454 * weightInLbs, 0.305 * heightInFt)
+  }
+```
 
-// Discarding is the opposite of projecting.
-val keepOnlyWorkplace = people.project('jobTitle, 'salary)
+<a name="project" href="#wiki-project">#</a> pipe.**project**(*fields*)
+
+Remove all unspecified fields.
+
+```scala
+// The new pipe contains only two fields: `jobTitle` and `salary`.
+val onlyKeepWorkInfo = people.project('jobTitle, 'salary)
+```
+
+<a name="discard" href="#wiki-discard">#</a> pipe.**discard**(*fields*)
+
+Removes specified fields. `discard` is the opposite of `project`.
+
+```scala
+val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
 pack
