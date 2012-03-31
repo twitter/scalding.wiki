@@ -221,7 +221,7 @@ great care).
 val vocabSize = wordCounts.groupAll { _.size }
 ```
 
-`groupAll` is also useful if, immediately before outputting a pipe, you want to sort by certain columns.
+`groupAll` is also useful if you want to sort a pipe immediately before outputting it.
 
 ```scala
 val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
@@ -253,7 +253,7 @@ val demographics = people.groupBy('sex) { _.average('age) }
 val demographics = people.groupBy('sex) { _.average('age -> 'meanAge) }
 ```
 
-<a name="mkString" href="#wiki-mkString">#</a> group.**mkString**(*field*)
+<a name="mkString" href="#wiki-mkString">#</a> group.**mkString**(*field*, *joiner*)
 
 Turns a column in the group into a string. Again, the new field has the same name as the original field by default, but you can also pass in a new name.
 
@@ -265,7 +265,7 @@ wordCounts.groupBy('count) { _.mkString('word, ",") }
 wordCounts.groupBy('count) { _.mkString('word -> 'words, ",") }
 ```
 
-<a name="toList" href="#wiki-toList">#</a> group.**toList**(*field*)
+<a name="toList" href="#wiki-toList">#</a> group.**toList**(*Type*)(*field*)
 
 Turns a column in the group into a list. An idiosyncracy about this is that null items in the list are removed. It is equivalent to first filtering null items. Be careful about depending on this behavior as it may be changed before scalding 1.0.
 
