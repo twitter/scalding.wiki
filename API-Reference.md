@@ -1,33 +1,16 @@
 Scalding functions can be divided into three types:
 
 * <a href="#wiki-map-functions">**Map-like** functions</a>
-* <a href="#wiki-grouping-functions">**Grouping/Reducing** functions</a>
-* <a href="#wiki-join-functions">**Joining** operations</a>
+* <a href="#wiki-grouping-functions">**Grouping/reducing** functions</a>
+* <a href="#wiki-join-functions">**Join** operations</a>
 
-## <a name="map-functions" href="#wiki-map-functions">**Map-like** functions</a>
+## <a name="map-functions" href="#wiki-map-functions"> **Map-like** functions</a>
 
 Map-like functions operate over individual rows in a pipe, usually transforming them in some way. They are defined in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala).
 
-### <a name="filter" href="#wiki-filter">#</a> pipe.**filter**(*fields*){*function*}
+### map, flatMap
 
-Filters out rows.
-
-```scala
-val birds = animals.filter('type) { type : String => type == "bird" }
-```
-
-You can also filter over multiple fields at once.
-
-```scala
-val fastAndTallBirds =
-  birds.filter('speed, 'height) { 
-    fields : (Float, Float) =>
-    val (speed, height) = fields
-    (speed > 100) && (height > 100)
-  }
-```
-
-### <a name="map" href="#wiki-map">#</a> pipe.**map**(*existingFields* -> *additionalFields*){*function*}
+<a name="map" href="#wiki-map">#</a> pipe.**map**(*existingFields* -> *additionalFields*){*function*}
 
 Adds new fields that are transformations of existing ones.
 
@@ -49,7 +32,22 @@ val britishBirds =
   }
 ```
 
-### <a name="project" href="#wiki-project">#</a> pipe.**project**(*fields*)
+<a name="flatMap" href="#wiki-flatMap">#</a> pipe.**flatMap**(*originalFields* -> *newFields*){*function*}
+
+Maps each element to a list (or an `Option`), and then flattens that list.
+
+```scala
+val words =
+  books
+    .flatMap('text -> 'word) {
+      text : String =>
+      text.split("\\s+").map { word : String => word }
+    }
+```
+
+### project, discard
+
+<a name="project" href="#wiki-project">#</a> pipe.**project**(*fields*)
 
 Remove all unspecified fields.
 
@@ -58,7 +56,7 @@ Remove all unspecified fields.
 val onlyKeepWorkInfo = people.project('jobTitle, 'salary)
 ```
 
-### <a name="discard" href="#wiki-discard">#</a> pipe.**discard**(*fields*)
+<a name="discard" href="#wiki-discard">#</a> pipe.**discard**(*fields*)
 
 Removes specified fields. `discard` is the opposite of `project`.
 
@@ -66,35 +64,9 @@ Removes specified fields. `discard` is the opposite of `project`.
 val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
-### <a name="pack" href="#wiki-pack">#</a> pipe.**pack**(*Class*)(*fields* -> *object*)
+### mapTo, flatMapTo
 
-You can pack multiple fields into a single object, by using Java reflection. For now this only works for objects that have a default constructor that takes no arguments. The Java reflection only happens once for each field, so the performance should be very good.
-
-For example suppose that you have a class called `Person`, with fields `age` and `height`, and setters `setAge` and `setHeight`. Then you can do the following to populate those fields:
-
-```scala
-val people = data.pack[Person](('age, 'height) -> 'person)
-```
-
-### <a name="unpack" href="#wiki-unpack">#</a> pipe.**unpack**(*Class*)(*object* -> *fields*)
-
-Conversely, you can unpack the contents of an object into multiple fields
-
-```scala
-val data = people.unpack[Person]('person -> ('age, 'height))
-```
-
-The default reflection-based unpacker works for case classes, as well as standard Thrift- and Protobuf-generated
-classes.
-
-### Defining custom packers and unpackers
-
-If you want to use tuple packing and unpacking for objects that do not depend on Java reflection, then you need to implement the `TuplePacker` and `TupleUnpacker` abstract classes and define implicit conversions in the context of your ```Job``` class
-[see TuplePacker.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
-for more.
-
-### <a name="mapTo" href="#wiki-mapTo">#</a> pipe.**mapTo**(*existingFields* -> *newFields*){*function*}
-------
+<a name="mapTo" href="#wiki-mapTo">#</a> pipe.**mapTo**(*existingFields* -> *newFields*){*function*}
 
 MapTo is equivalent to mapping and then projecting to the new fields (but it is more efficient). Thus, the following two lines produce the same result:
 
@@ -103,7 +75,7 @@ pipe.mapTo(existingFields -> newFields){ ... }
 pipe.map(existingFields -> newFields){ ... }.project(newFields)
 ```
 
-Here is an example:
+Here is another example:
 
 ```scala
 val savings =
@@ -125,23 +97,9 @@ val savingsSame =
     .project('savings)
 ```
 
-### <a name="flatMap" href="#wiki-flatMap">#</a> pipe.**flatMap**(*originalFields* -> *newFields*){*function*}
+<a name="flatMapTo" href="#wiki-flatMapTo">#</a> pipe.**flatMapTo**(*originalFields* -> *newFields*){*function*}
 
-flatMap to can be used as a filter and map together. Your function maps each element to
-a list, and then that list is flattened (thus flat-map).
-
-```scala
-val words =
-  books
-    .flatMap('text -> 'word) {
-      text : String =>
-      text.split("\\s+").map { word : String => word }
-    }
-```
-
-### <a name="flatMapTo" href="#wiki-flatMapTo">#</a> pipe.**flatMapTo**(*originalFields* -> *newFields*){*function*}
-
-The `mapTo` analogue of `flatMap`.
+The `flatMap` analogue of `mapTo`.
 
 ```scala
 val words =
@@ -151,7 +109,30 @@ val words =
   }
 ```
 
-### <a name="limit" href="#wiki-limit">#</a> pipe.**limit**(*number*)
+### filter
+
+<a name="filter" href="#wiki-filter">#</a> pipe.**filter**(*fields*){*function*}
+
+Filters out rows.
+
+```scala
+val birds = animals.filter('type) { type : String => type == "bird" }
+```
+
+You can also filter over multiple fields at once.
+
+```scala
+val fastAndTallBirds =
+  birds.filter('speed, 'height) { 
+    fields : (Float, Float) =>
+    val (speed, height) = fields
+    (speed > 100) && (height > 100)
+  }
+```
+
+### limit
+
+<a name="limit" href="#wiki-limit">#</a> pipe.**limit**(*number*)
 
 Allows only a fixed number of items to pass in a pipe.
 
@@ -159,12 +140,14 @@ Allows only a fixed number of items to pass in a pipe.
 val oneHundredPeople = people.limit(100)
 ```
 
-### <a name="unique" href="#wiki-unique">#</a> pipe.**unique**(*fields*)
+### unique
+
+<a name="unique" href="#wiki-unique">#</a> pipe.**unique**(*fields*)
 
 Keeps only unique rows based on a specified set of fields.
 
-This looks like a mapping function, but it actually requires a map-reduce pair so doing this during
-one of your groupBy operations (if you can structure your algorithm to simultaneously do so) will
+This looks like a mapping function, but it actually requires a map-reduce pair, so doing this during
+one of your `groupBy` operations (if you can structure your algorithm to simultaneously do so) will
 save work.
 
 ```scala
@@ -172,127 +155,142 @@ save work.
 people.unique('firstName, 'lastName)
 ```
 
-Grouping/Reducing Functions
-=============================
-[see
-GroupBuilder.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBuilder.scala).
-Most of these functions were inspired from the [scala.collection.Iterable
-API](http://www.scala-lang.org/api/current/scala/collection/Iterable.html).
+### pack, unpack
 
-groupBy
---------
-Group your pipe by the values in a specified set of columns, and then apply a grouping function to the values in each group.
+<a name="pack" href="#wiki-pack">#</a> pipe.**pack**(*Type*)(*fields* -> *object*)
+
+You can pack multiple fields into a single object, by using Java reflection. For now this only works for objects that have a default constructor that takes no arguments. The Java reflection only happens once for each field, so the performance should be very good.
+
+For example suppose that you have a class called `Person`, with fields `age` and `height`, and setters `setAge` and `setHeight`. Then you can do the following to populate those fields:
 
 ```scala
-val wordCounts =
-  books
-    .flatMap('text -> 'word) {
-      text : String =>
-      text.split("\\s+").map { word : String => word }
-    }
-    .groupBy('word) {
-      // The size function takes the name of the new column.
-      // By default, if you don't pass in a new name, the new column is simply called 'size'.
-      // Here we call the new column 'count'.
-      _.size('count)
-    }
-    // We now have (word, count) columns in the pipe.
+val people = data.pack[Person](('age, 'height) -> 'person)
 ```
 
-Grouping functions include...
+<a name="unpack" href="#wiki-unpack">#</a> pipe.**unpack**(*Type*)(*object* -> *fields*)
 
-size
------
-Count the number of rows in this group
+Conversely, you can unpack the contents of an object into multiple fields
 
 ```scala
-wordCounts
-  .groupBy('word) {
-      // By default, if you don't pass in a new name, the new column is simply called 'size'.
-      // Here we call the new column 'count'.
-      _.size('count)
-    }
+val data = people.unpack[Person]('person -> ('age, 'height))
 ```
 
-average
--------
+The default reflection-based unpacker works for case classes as well as standard Thrift- and Protobuf-generated
+classes.
 
-Take the mean of a column.
+If you want to use tuple packing and unpacking for objects that do not depend on Java reflection, then you need to implement the `TuplePacker` and `TupleUnpacker` abstract classes and define implicit conversions in the context of your `Job` class.
+See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
+for more.
+
+## <a name="grouping-functions" href="#wiki-grouping-functions"> **Grouping/reducing** functions</a>
+
+Grouping/reducing functions operate over *groups* of rows in a pipe, and usually involve a reduce phase. They are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBulider.scala).
+
+Most of these functions were inspired by the [scala.collection.Iterable](http://www.scala-lang.org/api/current/scala/collection/Iterable.html) API.
+
+### groupBy, groupAll
+
+<a name="groupBy" href="#wiki-groupBy">#</a> pipe.**groupBy**(*fields*){ group => ... }
+
+Groups your pipe by the values in the specified set of fields, and then applies a set of operations to the group to create a new set of fields.
 
 ```scala
-// Find the mean age of boys vs. girls
-people
-    .groupBy('sex) {
-        // The new column is called 'meanAge'.
-        _.average('age -> 'meanAge)
-    }
+// Create a new pipe with (word, count) fields.
+val wordCounts = words.groupBy('word) { group => group.size }
 ```
 
-mkString
------------
-
-Turn a column in the group into a string.
+Group operations chain together.
 
 ```scala
-wordCounts
-  .groupBy('count) {
-    // Take all the words with this count, join them with a comma, and call the new column "words".
-    _.mkString('word -> 'words, ",")
-  }
+// Create a new pipe containing 
+// (country, sex, # of people in country of sex, mean age sliced by country and sex).
+val demographics = people.groupBy('country, 'sex) { _.size.average('age) }
 ```
 
-toList
--------
+<a name="groupAll" href="#wiki-groupAll">#</a> pipe.**groupAll**{ group => ... }
 
-Turn a column in the group into a list.  An idosyncracy about this is that null items in the list
-are removed.  It is equivalent to first filtering null items.  Be careful about depending on this
-behavior as it may be changed before scalding 1.0.
+Creates a single group consisting of the entire pipe.
+
+Think three times before using this function on Hadoop. This removes the ability to do any
+parallelism in the reducers. That said, accumulating a global variable may require it. Tip: if you
+need to bring this value to another pipe, try crossWithTiny (another function you should use with
+great care).
 
 ```scala
-wordCounts
-  .groupBy('count) {
-    // Take all the words with this count, join them into a list in a new column called "words".
-    _.toList[String]('word -> 'words)
-  }
+// vocabSize is now a pipe with a single entry, containing the total number of words in the vocabulary.
+val vocabSize = wordCounts.groupAll { _.size }
 ```
 
-sum
-----
-Sum over a column in the group.
+`groupAll` is also useful if, immediately before outputting a pipe, you want to sort by certain columns.
 
 ```scala
-expenses
-  .groupBy('shoppingLocation) {
-    // Sum over the 'cost' column, and rename the summed column to 'totalCost'.
-    _.sum('cost -> 'totalCost)
-  }
+val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
 ```
 
-reduce
--------
-We can also reduce over grouped columns. This is equivalent to the previous sum.
-The reduce function is required to be associative, so that the work can be done on the map side and not solely on the reduce side (like a combiner).
+### grouping operations
+
+<a name="size" href="#wiki-size">#</a> group.**size**(*name*)
+
+Counts the number of rows in this group. By default, the name of the new field is `size`, but you can pass in a new name as well.
 
 ```scala
-expenses
-  .groupBy('shoppingLocation) {
-    _.reduce('cost -> 'totalCost) {
-      (costSoFar : Double, cost : Double) => costSoFar + cost
-    }
-  }
+// The new `wordCounts` pipe contains "word" and "size" fields.
+val wordCounts = words.groupBy('word) { _.size }
+
+// Same, but calls the new field "count" instead of the default "size".
+val wordCounts = words.groupBy('word) { _.size('count) }
 ```
 
-foldLeft
------------
+<a name="average" href="#wiki-average">#</a> group.**average**(*field*)
 
-Like reduce, but all the work happens on the reduce side (so the fold function is not required to be
-associative, and can in fact output a type different from what it takes in).  Fold is the
-fundamental reduce function.
+Computes the mean over a field. By default, the new field has the same name as the original field, but you can pass in a new name as well.
 
+```scala
+// Find the mean age of boys vs. girls. The new pipe contains "sex" and "age" fields.
+val demographics = people.groupBy('sex) { _.average('age) }
 
-count
--------
-We can count the number of rows in a group that satisfy some predicate.
+// Same, but call the new field "meanAge".
+val demographics = people.groupBy('sex) { _.average('age -> 'meanAge) }
+```
+
+<a name="mkString" href="#wiki-mkString">#</a> group.**mkString**(*field*)
+
+Turns a column in the group into a string. Again, the new field has the same name as the original field by default, but you can also pass in a new name.
+
+```scala
+// Take all the words with a given count and join them with a comma.
+wordCounts.groupBy('count) { _.mkString('word, ",") }
+
+// Same, but call the new column "words".
+wordCounts.groupBy('count) { _.mkString('word -> 'words, ",") }
+```
+
+<a name="toList" href="#wiki-toList">#</a> group.**toList**(*field*)
+
+Turns a column in the group into a list. An idiosyncracy about this is that null items in the list are removed. It is equivalent to first filtering null items. Be careful about depending on this behavior as it may be changed before scalding 1.0.
+
+```scala
+// Take all the words with this count and join them into a list.
+wordCounts.groupBy('count) { _.toList[String]('word -> 'words) }
+
+// Same, but call the new column "words".
+wordCounts.groupBy('count) { _.toList[String]('word -> 'words) }
+```
+
+<a name="sum" href="#wiki-sum">#</a> group.**sum**(*field*)
+
+Sums over a column in the group.
+
+```scala
+expenses.groupBy('shoppingLocation) { _.sum('cost) }
+
+// Same, but call the summed column 'totalCost'.
+expenses.groupBy('shoppingLocation) { _.sum('cost -> 'totalCost) }
+```
+
+<a name="count" href="#wiki-count">#</a> group.**count**(*field*)
+
+Counts the number of rows in a group that satisfy some predicate.
 
 ```scala
 val usersWithImpressions =
@@ -300,21 +298,35 @@ val usersWithImpressions =
     .groupBy('user) { _.count('numImpressions) { x : Long => x > 0 } }
 ```
 
-pivot/unpivot
------------
-Pivot/Unpivot are equivalents to SQL/Excel functions that change the data from a row-based
-representation to column-based:
+### reduce, foldLeft
+
+<a name="reduce" href="#wiki-reduce">#</a> group.**reduce**(*field*){*function*}
+
+Applies a reduce function over grouped columns. The reduce function is required to be associative, so that the work can be done on the map side and not solely on the reduce side (like a combiner).
 
 ```scala
-pipe.groupBy('key) { _.pivot(('col, 'val)->('x,'y,'z)) }
+// This example is equivalent to using `sum`, but you can also supply other reduce functions.
+expenses.groupBy('shoppingLocation) {
+    _.reduce('cost -> 'totalCost) {
+      (costSoFar : Double, cost : Double) => costSoFar + cost
+    }
+  }
 ```
 
-or using unpivot, from column-based representation to a row-based
-(strictly speaking, unpivot is a map-like
-function which appears in RichPipe.scala and does not require a reduce-phase):
+<a name="foldLeft" href="#wiki-foldLeft">#</a> group.**foldLeft**(*field*){*function*}
+
+Like reduce, but all the work happens on the reduce side (so the fold function is not required to be associative, and can in fact output a type different from what it takes in). Fold is the fundamental reduce function.
+
+### pivot, unpivot
+
+Pivot and unpivot are similar to SQL and Excel functions that change data from a row-based representation to a column-based one (in the case of `pivot`) or vice-versa (in the case of `unpivot`).
+
+<a name="pivot" href="#wiki-pivot">#</a> group.**pivot**
+
+Converts data from a row-based representation to a column-based one.
 
 ```scala
-pipe.unpivot(('x,'y,'z)->('col,'val))
+pipe.groupBy('key) { _.pivot(('col, 'val) -> ('x, 'y,' z)) }
 ```
 
 In the first example, you need to have rows like:
@@ -332,61 +344,43 @@ and after the pivot you will have:
 4, null, null, 4
 ```
 
-When pivoting, you can provide an explicit default value instead of replacing missing rows with null
+When pivoting, you can provide an explicit default value instead of replacing missing rows with null:
 
 ```scala
-pipe.groupBy('key) {_.pivot(('col, 'val) -> ('x,'y,'z), 0.0) }
+pipe.groupBy('key) { _.pivot(('col, 'val) -> ('x, 'y, 'z), 0.0) }
 ```
 
-which will result in 
+This will result in:
 
 ```
 3, 1.2, 3.4, 0.0
 4, 0.0, 0.0, 4
 ```
 
-groupAll
----------
-There's also a groupAll function, which is useful if you want to (say) count the total number of rows in the pipe.
-Think three times before using this function on Hadoop.  This removes the ability to do any
-parallelism in the reducers.  That said, accumulating a global variable may require it.  Tip: if you
-need to bring this value to another pipe, try crossWithTiny (another function you should use with
-great care).
+<a name="unpivot" href="#wiki-unpivot">#</a> group.**unpivot**
+
+Converts data from a column-based representation to a row-based one. (Strictly speaking, `unpivot` is a map-like
+function which appears in RichPipe.scala and does not require a reduce-phase.)
 
 ```scala
-// vocabSize is now a pipe with a single entry, containing the total number of words in the vocabulary.
-val vocabSize =
-  wordCounts
-    .groupAll { _.size('vocabSize) }
+pipe.unpivot(('x, 'y, 'z) -> ('col,'val))
 ```
 
-It's also useful if, right before outputting a pipe, you want to sort by certain columns.
+## <a name="join-functions" href="#wiki-join-functions"> **Join** operations</a>
 
-```scala
-val sortedPeople =
-    people.groupAll {
-        // Sort by lastName, then by firstName.
-        _.sortBy('lastName, 'firstName)
-    }
-```
+Join operations merge two pipes on a specified set of keys, similar to SQL joins. They are defined in [`JoinAlgorithms.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/JoinAlgorithms.scala).
 
-Joining Functions
-========================
-
-Joins (see JoinAlgorithms.scala)
--------------
 All the expected joining modes are present: inner, outer, left, right.  Cascading implements these
 as CoGroup operations which are implemented in a single map-reduce job.  It is important to hint the
-relative sizes of your data.  There are three main joins: ```joinWithSmaller```,
-```joinWithLarger``` and ```joinWithTiny```.  ```joinWithTiny``` is a special join that does not
+relative sizes of your data.  There are three main joins: `joinWithSmaller`,
+`joinWithLarger` and `joinWithTiny`. `joinWithTiny` is a special join that does not
 move the left-hand side from from mappers to reducers.  Instead, all the right hand side is
 replicated to the nodes holding the left side.  joinWithTiny is appropriate when you know that 
-```Small < N * Big```, where ```N``` is the number of nodes in the job.
+`Small < N * Big`, where `N` is the number of nodes in the job.
 
 When in doubt, choose joinWithSmaller and optimize if that step seems to be taking a very long time.
 
-joinWithSmaller, joinWithLarger
--------------------------------
+### joinWithSmaller, joinWithLarger
 
 ```scala
 // people is a large pipe with a birth_city_id. We join it with the smaller cities pipe on id.
