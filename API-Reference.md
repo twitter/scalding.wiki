@@ -315,6 +315,16 @@ expenses.groupBy('shoppingLocation) {
 
 Like reduce, but all the work happens on the reduce side (so the fold function is not required to be associative, and can in fact output a type different from what it takes in). Fold is the fundamental reduce function.
 
+### take, sortWithTake
+
+<a name="take" href="#wiki-take">#</a> group.**take**(*number*)
+
+<a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.**sortWithTake**
+
+### reducers
+
+<a name="reducers" href="#wiki-reducers">#</a> group.**reducers**(*number*)
+
 ### pivot, unpivot
 
 Pivot and unpivot are similar to SQL and Excel functions that change data from a row-based representation to a column-based one (in the case of `pivot`) or vice-versa (in the case of `unpivot`).
