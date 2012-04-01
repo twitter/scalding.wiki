@@ -146,9 +146,7 @@ val oneHundredPeople = people.limit(100)
 
 Keeps only unique rows based on a specified set of fields.
 
-This looks like a mapping function, but it actually requires a map-reduce pair, so doing this during
-one of your `groupBy` operations (if you can structure your algorithm to simultaneously do so) will
-save work.
+This looks like a mapping function, but it actually requires a map-reduce pair, so doing this during one of your `groupBy` operations (if you can structure your algorithm to simultaneously do so) will save work.
 
 ```scala
 // Keep only the unique (firstName, lastName) pairs. All other fields are discarded.
@@ -184,9 +182,9 @@ for more.
 
 ## <a name="grouping-functions" href="#wiki-grouping-functions"> **Grouping/reducing** functions</a>
 
-Grouping/reducing functions operate over *groups* of rows in a pipe, and usually involve a reduce phase. They are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBulider.scala).
+Grouping/reducing functions operate over *groups* of rows in a pipe, often aggregating them in some way. They usually involve a reduce phase. These functions are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBulider.scala).
 
-Most of these functions were inspired by the [scala.collection.Iterable](http://www.scala-lang.org/api/current/scala/collection/Iterable.html) API.
+Most of these functions are inspired by the [scala.collection.Iterable](http://www.scala-lang.org/api/current/scala/collection/Iterable.html) API.
 
 ### groupBy, groupAll
 
@@ -213,7 +211,7 @@ Creates a single group consisting of the entire pipe.
 
 Think three times before using this function on Hadoop. This removes the ability to do any
 parallelism in the reducers. That said, accumulating a global variable may require it. Tip: if you
-need to bring this value to another pipe, try crossWithTiny (another function you should use with
+need to bring this value to another pipe, try `crossWithTiny` (another function you should use with
 great care).
 
 ```scala
@@ -227,7 +225,7 @@ val vocabSize = wordCounts.groupAll { _.size }
 val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
 ```
 
-### grouping operations
+### Group operations
 
 <a name="size" href="#wiki-size">#</a> group.**size**(*name*)
 
@@ -363,36 +361,83 @@ Converts data from a column-based representation to a row-based one. (Strictly s
 function which appears in RichPipe.scala and does not require a reduce-phase.)
 
 ```scala
-pipe.unpivot(('x, 'y, 'z) -> ('col,'val))
+group.unpivot(('x, 'y, 'z) -> ('col, 'val))
 ```
 
 ## <a name="join-functions" href="#wiki-join-functions"> **Join** operations</a>
 
 Join operations merge two pipes on a specified set of keys, similar to SQL joins. They are defined in [`JoinAlgorithms.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/JoinAlgorithms.scala).
 
-All the expected joining modes are present: inner, outer, left, right.  Cascading implements these
-as CoGroup operations which are implemented in a single map-reduce job.  It is important to hint the
-relative sizes of your data.  There are three main joins: `joinWithSmaller`,
-`joinWithLarger` and `joinWithTiny`. `joinWithTiny` is a special join that does not
-move the left-hand side from from mappers to reducers.  Instead, all the right hand side is
-replicated to the nodes holding the left side.  joinWithTiny is appropriate when you know that 
-`Small < N * Big`, where `N` is the number of nodes in the job.
+All the expected joining modes are present: inner, outer, left, and right. Cascading implements these as CoGroup operations which are implemented in a single map-reduce job.
 
-When in doubt, choose joinWithSmaller and optimize if that step seems to be taking a very long time.
+## joins
 
-### joinWithSmaller, joinWithLarger
+Since it is important to hint at the relative sizes of your data, Scalding provides three main types of joins:
+
+* `joinWithSmaller`
+* `joinWithLarger`
+* `joinWithTiny`: this is a special map-side join that does not move the left-hand side from from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side.
+
+When in doubt, choose `joinWithSmaller` and optimize if that step seems to be taking a very long time.
+
+<a name="joinWithSmaller" href="#wiki-joinWithSmaller">#</a> pipe1.**joinWithSmaller**(*fields*, *pipe2*)
+
+Joins two pipes on a specified set of fields. Use this when `pipe2` has fewer rows than `pipe1`.
 
 ```scala
-// people is a large pipe with a birth_city_id. We join it with the smaller cities pipe on id.
-val peopleWithBirthplaces = people.joinWithSmaller('birth_city_id -> 'id, cities)
-
-// Equivalent to...
-val peopleWithBirthplaces = cities.joinWithLarger('id -> 'birth_city_id, people)
-
-// Note that the two pipes can only have a field name in common is they are doing an inner join
-// on that field. For example, this is allowed:
-people.joinWithSmaller('ssn -> 'ssn, teachers)
-
-// But this would fail, ssn field of one of the pipes:
-people.joinWithSmaller('ssn -> 'ssn, teachers, joiner=new OuterJoin)
+// `people` is a large pipe with a "birthCityId" field. 
+// Join it against the smaller `cities` pipe, which contains an "id" field.
+val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
 ```
+
+<a name="joinWithLarger" href="#wiki-joinWithLarger">#</a> pipe1.**joinWithLarger**(*fields*, *pipe2*)
+
+Joins two pipes on a specified set of fields. Use this when `pipe2` has more rows than `pipe1`.
+
+```scala
+// `cities` is a small pipe with an "id" field. 
+// Join it against the larger `people` pipe, which contains a "birthCityId" field.
+val peopleWithBirthplaces = cites.joinWithLarger('id -> 'birthCityId, people)
+```
+
+<a name="joinWithTiny" href="#wiki-joinWithTiny">#</a> pipe1.**joinWithTiny**(*fields*, *pipe2*)
+
+Joins two pipes on a specified set of fields. As explained above, this is a special map-side join that does not move the left-hand side from from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side. `joinWithTiny` is appropriate when you know that `# of rows in bigger pipe < Nodes * # rows in smaller pipe`, where `Nodes` is the number of nodes in the job.
+
+```scala
+// Assume this is a small pipe containing at most couple thousand rows.
+val celebrities = ...
+
+// people is a large pipe with a birth_city_id. We join it with the smaller cities pipe on id.
+val celebrityBirthplaces = cities.joinWithTiny('id -> 'birthCityId, celebrities)
+```
+
+## join modes
+
+By default, all joins are inner joins. You can also specify that you want a **left join**, a **right join**, or an **outer join**.
+
+```scala
+people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new LeftJoin)
+people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new RightJoin)
+people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new OuterJoin)
+```
+
+Note that when performing an inner join, the left and right pipes are allowed to join on common field names.
+
+```scala
+// This is allowed. The resulting merged pipe will contain only a single "ssn" field.
+people.joinWithSmaller('ssn -> 'ssn, teachers)
+```
+
+However, joining on common field names is not allowed for the left joins, right joins, or outer joins (since it is useful to know whether a missing field value comes from the left pipe or the right pipe).
+
+```scala
+// This is not allowed.
+people.joinWithSmaller('ssn -> 'ssn, teachers, joiner = new OuterJoin)
+```
+
+## crossWithTiny
+
+<a name="crossWithTiny" href="#wiki-crossWithTiny">#</a> pipe1.**crossWithTiny**(*pipe2*)
+
+Performs the cross product of two pipes.
