@@ -326,7 +326,7 @@ Pivot and unpivot are similar to SQL and Excel functions that change data from a
 Converts data from a row-based representation to a column-based one.
 
 ```scala
-pipe.groupBy('key) { _.pivot(('col, 'val) -> ('x, 'y,' z)) }
+pipe.groupBy('key) { _.pivot(('col, 'val) -> ('x, 'y, 'z)) }
 ```
 
 In the first example, you need to have rows like:
