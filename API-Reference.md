@@ -296,6 +296,8 @@ val usersWithImpressions =
     .groupBy('user) { _.count('numImpressions) { x : Long => x > 0 } }
 ```
 
+<a name="sortBy" href="#wiki-sortBy">#</a> group.**sortBy**(*fields*)
+
 ### reduce, foldLeft
 
 <a name="reduce" href="#wiki-reduce">#</a> group.**reduce**(*field*){*function*}
