@@ -75,7 +75,7 @@ Our tuple stream now contains something like the following:
     this is a line    line
     ...
 
-See [these code snippets](https://github.com/twitter/scalding/blob/master/tutorial/CodeSnippets.md) for more examples of `flatMap` (including how to flat map from and to multiple fields), as well as examples of other functions you can apply to a tuple stream.
+See the [[API Reference]] for more examples of `flatMap` (including how to flat map from and to multiple fields), as well as examples of other functions you can apply to a tuple stream.
 
 ### groupBy
 
@@ -97,7 +97,7 @@ The tuple stream now looks like:
     this     1
     ...
 
-Again, see [these code snippets](https://github.com/twitter/scalding/blob/master/tutorial/CodeSnippets.md) for more examples of grouping functions.
+Again, see [[API Reference]] for more examples of grouping functions.
 
 ### write, Tsv
 
@@ -128,6 +128,6 @@ See [[scald.rb]] for more information, including instructions on how to set up t
 You now know the basics of Scalding! To learn more, check out the following resources:
 
 * [tutorial/](https://github.com/twitter/scalding/tree/master/tutorial): this folder contains a tutorially series of runnable jobs.
-* [Code Snippets](https://github.com/twitter/scalding/blob/master/tutorial/CodeSnippets.md): also under that folder is a list of code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join).
+* [[API Reference]]: includes code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join) and much more.
 
 Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
