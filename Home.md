@@ -3,6 +3,7 @@ Scalding is a Scala library built on top of [Cascading](http://www.cascading.org
 ## Documentation
 * ```sbt doc``` will build the scaladoc which you can open your web-browser in the target/2.8.1/api/ directory.
 * [[Getting Started]]
+* [[API Reference]]
 * [[External Tutorials]]
 * [[Frequently Asked Questions]]
 * [[Using Scalding with other versions of Scala]]
