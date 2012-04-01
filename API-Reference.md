@@ -167,7 +167,7 @@ val people = data.pack[Person](('age, 'height) -> 'person)
 
 <a name="unpack" href="#wiki-unpack">#</a> pipe.**unpack**(*Type*)(*object* -> *fields*)
 
-Conversely, you can unpack the contents of an object into multiple fields
+Conversely, you can unpack the contents of an object into multiple fields.
 
 ```scala
 val data = people.unpack[Person]('person -> ('age, 'height))
@@ -269,7 +269,7 @@ Turns a column in the group into a list. An idiosyncracy about this is that null
 
 ```scala
 // Take all the words with this count and join them into a list.
-wordCounts.groupBy('count) { _.toList[String]('word -> 'words) }
+wordCounts.groupBy('count) { _.toList[String]('word) }
 
 // Same, but call the new column "words".
 wordCounts.groupBy('count) { _.toList[String]('word -> 'words) }
