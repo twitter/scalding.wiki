@@ -408,7 +408,6 @@ Joins two pipes on a specified set of fields. As explained above, this is a spec
 // Assume this is a small pipe containing at most couple thousand rows.
 val celebrities = ...
 
-// people is a large pipe with a birth_city_id. We join it with the smaller cities pipe on id.
 val celebrityBirthplaces = cities.joinWithTiny('id -> 'birthCityId, celebrities)
 ```
 
@@ -425,7 +424,7 @@ people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new OuterJoin)
 Note that when performing an inner join, the left and right pipes are allowed to join on common field names.
 
 ```scala
-// This is allowed. The resulting merged pipe will contain only a single "ssn" field.
+// This is allowed. Only a single "ssn" field will be left in the resulting merged pipe.
 people.joinWithSmaller('ssn -> 'ssn, teachers)
 ```
 
