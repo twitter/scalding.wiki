@@ -8,5 +8,6 @@ Scalding is a Scala library built on top of [Cascading](http://www.cascading.org
 * [[Frequently Asked Questions]]
 * [[Using Scalding with other versions of Scala]]
 * [[Scala and sbt for Homebrew users]]
+* [[Rosetta Code]]
 
 Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
