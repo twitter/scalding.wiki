@@ -13,8 +13,8 @@ STORE word_counts INTO 'word_counts.tsv';
 
 ## Scalding
 ```scala
-TextLine("tweets.tsv")
-  .flatMap('line -> 'word) { line : String => line.split("\\s+") }
+Tsv("tweets.tsv", 'text)
+  .flatMap('text -> 'word) { line : String => line.split("\\s+") }
   .groupBy('word) { _.size }
   .write(Tsv("word_counts.tsv"))
 ```
