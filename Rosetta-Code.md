@@ -13,7 +13,7 @@ STORE word_counts INTO 'word_counts.tsv';
 ### Scalding
 ```scala
 Tsv("tweets.tsv", 'text)
-  .flatMap('text -> 'word) { line : String => line.split("\\s+") }
+  .flatMap('text -> 'word) { text : String => text.split("\\s+") }
   .groupBy('word) { _.size }
   .write(Tsv("word_counts.tsv"))
 ```
@@ -36,4 +36,27 @@ val Pattern = ".*hello.*";
 
 Tsv("tweets.tsv", 'text)
   .filter('text) { text : String => text.matches(Pattern) }
+```
+
+## Inverted Index
+
+The map function parses each document, and emits a sequence of <word, document ID> pairs. The reduce function accepts all pairs for a given word, sorts the corresponding document IDs and emits a <word, list(document ID)> pair. The set of all output pairs forms a simple inverted index. It is easy to augment this computation to keep track of word positions. (Example taken from [Google Code University](http://code.google.com/edu/parallel/mapreduce-tutorial.html#MRExamples).)
+
+### Pig
+
+### Scalding
+
+```scala
+val tweets = Tsv("tweets.tsv", ('tweetId, 'text))
+
+val wordToTweets =
+  tweets
+    .flatMap(('tweetId, 'text) -> ('word, 'tweetId)) { 
+      fields : (Long, String) => 
+      val (tweetId, text) = fields
+      text.split("\\s+").map { word => (word, tweetId) }
+    }
+
+val invertedIndex =
+  wordToTweets.groupBy('word) {  _.toList[Long]('tweetId -> 'tweetIds) }
 ```
