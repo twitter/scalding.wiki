@@ -1,3 +1,5 @@
+For runnable code, see the repository [here](https://github.com/echen/rosetta-scone).
+
 ## Word Count
 
 ### Pig
@@ -43,6 +45,13 @@ Tsv("tweets.tsv", 'text)
 The map function parses each document, and emits a sequence of <word, document ID> pairs. The reduce function accepts all pairs for a given word, sorts the corresponding document IDs and emits a <word, list(document ID)> pair. The set of all output pairs forms a simple inverted index. It is easy to augment this computation to keep track of word positions. (Example taken from [Google Code University](http://code.google.com/edu/parallel/mapreduce-tutorial.html#MRExamples).)
 
 ### Pig
+```pig
+tweets = LOAD 'tweets.tsv' AS (tweet_id:int, text:chararray);
+
+words = FOREACH tweets GENERATE tweet_id, FLATTEN(TOKENIZE(text)) AS word;
+word_groups = GROUP words BY word;
+inverted_index = FOREACH word_groups GENERATE group AS word, words.tweet_id;
+```
 
 ### Scalding
 
