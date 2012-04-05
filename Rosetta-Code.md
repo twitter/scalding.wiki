@@ -1,4 +1,5 @@
-For runnable code, see the repository [here](https://github.com/echen/rosetta-scone).
+A collection of MapReduce tasks translated (from Pig, Hive, MapReduce streaming, etc.) into Scalding.
+For fully runnable code, see the repository [here](https://github.com/echen/rosetta-scone).
 
 ## Word Count
 
