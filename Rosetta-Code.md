@@ -29,7 +29,7 @@ for line in sys.stdin:
     print word
 ```
 
-```hive
+```sql
 CREATE TABLE tweets (text STRING);
 LOAD DATA LOCAL INPATH 'tweets.tsv' OVERWRITE INTO TABLE tweets;
 
