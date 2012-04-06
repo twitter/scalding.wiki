@@ -9,10 +9,10 @@ For fully runnable code, see the repository [here](https://github.com/echen/rose
 (defmapcatop tokenize [text]
   (seq (.split text "\\s+")))
 
-(defn word-count [input]
-	(let [src (hfs-textline input)]
+(defn word-count [input-filename]
+	(let [input (hfs-textline input-filename)]
     (<- [?word ?count]
-        (src ?textline)
+        (input ?textline)
         (tokenize ?textline :> ?word)
         (c/count ?count))))  
 
