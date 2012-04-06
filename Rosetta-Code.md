@@ -3,6 +3,22 @@ For fully runnable code, see the repository [here](https://github.com/echen/rose
 
 ## Word Count
 
+### Cascalog
+
+```clojure
+(defmapcatop tokenize [text]
+  (seq (.split text "\\s+")))
+
+(defn word-count [input]
+	(let [src (hfs-textline input)]
+    (<- [?word ?count]
+        (src ?textline)
+        (tokenize ?textline :> ?word)
+        (c/count ?count))))  
+
+(?- (stdout) (word-count "tweets.tsv"))
+```
+
 ### Hive
 ```python
 # tokenizer.py
