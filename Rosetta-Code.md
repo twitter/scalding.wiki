@@ -4,6 +4,15 @@ For fully runnable code, see the repository [here](https://github.com/echen/rose
 ## Word Count
 
 ### Hive
+```python
+# tokenizer.py
+import sys
+
+for line in sys.stdin:
+  for word in line.split():
+    print word
+```
+
 ```hive
 CREATE TABLE tweets (text STRING);
 LOAD DATA LOCAL INPATH 'tweets.tsv' OVERWRITE INTO TABLE tweets;
