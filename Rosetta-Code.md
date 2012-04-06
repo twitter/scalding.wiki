@@ -10,7 +10,7 @@ For fully runnable code, see the repository [here](https://github.com/echen/rose
   (seq (.split text "\\s+")))
 
 (defn word-count [input-filename]
-	(let [input (hfs-textline input-filename)]
+  (let [input (hfs-textline input-filename)]
     (<- [?word ?count]
         (input ?textline)
         (tokenize ?textline :> ?word)
