@@ -3,6 +3,23 @@ For fully runnable code, see the repository [here](https://github.com/echen/rose
 
 ## Word Count
 
+### Hive
+```hive
+CREATE TABLE tweets (text STRING);
+LOAD DATA LOCAL INPATH 'tweets.tsv' OVERWRITE INTO TABLE tweets;
+
+SELECT
+	word, COUNT(*) AS count
+FROM
+	(
+		SELECT TRANSFORM(text) 
+			USING 'python tokenizer.py' 
+			AS word
+		FROM tweets
+	) t
+GROUP BY word;
+```
+
 ### Pig
 ```pig
 tweets = LOAD 'tweets.tsv' AS (text:chararray);
