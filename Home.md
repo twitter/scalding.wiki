@@ -1,9 +1,9 @@
-Scalding is a Scala library that makes it easy to write MapReduce jobs in Hadoop. It's similar to other MapReduce platforms like Pig and Hive, but Scalding offers a higher level of abstraction by leveraging the full power of Scala and the JVM.
+Scalding is a Scala library that makes it easy to write MapReduce jobs in Hadoop. It's similar to other MapReduce platforms like Pig and Hive, but offers a higher level of abstraction by leveraging the full power of Scala and the JVM.
 
 Scalding is built on top of [Cascading](http://www.cascading.org/), a Java library that abstracts away much of the complexity of Hadoop (such as the need to write raw `map` and `reduce` functions).
 
 ## Getting help
-* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). Scalding questions are very much welcome here as well.
+* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). We are using this Google Group for Scalding questions as well.
 * [@Scalding on Twitter](http://twitter.com/scalding)
 * [[Frequently Asked Questions]]
 
