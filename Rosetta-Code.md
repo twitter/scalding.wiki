@@ -47,7 +47,7 @@ end
   (seq (.split text "\\s+")))
 
 (defn word-count [input-filename]
-	(let [input (hfs-textline input-filename)]
+  (let [input (hfs-textline input-filename)]
     (<- [?word ?count]
         (input ?textline)
         (tokenize ?textline :> ?word)
