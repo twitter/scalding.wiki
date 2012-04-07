@@ -1,4 +1,6 @@
-Scalding is a Scala library built on top of [Cascading](http://www.cascading.org/) that makes it easier to write map-reduce jobs, using a functional syntax inspired by normal Scala collections.
+Scalding is a Scala library that makes it easy to write MapReduce jobs in Hadoop. It's similar to other MapReduce platforms like Pig and Hive, but offers a more powerful level of abstraction since it's written in pure Scala.
+
+Scalding is built on top of [Cascading](http://www.cascading.org/), a Java library that abstracts away much of the complexity of Hadoop (such as the need to write raw `map` and `reduce` functions).
 
 ## Documentation
 * ```sbt doc``` will build the scaladoc which you can open your web-browser in the target/2.8.1/api/ directory.
