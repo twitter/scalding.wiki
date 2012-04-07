@@ -38,24 +38,6 @@ def reducer
 end
 ```
 
-### Cascalog
-
-```clojure
-; Takes a single piece of text as input.
-; Outputs a tuple for each word in the text.
-(defmapcatop tokenize [text]
-  (seq (.split text "\\s+")))
-
-(defn word-count [input-filename]
-  (let [input (hfs-textline input-filename)]
-    (<- [?word ?count]
-        (input ?textline)
-        (tokenize ?textline :> ?word)
-        (c/count ?count))))
-
-(?- (stdout) (word-count "tweets.tsv"))
-```
-
 ### Hive
 ```python
 # tokenizer.py
@@ -88,6 +70,24 @@ word_counts = FOREACH word_groups GENERATE group AS word, COUNT(words) AS count;
 STORE word_counts INTO 'word_counts.tsv';
 ```
 
+### Cascalog
+
+```clojure
+; Takes a single piece of text as input.
+; Outputs a tuple for each word in the text.
+(defmapcatop tokenize [text]
+  (seq (.split text "\\s+")))
+
+(defn word-count [input-filename]
+  (let [input (hfs-textline input-filename)]
+    (<- [?word ?count]
+        (input ?textline)
+        (tokenize ?textline :> ?word)
+        (c/count ?count))))
+
+(?- (stdout) (word-count "tweets.tsv"))
+```
+
 ### Scalding
 ```scala
 Tsv("tweets.tsv", 'text)
@@ -98,12 +98,47 @@ Tsv("tweets.tsv", 'text)
 
 ## Distributed Grep
 
+### Hadoop Streaming (Ruby)
+```ruby
+PATTERN = /.*hello.*/
+
+# Emit words that match the pattern.
+def mapper
+  STDIN.each_line do |line|
+    puts line if line =~ PATTERN
+  end
+end
+
+# Identity reducer.
+def reducer
+  STDIN.each_line do |line|
+    puts line
+  end
+end
+```
+
 ### Pig
 ```pig
 %declare PATTERN '.*hello.*';
 
 tweets = LOAD 'tweets.tsv' AS (text:chararray);
 results = FILTER tweets BY (text MATCHES '$PATTERN');
+```
+
+### Cascalog
+```clojure
+(def pattern #".*hello.*")
+
+(deffilterop matches-pattern? [text pattern]
+  (re-matches pattern text))
+
+(defn distributed-grep [input-filename pattern]
+	(let [input (hfs-textline input-filename)]
+    (<- [?textline]
+        (input ?textline)
+        (matches-pattern? ?textline pattern))))
+
+(?- (stdout) (distributed-grep "tweets.tsv" pattern))
 ```
 
 ### Scalding
