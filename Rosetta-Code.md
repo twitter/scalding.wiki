@@ -100,8 +100,6 @@ Tsv("tweets.tsv", 'text)
 
 ## Distributed Grep
 
-The map function emits a line if it matches a given pattern. The reduce function is an identity function that just copies the supplied intermediate data to the output. (Example taken from [Google Code University](http://code.google.com/edu/parallel/mapreduce-tutorial.html#MRExamples).)
-
 ### Pig
 ```pig
 %declare PATTERN '.*hello.*';
@@ -119,8 +117,6 @@ Tsv("tweets.tsv", 'text)
 ```
 
 ## Inverted Index
-
-The map function parses each document, and emits a sequence of <word, document ID> pairs. The reduce function accepts all pairs for a given word, sorts the corresponding document IDs and emits a <word, list(document ID)> pair. The set of all output pairs forms a simple inverted index. It is easy to augment this computation to keep track of word positions. (Example taken from [Google Code University](http://code.google.com/edu/parallel/mapreduce-tutorial.html#MRExamples).)
 
 ### Pig
 ```pig
