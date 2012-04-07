@@ -1,15 +1,31 @@
-Scalding is a Scala library that makes it easy to write MapReduce jobs in Hadoop. It's similar to other MapReduce platforms like Pig and Hive, but offers a more powerful level of abstraction since it's written in pure Scala.
+Scalding is a Scala library that makes it easy to write MapReduce jobs in Hadoop. It's similar to other MapReduce platforms like Pig and Hive, but offers a higher level of abstraction since it leverages the full power of Scala and the JVM.
 
-Scalding is built on top of [Cascading](http://www.cascading.org/), a Java library that abstracts away much of the complexity of Hadoop (such as the need to write raw `map` and `reduce` functions).
+Scalding is built on top of [Cascading](http://www.cascading.org/), a Java library that abstracts away much of the complexity of Hadoop, such as the need to write raw `map` and `reduce` functions.
+
+## Getting help
+* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). Scalding questions are very much welcome here as well.
+* [@Scalding on Twitter](http://twitter.com/scalding)
+* [[Frequently Asked Questions]]
 
 ## Documentation
-* ```sbt doc``` will build the scaladoc which you can open your web-browser in the target/2.8.1/api/ directory.
+* Note: `sbt doc` will build scaladocs under the `target/2.8.1/api/` directory, which you can then open in your browser.
 * [[Getting Started]]
-* [[API Reference]]
-* [[External Tutorials]]
-* [[Frequently Asked Questions]]
+* [[API Reference]]. This also contains many example code snippets illustrating each Scalding function.
+* [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
+
+## Articles around the web
+* [Movie Recommendations and More in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
+* [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
+* [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)
+* [Why Hadoop MapReduce needs Scala](http://speakerdeck.com/u/agemooij/p/why-hadoop-mapreduce-needs-scala)
+* [How Twitter is doing its part to democratize big data](http://gigaom.com/cloud/how-twitter-is-doing-its-part-to-democratize-big-data/)
+
+## Other
 * [[Using Scalding with other versions of Scala]]
 * [[Scala and sbt for Homebrew users]]
-* [[Rosetta Code]]
 
-Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
+## Documentation Todo
+* [[scald.rb]]
+* [[Reading/Writing Source and Sink Taps]]
+* [[Scalding on Amazon Elastic MapReduce]]
+* [[Brief Introduction to Cascading]]
