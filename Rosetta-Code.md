@@ -133,7 +133,7 @@ results = FILTER tweets BY (text MATCHES '$PATTERN');
   (re-matches pattern text))
 
 (defn distributed-grep [input-filename pattern]
-	(let [input (hfs-textline input-filename)]
+  (let [input (hfs-textline input-filename)]
     (<- [?textline]
         (input ?textline)
         (matches-pattern? ?textline pattern))))
