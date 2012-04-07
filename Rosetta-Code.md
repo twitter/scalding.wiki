@@ -3,18 +3,55 @@ For fully runnable code, see the repository [here](https://github.com/echen/rose
 
 ## Word Count
 
+### Hadoop Streaming (Ruby)
+
+```ruby
+# Emit (word, count) pairs.
+def mapper
+  STDIN.each_line do |line|
+    line.split.each do |word|
+      puts [word, 1].join("\t")
+    end
+  end
+end
+
+# Aggregate all (word, count) pairs for a particular word.
+#
+# In Hadoop Streaming (unlike standard Hadoop), the reducer receives
+# rows from the mapper *one at a time*, though the rows are guaranteed
+# to be sorted by key (and every row associated to a particular key
+# will be sent to the same reducer).
+def reducer
+  curr_word = nil
+  curr_count = 0
+  STDIN.each_line do |line|
+    word, count = line.strip.split("\t")
+    if word != curr_word
+      puts [curr_word, curr_count].join("\t")
+      curr_word = word
+      curr_count = 0
+    end
+    curr_count += count.to_i
+  end
+  
+  puts [curr_word, curr_count].join("\t") unless curr_word.nil?
+end
+```
+
 ### Cascalog
 
 ```clojure
+; Takes a single piece of text as input.
+; Outputs a tuple for each word in the text.
 (defmapcatop tokenize [text]
   (seq (.split text "\\s+")))
 
 (defn word-count [input-filename]
-  (let [input (hfs-textline input-filename)]
+	(let [input (hfs-textline input-filename)]
     (<- [?word ?count]
         (input ?textline)
         (tokenize ?textline :> ?word)
-        (c/count ?count))))  
+        (c/count ?count))))
 
 (?- (stdout) (word-count "tweets.tsv"))
 ```
@@ -33,15 +70,13 @@ for line in sys.stdin:
 CREATE TABLE tweets (text STRING);
 LOAD DATA LOCAL INPATH 'tweets.tsv' OVERWRITE INTO TABLE tweets;
 
-SELECT
-	word, COUNT(*) AS count
-FROM
-	(
-		SELECT TRANSFORM(text) 
-			USING 'python tokenizer.py' 
-			AS word
-		FROM tweets
-	) t
+SELECT word, COUNT(*) AS count
+FROM (
+	SELECT TRANSFORM(text)
+		USING 'python tokenizer.py' 
+		AS word
+	FROM tweets
+) t
 GROUP BY word;
 ```
 
