@@ -1,1 +1,0 @@
-* [[Edwin Chen|http://twitter.com/edchedch]]'s excellent tutorial on using map-reduce and scalding for generating [[recommendations|http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/]]. 
