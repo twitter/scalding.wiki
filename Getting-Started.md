@@ -22,7 +22,6 @@ import com.twitter.scalding._
 
 class WordCountJob(args : Args) extends Job(args) {
   TextLine(args("input"))
-    .read
     .flatMap('line -> 'word) { line : String => line.split("\\\\s+") }
     .groupBy('word) { _.size }
     .write(Tsv(args("output")))
@@ -47,12 +46,9 @@ Let's take a closer look at the job.
 
 ```scala
 TextLine(args("input")) // args("input") contains a filename to read from
-  .read
 ```
 
 Another common source is a `Tsv` source that reads tab-delimited files. You can also create sources that read directly from LZO-compressed files on HDFS (possibly containing Protobuf- or Thrift-encoded objects!), or even database sources that read directly from a MySQL table.
-
-See [[Scalding Sources]] for more information.
 
 ### flatMap
 
@@ -60,12 +56,11 @@ See [[Scalding Sources]] for more information.
 
 ```scala
 TextLine(args("input"))
-  .read
   // flat map the "line" field to a new "word" field
   .flatMap('line -> 'word) { line : String => line.split("\\s+") }
 ```
 
-First, we specify the name of the field we want to flatMap over (`line`, in this case), as well as the name of the output field. We then pass in a function that describes how to flat map over these fields (here, we split each line into individual words).
+First, we specify the name of the field we want to flatMap over (`line`, in this case), as well as the name of the output field (`word`). We then pass in a function that describes how to flat map over these fields (here, we split each line into individual words).
 
 Our tuple stream now contains something like the following:
 
