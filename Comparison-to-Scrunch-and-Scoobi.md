@@ -1,4 +1,3 @@
-## Comparison to Scrunch/Scoobi
 Scalding comes with an executable tutorial set that does not require a Hadoop
 cluster.  If you're curious about Scalding, why not invest a bit of time and run the tutorial
 yourself and make your own judgement?
