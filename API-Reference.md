@@ -451,4 +451,4 @@ people.joinWithSmaller('ssn -> 'ssn, teachers, joiner = new OuterJoin)
 
 <a name="crossWithTiny" href="#wiki-crossWithTiny">#</a> pipe1.**crossWithTiny**(*pipe2*)
 
-Performs the cross product of two pipes.
+Performs the cross product of two pipes.  The right (pipe2) is replicated to all the nodes, and the left is not moved at all.  Therefore, the "tiny" part should be on the right.
