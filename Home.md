@@ -23,6 +23,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## Other
 * [[Using Scalding with other versions of Scala]]
 * [[Scala and sbt for Homebrew users]]
+* [[Comparison to Scrunch and Scoobi]]
 
 ## Documentation Todo
 * [[scald.rb]]
