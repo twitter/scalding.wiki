@@ -60,7 +60,7 @@ TextLine(args("input"))
   .flatMap('line -> 'word) { line : String => line.split("\\s+") }
 ```
 
-First, we specify the name of the field we want to flatMap over (`line`, in this case), as well as the name of the output field (`word`). We then pass in a function that describes how to flat map over these fields (here, we split each line into individual words).
+First, we specify the name of the field we want to flatMap over (`line`, in this case), as well as the name of the *additional* output field (`word`). We then pass in a function that describes how to flat map over these fields (here, we split each line into individual words).
 
 Our tuple stream now contains something like the following:
 
@@ -92,7 +92,7 @@ The tuple stream now looks like:
     this     1
     ...
 
-Again, see [[API Reference]] for more examples of grouping functions.
+Again, see the [[API Reference]] for more examples of grouping functions.
 
 ### write, Tsv
 
@@ -100,7 +100,6 @@ Finally, just as we read from a `TextLine` source, we can also output our comput
 
 ```scala
 TextLine(args("input"))
-  .read
   .flatMap('line -> 'word) { line : String => line.split("\\s+") }
   .groupBy('word) { _.size }
   .write(Tsv(args("output")))
@@ -122,7 +121,5 @@ See [[scald.rb]] for more information, including instructions on how to set up t
 
 You now know the basics of Scalding! To learn more, check out the following resources:
 
-* [tutorial/](https://github.com/twitter/scalding/tree/master/tutorial): this folder contains a tutorially series of runnable jobs.
+* [tutorial/](https://github.com/twitter/scalding/tree/master/tutorial): this folder contains an introductory series of runnable jobs.
 * [[API Reference]]: includes code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join) and much more.
-
-Follow [@Scalding](https://twitter.com/scalding) on Twitter for updates.
