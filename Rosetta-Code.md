@@ -78,14 +78,13 @@ STORE word_counts INTO 'word_counts.tsv';
 (defmapcatop tokenize [text]
   (seq (.split text "\\s+")))
 
-(defn word-count [input-filename]
-  (let [input (hfs-textline input-filename)]
-    (<- [?word ?count]
-        (input ?textline)
-        (tokenize ?textline :> ?word)
-        (c/count ?count))))
+(defn word-count [input]
+  (<- [?word ?count]
+      (input ?textline)
+      (tokenize ?textline :> ?word)
+      (c/count ?count)))
 
-(?- (stdout) (word-count "tweets.tsv"))
+(?- (stdout) (word-count (hfs-textline "tweets.tsv")))
 ```
 
 ### Scalding
@@ -132,13 +131,12 @@ results = FILTER tweets BY (text MATCHES '$PATTERN');
 (deffilterop matches-pattern? [text pattern]
   (re-matches pattern text))
 
-(defn distributed-grep [input-filename pattern]
-  (let [input (hfs-textline input-filename)]
-    (<- [?textline]
-        (input ?textline)
-        (matches-pattern? ?textline pattern))))
+(defn distributed-grep [input pattern]
+  (<- [?textline]
+      (input ?textline)
+      (matches-pattern? ?textline pattern)))
 
-(?- (stdout) (distributed-grep "tweets.tsv" pattern))
+(?- (stdout) (distributed-grep (hfs-textline "tweets.tsv") pattern))
 ```
 
 ### Scalding
