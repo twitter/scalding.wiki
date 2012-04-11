@@ -38,11 +38,7 @@ Maps each element to a list (or an `Option`), and then flattens that list.
 
 ```scala
 val words =
-  books
-    .flatMap('text -> 'word) {
-      text : String =>
-      text.split("\\s+").map { word : String => word }
-    }
+  books.flatMap('text -> 'word) { text : String => text.split("\\s+") }
 ```
 
 ### project, discard
