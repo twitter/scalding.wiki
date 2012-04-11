@@ -99,10 +99,7 @@ The `flatMap` analogue of `mapTo`.
 
 ```scala
 val words =
-  books.flatMapTo('text -> 'word) { 
-    text : String => 
-    text.split("\\s+").map { word : String => word } 
-  }
+  books.flatMapTo('text -> 'word) { text : String => text.split("\\s+") }
 ```
 
 ### filter
