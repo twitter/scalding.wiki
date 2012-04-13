@@ -14,6 +14,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
 
 ## Articles around the web
+* [Oscar's Scalding Talk at Foursquare SF](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk%20at%204sq%20SF.pdf)
 * [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
 * [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
 * [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)
