@@ -13,6 +13,9 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[API Reference]]. This also contains many example code snippets illustrating each Scalding function.
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
 
+## How-tos
+* [[Scalding with CDH3U2 in a Maven project]]
+
 ## Articles around the web
 * [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf). Slides from Oscar's talk at Foursquare SF.
 * [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
