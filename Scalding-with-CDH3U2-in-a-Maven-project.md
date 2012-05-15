@@ -19,23 +19,25 @@ To deploy a MapReduce job on any Hadoop cluster, since the different Hadoop vers
     cp filter {Set("janino-2.5.16.jar", "hadoop-core-0.20.2.jar" ) contains _.data.getName }
     }`
     (https://gist.github.com/238d74b081d9f2c6e5f1)
-3. sbt -29 update (-29 is a flag for SBT to build with Scala 2.9.1 libraries. Use if you intend to implement your code with this version of Scala)
-4. sbt -29 assembly (creates a scalding-assembly.0.5.3.jar)
-5. mvn install:install-file ..... (http://maven.apache.org/plugins/maven-install-plugin/usage.html) to install the created scalding-assembly.0.x.y.jar locally
-6. download Cloudera's hadoop-0.20.2-cdh3u2.tar.gz (or just download hadoop-core-cdh3u2.jar)
-6a. same as 5, install locally your cdh3u2 hadoop-core jar (of course, get it first, or embed Cloudera's parent pom)
-7. in your IDE, create a new project using this pom: https://gist.github.com/40f1838bbdd15cc25b21
-8. create the file src/assembly/job.xml and edit: https://gist.github.com/9c5e6f04da287667983a
-9. create your Scala class implementing Scalding's Job, i.e. "class SomethingCool(args: Args) extends Job(args)"
-10. mvn package
-11. the created jar would be placed under your project's target folder, named like: YOURPROJECT-0.0.1-SNAPSHOT-job.jar
-12. setup your hadoop conf files (most importantly, your core-site.xml file) and edit
-    <property>
+3. `sbt -29 update` (-29 is a flag for SBT to build with Scala 2.9.1 libraries. Use if you intend to implement your code with this version of Scala)
+4. `sbt -29 assembly` (creates scalding-assembly.0.5.3.jar)
+5. My own preference is to install self compiled jars in my local Maven repository. Therefore I use mvn install:install-file target (see http://maven.apache.org/plugins/maven-install-plugin/usage.html) to install the created scalding-assembly.0.5.3.jar locally. From hereon this jar's spec are groupId=com.twitter artifactId=scalding-assembly version=0.5.3.cdh3u2
+6. Download Cloudera's hadoop-0.20.2-cdh3u2.tar.gz 
+7. As in 5, install locally your hadoop-core-cdh3u2.jar, or alternatively you can embed Cloudera's parent pom in your project's pom (in the following steps) - they have instructions somewhere on their website)
+8. In your IDE, create a new Scala project using/based on this pom: https://gist.github.com/40f1838bbdd15cc25b21
+9. Create the file src/assembly/job.xml and edit: https://gist.github.com/9c5e6f04da287667983a
+10. Fun part ! - Create your Scala class implementing Scalding's Job  
+`class SomethingCool(args: Args) extends Job(args)`
+11. `mvn package` (creates a fat jar)
+12. The generated jar would be placed under your project's target folder, named like: YOURPROJECT-0.0.1-SNAPSHOT-job.jar
+13. Setup your Hadoop conf files (most importantly, your core-site.xml file) and edit
+    `<property>
     <name>fs.default.name</name>
     <value>hdfs://namenode.somethingcool.com:8020/</value>
-    </property>
-13. cd to your hadoop-0.20-cdh3u2 folder
-14. bin/hadoop jar YOURPROJECT-0.0.1-SNAPSHOT-job.jar com.twitter.scalding.Tool your.package.your.class --hdfs --input hdfs://namenode.somethingcool.com/user/hdfs/tmp/hello.txt --output hdfs://namenode.somethingcool.com/user/hdfs/tmp/hello_out.txt -libjars YOURPROJECT-0.0.1-SNAPSHOT-job.jar
+    </property>`
+14. CD to your hadoop-0.20-cdh3u2 folder
+15. `bin/hadoop jar YOURPROJECT-0.0.1-SNAPSHOT-job.jar com.twitter.scalding.Tool your.package.your.class --hdfs --input` `hdfs://namenode.somethingcool.com/user/hdfs/tmp/hello.txt --output hdfs://namenode.somethingcool.com/user/hdfs/tmp/hello_out.txt` 
+`-libjars YOURPROJECT-0.0.1-SNAPSHOT-job.jar`
 
 
 
