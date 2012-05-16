@@ -30,12 +30,12 @@ To deploy a MapReduce job on any Hadoop cluster, since the different Hadoop vers
 `class SomethingCool(args: Args) extends Job(args)`
 11. `mvn package` (creates a fat jar)
 12. The generated jar would be placed under your project's target folder, named like: YOURPROJECT-0.0.1-SNAPSHOT-job.jar
-13. Setup your Hadoop conf files (most importantly, your core-site.xml file) and edit
+13. CD to your hadoop-0.20-cdh3u2 folder
+14. Setup your Hadoop configuration files (most importantly, your conf/core-site.xml file) and edit
     `<property>
     <name>fs.default.name</name>
     <value>hdfs://namenode.somethingcool.com:8020/</value>
-    </property>`
-14. CD to your hadoop-0.20-cdh3u2 folder
+    </property>` 
 15. `bin/hadoop jar YOURPROJECT-0.0.1-SNAPSHOT-job.jar com.twitter.scalding.Tool your.package.your.class --hdfs --input` `hdfs://namenode.somethingcool.com/user/hdfs/tmp/hello.txt --output hdfs://namenode.somethingcool.com/user/hdfs/tmp/hello_out.txt` 
 `-libjars YOURPROJECT-0.0.1-SNAPSHOT-job.jar`
 
