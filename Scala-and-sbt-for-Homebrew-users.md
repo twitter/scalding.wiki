@@ -1,5 +1,5 @@
 For Mac users who use [Homebrew](http://mxcl.github.com/homebrew/), this will get their Scala and sbt versions right:
 
     git checkout 0e16b9d /usr/local/Library/Formula/scala.rb
-    sbt install scala
-    sbt install sbt
+    brew install scala
+    brew install sbt
