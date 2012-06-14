@@ -19,9 +19,11 @@ def map[U](f : T => U) : TypedPipe[U]
 Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]``` via ```f : T => U```
 
 ```scala
+case class Bird(name : String, winLb : Float, hinFt : Float, color : String)
+val birds : TypedPipe[Bird] = getBirdPipe
 val britishBirds =
-  birds.map { x : (Float, Float) =>
-    val (weightInLbs, heightInFt) = x
+  birds.map { bird =>
+    val (weightInLbs, heightInFt) = (bird.winLb, bird.hinFt)
     (0.454 * weightInLbs, 0.305 * heightInFt)
   }
 ```
@@ -36,7 +38,9 @@ Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]```
 by applying ```f : T => Iterable[U]``` followed by flattening.
 
 ```scala
-val words = books.flatMap { text : String => text.split("\s+") }
+case class Book(title : String, author : String, text : String)
+val books : TypedPipe[Book] = getBooks
+val words = books.flatMap { _.text.split("\s+") }
 ```
 
 ### filter
@@ -48,10 +52,10 @@ def filter( f : T => Boolean) : TypedPipe[T]
 Filters out rows.
 
 ```scala
-val birds = animals.filter { type : String => type == "bird" }
+case class Animal(name : String, type : String)
+val animals : TypedPipe[Animal] = getAnimals
+val birds = animals.filter { _.type == "bird" }
 ```
-
-## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
 
