@@ -80,6 +80,7 @@ Special case of ```groupBy``` that can be called on ```TypedPipe[(K,V)]```. Uses
 ```K``` as the grouping key.
 
 <a id="groupAll">groupAll (send everything to one reducer)</a>
+
 ```scala
 def groupAll : Grouped[Unit,T]
 ```
