@@ -68,15 +68,23 @@ These are all methods on ```TypedPipe[T]```
 def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
 ```
 
+Call ```g : T => K``` on a ```TypedPipe[K]``` to create a ```Grouped[K,T]```.
+Subsequent aggregation methods use ```K``` as the type of the grouping key.
+
 <a id="group">group (implicit grouping)</a>
 ```scala
 def group[K,V](implicit ev : =:=[T,(K,V)], ord : Ordering[K]) : Grouped[K,V]
 ```
 
+Special case of ```groupBy``` that can be called on ```TypedPipe[(K,V)]```. Uses
+```K``` as the grouping key.
+
 <a id="groupAll">groupAll (send everything to one reducer)</a>
 ```scala
 def groupAll : Grouped[Unit,T]
 ```
+
+Uses ```Unit``` as the grouping key. Useful to send all tuples to 1 reducer.
 
 ### Joining/CoGrouping
 
