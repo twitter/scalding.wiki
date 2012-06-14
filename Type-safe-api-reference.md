@@ -9,18 +9,34 @@ Methods:
 * [Interoperating between Fields API and Type-safe API](#fieldsinterop)
 
 ## <a id="mapfn">**Map-like** functions</a>
-In ```TypedPipe[T]```:
+
+### map
+
+Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]``` via ```f : T => U```
 
 ```scala
-def flatMap[U](f : T => Iterable[U]) : TypedPipe[U] 
+val britishBirds =
+  birds.map { x : (Float, Float) =>
+    val (weightInLbs, heightInFt) = x
+    (0.454 * weightInLbs, 0.305 * heightInFt)
+  }
 ```
 
-```scala
-  def map[U](f : T => U) : TypedPipe[U]
-```
+### flatMap
+
+Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]``` 
+by applying ```f : T => Iterable[U]``` followed by flattening.
 
 ```scala
-  def filter( f : T => Boolean) : TypedPipe[T]
+val words = books.flatMap { text : String => text.split("\s+") }
+```
+
+### filter
+
+Filters out rows.
+
+```scala
+val birds = animals.filter { type : String => type == "bird" }
 ```
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
