@@ -76,8 +76,7 @@ Subsequent aggregation methods use ```K``` as the type of the grouping key.
 def group[K,V](implicit ev : =:=[T,(K,V)], ord : Ordering[K]) : Grouped[K,V]
 ```
 
-Special case of ```groupBy``` that can be called on ```TypedPipe[(K,V)]```. Uses
-```K``` as the grouping key.
+Special case of ```groupBy``` that can be called on ```TypedPipe[(K,V)]```. Uses ```K``` as the grouping key.
 
 <a id="groupAll">groupAll (send everything to one reducer)</a>
 
