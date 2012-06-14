@@ -10,7 +10,8 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## Documentation
 * Note: `sbt doc` will build scaladocs under the `target/2.8.1/api/` directory, which you can then open in your browser.
 * [[Getting Started]]
-* [[API Reference]]. This also contains many example code snippets illustrating each Scalding function.
+* [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.  This also contains many example code snippets illustrating each Scalding function.
+* [[Type-safe API Reference]] (experimental).
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
 
 ## How-tos
