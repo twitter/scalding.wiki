@@ -53,8 +53,62 @@ val birds = animals.filter { type : String => type == "bird" }
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
 
-Mention: cross, groupBy, group (implicitly grouping), join, leftJoin, rightJoin, outerJoin.
+## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
 
+### Grouping
+
+These are all methods on ```TypedPipe[T]```
+
+<a id="groupBy">groupBy</a>
+```scala
+def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
+```
+
+<a id="group">group (implicit grouping)</a>
+```scala
+def group[K,V](implicit ev : =:=[T,(K,V)], ord : Ordering[K]) : Grouped[K,V]
+```
+
+<a id="groupAll">groupAll (send everything to one reducer)</a>
+```scala
+def groupAll : Grouped[Unit,T]
+```
+
+### Joining/CoGrouping
+
+These are all methods on ```Grouped[K,V]```.  *ALWAYS put the smaller grouping
+on the right* (to improve performance, but correctness is not impacted).
+
+<a id="join">join (inner-join)</a>
+```scala
+def join[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,W)]
+```
+
+<a id="join">leftJoin</a>
+```scala
+def leftJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,Option[W])]
+```
+
+<a id="join">rightJoin</a>
+```scala
+def rightJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(Option[V],W)]
+```
+
+<a id="join">outerJoin</a>
+```scala
+def outerJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(Option[V],Option[W])]
+```
+
+### Map-side (replicated) joins:
+These methods are actually on ```TypedPipe[T]``` and do not require a reduce step, but
+should only used on extremely small arguments since each mapper will read the entire
+argument to do the join.
+
+<a id="cross">cross</a>
+```scala
+// Implements a cross project.  The right side should be tiny
+def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
+```
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
 Mention: prefer reduce/mapValues.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
