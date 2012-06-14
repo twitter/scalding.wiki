@@ -1,4 +1,4 @@
 There are two APIs:
 
-* [[Fields-based API Referece]]
+* [[Fields-based API Reference]]
 * [[Type-safe API Reference]]
