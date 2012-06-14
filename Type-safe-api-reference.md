@@ -121,6 +121,10 @@ argument to do the join.
 // Implements a cross project.  The right side should be tiny
 def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
 ```
+Suppose we want to send every value from one ```TypedPipe[U]``` to each value of a ```TypedPipe[T]```.  For instance: ```List(1,2,3) cross List(4,5)``` would give ```List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))```.  Obviously the final size
+ is ```left.size * right.size```.  *ONLY use this for TINY pipes on the right side*.
+
+
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
 Mention: prefer reduce/mapValues.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
