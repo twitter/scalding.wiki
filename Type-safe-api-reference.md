@@ -9,9 +9,34 @@ Methods:
 * [Interoperating between Fields API and Type-safe API](#fieldsinterop)
 
 ## <a id="mapfn">**Map-like** functions</a>
+In ```TypedPipe[T]```:
+
+```scala
+def flatMap[U](f : T => Iterable[U]) : TypedPipe[U] 
+```
+
+```scala
+  def map[U](f : T => U) : TypedPipe[U]
+```
+
+```scala
+  def filter( f : T => Boolean) : TypedPipe[T]
+```
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
 
+Mention: cross, groupBy, group (implicitly grouping), join, leftJoin, rightJoin, outerJoin.
+
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
+Mention: prefer reduce/mapValues.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
+
+Describe the:
+```scala
+val myMon = new Monoid[MyObject] { def zero : Empty; def plus(MyObject, MyObject) : MyObject }
+```
+pattern to enable parallel aggregation inside tuples ```(Long, MyObject)``` with sum.  This regains most of the features of GroupBuilder using the implicit monoids on ```TupleN```.
+
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
+
+Mention: pipe.typed, and TypedPipe.from.
