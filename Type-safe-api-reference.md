@@ -12,6 +12,10 @@ Methods:
 
 ### map
 
+```scala
+def map[U](f : T => U) : TypedPipe[U]
+```
+
 Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]``` via ```f : T => U```
 
 ```scala
@@ -24,6 +28,10 @@ val britishBirds =
 
 ### flatMap
 
+```scala
+def flatMap[U](f : T => Iterable[U]) : TypedPipe[U]
+```
+
 Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]``` 
 by applying ```f : T => Iterable[U]``` followed by flattening.
 
@@ -32,6 +40,10 @@ val words = books.flatMap { text : String => text.split("\s+") }
 ```
 
 ### filter
+
+```scala
+def filter( f : T => Boolean) : TypedPipe[T]
+```
 
 Filters out rows.
 
