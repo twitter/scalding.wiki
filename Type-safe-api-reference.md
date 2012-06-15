@@ -127,13 +127,36 @@ Suppose we want to send every value from one ```TypedPipe[U]``` to each value of
 
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
-Mention: prefer reduce/mapValues.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
+Both ```Grouped[K,R]``` and ```CoGrouped[K,V,W,R]``` extend ```KeyedList[K,R]```, which is the class that represents sublists of ```R``` sharded by ```K``` and on which you can do ```reduce``` or entire stream processing via ```mapValueStream```.  *If you can prefer ```reduce``` or methods implemented via ```reduce``` which can in general be partially performed on the mappers before passing to the reducers*.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
 
-Describe the:
+The [[Fields-based API Reference]] has a builder-pattern object called GroupBuilder which allows you to easily create a tuple of
+several parallel aggregations, e.g. counting, summing, and taking the max, all in one pass through the data.  The type-safe
+API has a way to do this, but it involves implementing a type-class for your object and using ```KeyedList.sum``` on the tuple.  Below we give an example.
+
 ```scala
-val myMon = new Monoid[MyObject] { def zero : Empty; def plus(MyObject, MyObject) : MyObject }
+case class MyObject(name : String, ridesFixie : Boolean, rimmedGlasses : Boolean, income : Double) {
+  def hipsterScore = { List(ridesFixie, rimmedGlasses).map { if(_) 1.0 else 0.0 }.sum + 1.0/income }
+}
+
+// Monoid which chooses the highest hipster score
+implicit val hipsterMonoid = new Monoid[MyObject] {
+  def zero = MyObject("zeroHipster", false, false, Double.PositiveInfinity)
+  def plus(left : MyObject, right : MyObject) = { List(left, right).maxBy { _.hipsterScore } }
+}
+
+// Now let's count our fixie riders find the biggest hipster
+val everybody : TypedPipe[MyObject] = getPeople
+// Now we want to know how many total people, fixie riders, and how many rimmed-glasses wearers,
+// as well as the biggest hipster:
+everybody.map { person => (1L, if(person.ridesFixie) 1L else 0L, if(person.rimmedGlasses) 1L else 0L, person) }
+  .groupAll
+  .sum
+  //Throw away the unit key created by groupAll
+  .map { kv => kv._2 } // just keep the values, TODO: add .values and .keys that does this.
+  .map { results => (results._1, results._2, results._3, results._4.name)
+  .write(('total, 'fixies, 'glasses, 'thehipster), Tsv("maxHipster"))
 ```
-pattern to enable parallel aggregation inside tuples ```(Long, MyObject)``` with sum.  This regains most of the features of GroupBuilder using the implicit monoids on ```TupleN```.
+Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/GeneratedAbstractAlgebra.scala))
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
 
