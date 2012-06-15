@@ -52,9 +52,9 @@ def filter( f : T => Boolean) : TypedPipe[T]
 Filters out rows.
 
 ```scala
-case class Animal(name : String, type : String)
+case class Animal(name : String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
-val birds = animals.filter { _.type == "bird" }
+val birds = animals.filter { _.kind == "bird" }
 ```
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
