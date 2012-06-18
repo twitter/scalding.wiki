@@ -68,7 +68,7 @@ These are all methods on ```TypedPipe[T]```
 def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
 ```
 
-Call ```g : T => K``` on a ```TypedPipe[K]``` to create a ```Grouped[K,T]```.
+Call ```g : T => K``` on a ```TypedPipe[T]``` to create a ```Grouped[K,T]```.
 Subsequent aggregation methods use ```K``` as the type of the grouping key.
 
 <a id="group">group (implicit grouping)</a>
