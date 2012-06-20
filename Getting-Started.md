@@ -8,7 +8,6 @@ Next, build the code using [sbt](https://github.com/harrah/xsbt/wiki) (a standar
 
     sbt update
     sbt test
-    sbt package-dist
     sbt assembly # creates a fat jar with all dependencies, which is useful when using the scald.rb script
 
 Now you're good to go!
