@@ -12,6 +12,24 @@ Next, build the code using [sbt](https://github.com/harrah/xsbt/wiki) (a standar
 
 Now you're good to go!
 
+## Using Scalding with other versions of Scala
+
+Scalding works with Scala 2.8.1, 2.9.1, and 2.9.2, though a few configuration files must be change for this to work. In build.sbt, ensure that the proper scalaVersion value is set. Additionally, you'll need to ensure the proper version of specs in the same config. Change the following line
+
+    libraryDependencies += "org.scala-tools.testing" % "specs_2.9.1" % "1.6.9" % "test"
+
+to correspond to the proper version of scala (_2.9.1 should work with scala 2.9.2). You can find the published versions [here](http://mvnrepository.com/artifact/org.scala-tools.testing).
+
+One last change that is necessary is to edit scripts/scald.rb The following line
+
+    COMPILE_CMD="java -cp #{SBT_HOME}/boot/scala-2.9.2/lib/scala-library.jar:#{SBT_HOME}/boot/scala-2.9.2/lib/scala-compiler.jar -Dscala.home=#{SBT_HOME}/boot/scala-2.9.2/lib/ scala.tools.nsc.Main"
+
+should reflect the version of Scala you wish to use (the default is currently 2.8.1).
+
+## IDE Support
+
+Scala's IDE support is generally not as strong as Java's, but there are several options that some people prefer. Both Eclipse and IntelliJ have plugins that support Scala syntax. To generate a project file for Scalding in Eclipse, refer to [this](https://github.com/typesafehub/sbteclipse/) project, and for IntelliJ files, [this](https://github.com/mpeltonen/sbt-idea) (note that with the latter, the 1.1 snapshot is recommended).
+
 ## WordCount in Scalding
 
 Let's look at a simple WordCount job.
