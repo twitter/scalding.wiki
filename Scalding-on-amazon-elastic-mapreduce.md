@@ -1,3 +1,5 @@
+I copied this from the Google Group Discussion about how to get Scalding running in EMR:
+
 I was able to successfully execute the WordCountJob Scalding's example on Amazon EMR.  To recap, here are the steps I took:
 - I excluded Hadoop from the scalding assembly by changing the last lines in build.sbt:
 excludedJars in assembly <<= (fullClasspath in assembly) map { cp =>
