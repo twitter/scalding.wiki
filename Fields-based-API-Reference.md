@@ -369,13 +369,13 @@ This will result in:
 4, 0.0, 0.0, 4
 ```
 
-<a name="unpivot" href="#wiki-unpivot">#</a> group.**unpivot**
+<a name="unpivot" href="#wiki-unpivot">#</a> pipe.**unpivot**
 
 Converts data from a column-based representation to a row-based one. (Strictly speaking, `unpivot` is a map-like
 function which appears in RichPipe.scala and does not require a reduce-phase.)
 
 ```scala
-group.unpivot(('x, 'y, 'z) -> ('col, 'val))
+pipe.unpivot(('x, 'y, 'z) -> ('col, 'val))
 ```
 
 ## <a name="join-functions" href="#wiki-join-functions"> **Join** operations</a>
