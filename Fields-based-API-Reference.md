@@ -416,7 +416,7 @@ val peopleWithBirthplaces = cites.joinWithLarger('id -> 'birthCityId, people)
 
 <a name="joinWithTiny" href="#wiki-joinWithTiny">#</a> pipe1.**joinWithTiny**(*fields*, *pipe2*)
 
-Joins two pipes on a specified set of fields. As explained above, this is a special map-side join that does not move the left-hand side from from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side. `joinWithTiny` is appropriate when you know that `# of rows in bigger pipe < Nodes * # rows in smaller pipe`, where `Nodes` is the number of nodes in the job.
+Joins two pipes on a specified set of fields. As explained above, this is a special map-side join that does not move the left-hand side from from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side. `joinWithTiny` is appropriate when you know that `# of rows in bigger pipe > Nodes * # rows in smaller pipe`, where `Nodes` is the number of nodes in the job.
 
 ```scala
 // Assume this is a small pipe containing at most couple thousand rows.
