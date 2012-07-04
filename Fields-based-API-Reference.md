@@ -34,7 +34,7 @@ val britishBirds =
 
 <a name="flatMap" href="#wiki-flatMap">#</a> pipe.**flatMap**(*existingFields* -> *additionalFields*){*function*}
 
-Maps each element to a list (or an `Option`), and then flattens that list.
+Maps each element to a list (or an `Option`), and then flattens that list (emits a Cascading Tuple per each item in the returned list).
 
 ```scala
 val words =
