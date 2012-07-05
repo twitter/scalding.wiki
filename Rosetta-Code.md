@@ -195,6 +195,29 @@ words = FOREACH tweets GENERATE tweet_id, FLATTEN(TOKENIZE(text)) AS word;
 word_groups = GROUP words BY word;
 inverted_index = FOREACH word_groups GENERATE group AS word, words.tweet_id;
 ```
+### Cascalog
+```clojure
+;; define the data
+(def index [
+  [0 "Hello World"]
+  [101 "The quick brown fox jumps over the lazy dog"]
+  [42 "Answer to the Ultimate Question of Life, the Universe, and Everything"]
+])
+
+;; the tokenize function
+(defmapcatop tokenize [text]
+  (seq (.split text "\\s+")))
+
+;; ensure inverted index is distinct per word
+(defbufferop distinct-vals [tuples]
+  (list (set (map first tuples))))
+
+;; run the query on data
+(?<- (stdout) [?word ?ids]
+        (index ?id ?text)
+        (tokenize ?text :> ?word)
+        (distinct-vals ?id :> ?ids))
+```
 
 ### Scalding
 
