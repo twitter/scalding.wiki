@@ -27,3 +27,6 @@ See the [discussion on cascading-user](https://groups.google.com/forum/?fromgrou
 
 ### Do you accept pull requests?
 Yes! By requesting a pull, you are agreeing to license your code under the same license as Scalding.
+
+### To which branch do I make my pull request?
+develop
