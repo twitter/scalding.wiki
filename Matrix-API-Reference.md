@@ -280,8 +280,8 @@ val matrix = pipe.mapToMatrix(‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
 
 Constructs a matrix from a pipe by applying first a mapping function
 ```scala 
-// The new pipe contains all of the triples data in matrix with squared values
-val matrix = pipe.mapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
+// The new pipe contains all of the triples data in matrix with log-values
+val matrix = pipe.flatMapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, scala.math.log(z)) }
 ```
 
 ### Companion object methods
