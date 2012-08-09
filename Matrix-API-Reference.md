@@ -269,15 +269,13 @@ Constructs a matrix from a pipe.
 val matrix = pipe.toMatrix(‘a,’b,’c)
 ```
 
-
 <a name="map" href="#wiki-mapToMatrix">#</a> pipe.**mapToMatrix**( fields ) { *mapping function* } : Matrix
 
 Constructs a matrix from a pipe by applying first a mapping function
 ```scala 
 // The new pipe contains all of the triples data in matrix with squared values
 val matrix = pipe.mapToMatrix(‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
-``` 
-
+```
 
 <a name="map" href="#wiki-mapToMatrix">#</a> pipe.**flatMapToMatrix**( fields ) { *mapping function* } : Matrix
 
