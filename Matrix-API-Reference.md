@@ -296,4 +296,54 @@ val newMatrix = Matrix.readTSV( "input" )
 ```
 
 ## <a name="conversionto-functions" href="#wiki-conversionto-functions"> **ConversionTo** functions</a>
+
+<a name="map" href="#wiki-pipe">#</a> matrix.**pipe** : RichPipe
+
+Returns the pipe associated with the matrix. The pipe contains tuples of three elements that can be accessed using matrix.rowSym, matrix.colSym, matrix.valSym.
+```scala
+// The new pipe contains all of the triples data in matrix
+val newPipe = matrix.pipe
+```
+
+<a name="map" href="#wiki-pipeAs">#</a> matrix.**pipeAs**( toFields ) : RichPipe
+
+Returns the list of the fields of the pipe associated with the matrix: matrix.rowSym, matrix.colSym, matrix.valSym.
+```scala
+// The new pipe contains all of the triples data in matrix renamed to
+val pipeFields = matrix.pipeAs( ‘a, ‘b, ‘c)
+```
+
+
+<a name="map" href="#wiki-write">#</a> matrix.**write**( toFields ) : Matrix
+
+Writes to a sink and return the matrix data for further processing.
+```scala
+// Writes to a sink and return the matrix data for further processing.
+matrix.write( “output” )
+```
+
 ## <a name="other-functions" href="#wiki-other-functions"> **Other** functions</a>
+
+<a name="map" href="#wiki-fields">#</a> matrix.**fields** : List[Symbol]
+
+Returns the list of the fields of the pipe associated with the matrix: matrix.rowSym, matrix.colSym, matrix.valSym.
+```scala
+// The new pipe contains all of the triples data in matrix
+val pipeFields = matrix.fields
+```
+
+<a name="map" href="#wiki-hasHint">#</a> matrix.**hasHint** : SizeHint
+
+Returns the list of the fields of the pipe associated with the matrix: matrix.rowSym, matrix.colSym, matrix.valSym.
+```scala
+// The new pipe contains all of the triples data in matrix
+val pipeFields = matrix.fields
+```
+
+<a name="map" href="#wiki-withSizeHint">#</a> matrix.**withSizeHint** : Matrix
+
+Adds a SizeHint to the matrix
+```scala
+// The new matrix has a new SizeHint
+val newMatrix = matrix.withSizeHint( 4000, 4000 )
+```
