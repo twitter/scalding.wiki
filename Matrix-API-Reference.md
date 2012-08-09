@@ -283,15 +283,9 @@ Constructs a matrix from a pipe by applying first a mapping function
 ```scala 
 // The new pipe contains all of the triples data in matrix with squared values
 val matrix = pipe.mapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
-``` 
+```
 
 ### Companion object methods
-<a name="map" href="#wiki-readTSV">#</a> Matrix.**readTSV**( filename ) : Matrix
 
-Loads a matrix from a TSV file that contains a triple per line
-```scala
-// The matrix contains the data from the TSV file
-val newMatrix = Matrix.readTSV( "input" )
-```
 ## <a name="conversionto-functions" href="#wiki-conversionto-functions"> **ConversionTo** functions</a>
 ## <a name="other-functions" href="#wiki-other-functions"> **Other** functions</a>
