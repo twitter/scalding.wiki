@@ -294,7 +294,7 @@ val matrix = pipe.mapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
 Loads a matrix from a TSV file that contains a triple per line
 ```scala
 // The matrix contains the data from the TSV file
-val newMatrix = Matrix.readTSV( “input” )
+val newMatrix = Matrix.readTSV( "input" )
 ```
 
 
