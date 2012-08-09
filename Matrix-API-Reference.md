@@ -171,7 +171,7 @@ val matrixDiv = matrix / 100
 
 Computes the element-wise merging of two matrices
 ```scala
-// Computes the element-wise division of a matrix by 100
+// Computes the element-wise division of a matrix by another 
 matrix1.elemWiseOp(matrix2)((x,y) => x/y)
 ```
 
@@ -202,7 +202,7 @@ matrixProd = matrix1.hProd( matrix2 )
 
 <a name="map" href="#wiki-zip">#</a> matrix1.**zip**( matrix2/row/column ) : Matrix
  
-Merges the elements of the two matrices creating a matrix that has as values the pair tuples. Similarly when zipping a matrix with a row or a vector, it zips the values of the row/column across all of the rows/columns of the matrix
+Merges the elements of the two matrices creating a matrix that has as values the pair tuples. Similarly, when zipping a matrix with a row or a vector, it zips the values of the row/column across all of the rows/columns of the matrix
 ```scala
 // Returns the matrix with elements of the type ( 0, elem2), ( elem1, 0) and (elem1, elem2)
 // matrix = 0 1 1
@@ -216,17 +216,18 @@ matrixVctPairs = matrix.zip ( rowVct )
 
 <a name="map" href="#wiki-nonZerosWith">#</a> matrix.**nonZerosWith**( Scalar )
 
+Combines the scalar on the right with all non-zeros in this matrix
+
 ```scala
 // Similar to zip, but combine the scalar on the right with all non-zeros in this matrix:
-// Computes the element-wise product of two matrices
-matrixProd = matrix1.nonZerosWith( matrix2 )
+matrixProd = matrix1.nonZerosWith( 100 )
 ```
 
 <a name="map" href="#wiki-trace">#</a> matrix.**trace** : Scalar
 
 Computes the trace of a matrix
 ```scala
-// Computes the element-wise product of two matrices
+// Computes the trace of a matrix
 trace = matrix.trace
 ```
 
@@ -240,9 +241,9 @@ sum = matrix.sum
 
 <a name="map" href="#wiki-transpose">#</a> matrix.**transpose** : Matrix
 
-Computes the sum of the elements of a matrix
+Computes the transpose of the matrix
 ```scala
-// Computes the sum of the elements of a matrix
+// Computes the transpose of the matrix
 matrixTranspose = matrix.transpose
 ```
 
