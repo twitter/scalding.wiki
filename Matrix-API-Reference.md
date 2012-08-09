@@ -36,10 +36,11 @@ Keep only the values of the matrix that set the function to true
 val filteredMatrix = matrix.filterValues{ _ > 0 }
 ```
 
-# matrix.binarizeAs[Type]
+
 <a name="map" href="#wiki-binarizeAs">#</a> mat.**binarizeAs[NewValT]** : Matrix
 
 Sets all of the non-zero values of the matrix to the one element of the type
+
 ```scala
 // The new matrix contains ones as integers for all non-zero values from the matri
 val binMatrix = matrix.binarizeAs[Int]
