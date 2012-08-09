@@ -152,7 +152,7 @@ Column vector operations are similar to the row vector ones, where all function 
 
 ## <a name="matrix-operations" href="#wiki-matrix-operations"> **Matrix** operations</a>
 
-<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 ***** ( *matrix2* ) : Matrix
+<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 * ( *matrix2* ) : Matrix
 
 Computes the product of two matrices
 ```scala
@@ -257,12 +257,46 @@ matrixDiag = matrix.diagonal
 ```
 
 
-
-
-
-
-
-
 ## <a name="conversionfrom-functions" href="#wiki-conversionfrom-functions"> **ConversionFrom** functions</a>
+
+### PipeExtensions
+
+<a name="map" href="#wiki-toMatrix">#</a> pipe.**toMatrix**( fields ) : Matrix
+
+Constructs a matrix from a pipe.
+```scala  
+// The matrix will contain all of the data from the pipe and will have the names of the row, column and value dimensions ‘a, ‘b and ‘c.
+val matrix = pipe.toMatrix(‘a,’b,’c)
+```
+
+
+<a name="map" href="#wiki-mapToMatrix">#</a> pipe.**mapToMatrix**( fields ) { *mapping function* } : Matrix
+
+Constructs a matrix from a pipe by applying first a mapping function
+```scala 
+// The new pipe contains all of the triples data in matrix with squared values
+val matrix = pipe.mapToMatrix(‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
+``` 
+
+
+<a name="map" href="#wiki-mapToMatrix">#</a> pipe.**flatMapToMatrix**( fields ) { *mapping function* } : Matrix
+
+Constructs a matrix from a pipe by applying first a mapping function
+```scala 
+// The new pipe contains all of the triples data in matrix with squared values
+val matrix = pipe.mapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
+``` 
+
+### Companion object methods
+
+<a name="map" href="#wiki-readTSV">#</a> Matrix.**readTSV**( filename ) : Matrix
+
+Loads a matrix from a TSV file that contains a triple per line
+```scala
+// The matrix contains the data from the TSV file
+val newMatrix = Matrix.readTSV( “input” )
+```
+
+
 ## <a name="conversionto-functions" href="#wiki-conversionto-functions"> **ConversionTo** functions</a>
 ## <a name="other-functions" href="#wiki-other-functions"> **Other** functions</a>
