@@ -15,8 +15,6 @@ In addition, matrix library contains
 
 Value operations work over individual values in a matrix, usually transforming them in some way. 
 
-### Row Vector Operations
-
 <a name="map" href="#wiki-mapValues">#</a>  mat.**mapValues**( *mapping function* ): Matrix
 
 Maps the values of the matrix to new values using a function
