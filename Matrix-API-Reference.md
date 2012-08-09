@@ -59,7 +59,7 @@ Returns the row indexed with the specified value from the original matrix
 // Returns the 3-rd row from the matrix
 val row = matrix.getRow(3)
 // Returns the row from the matrix that is indexed with “France”
-val row = matrix.getRow(“France”)
+val row = matrix.getRow("France")
 ```
 
 
@@ -70,8 +70,8 @@ Reduces all row vectors into a single row vector using a associative pairwise ag
 ```scala
 // Returns the row vector of all column-wise products of the matrix
 // matrix = 1 1 1
-//         2 2 1
-//         3 0 1
+//          2 2 1
+//          3 0 1
 // rowProd = 6 0 1
 val rowProd = matrix.reduceRowVectors { (x,y) => x * y }
 ```
@@ -152,7 +152,7 @@ Column vector operations are similar to the row vector ones, where all function 
 
 ## <a name="matrix-operations" href="#wiki-matrix-operations"> **Matrix** operations</a>
 
-<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 * ( *matrix2* ) : Matrix
+<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 ***** ( *matrix2* ) : Matrix
 
 Computes the product of two matrices
 ```scala
@@ -160,7 +160,7 @@ Computes the product of two matrices
 val matrixProd = matrix1 * matrix2
 ```
 
-<a name="map" href="#wiki-matrixDivision">#</a>  matrix / scalar(LiteralScalar) : Matrix
+<a name="map" href="#wiki-matrixDivision">#</a>  matrix **/** scalar(LiteralScalar) : Matrix
 
 Computes the element-wise division of a matrix by a scalar
 ```scala
@@ -177,7 +177,7 @@ Computes the element-wise merging of two matrices
 matrix1.elemWiseOp(matrix2)((x,y) => x/y)
 ```
 
-<a name="map" href="#wiki-matrixSum">#</a>  matrix1 + (matrix2) : Matrix
+<a name="map" href="#wiki-matrixSum">#</a>  matrix1 **+** (matrix2) : Matrix
 
 Computes the sum of two matrices
 ```scala
@@ -186,7 +186,7 @@ matrixSum = matrix1 + matrix2
 ```
 
 
-<a name="map" href="#wiki-matrixDiff">#</a> matrix1 - (matrix2) : Matrix
+<a name="map" href="#wiki-matrixDiff">#</a> matrix1 **-** (matrix2) : Matrix
 
 Computes the difference between two matrices
 ```scala
@@ -248,7 +248,7 @@ Computes the sum of the elements of a matrix
 matrixTranspose = matrix.transpose
 ```
 
-<a name="map" href="#wiki-diagonal">#</a> matrix.diagonal : DiagonalMatrix
+<a name="map" href="#wiki-diagonal">#</a> matrix.**diagonal** : DiagonalMatrix
 
 Returns the diagonal of the matrix
 ```scala
