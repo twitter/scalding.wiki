@@ -15,7 +15,7 @@ In addition, matrix library contains
 
 Value operations work over individual values in a matrix, usually transforming them in some way. 
 
-
+### Row Vector Operations
 
 <a name="map" href="#wiki-mapValues">#</a>  mat.**mapValues**( *mapping function* ): Matrix
 
@@ -144,9 +144,125 @@ Computes the row size, ave and stdev and returns a k x 3 matrix containing the s
 val matrixRowStats = matrix.rowSizeAveStdev
 def rowColValSymbols : List[Symbol] = List(rowSym, colSym, valSym)
 ```
+### Column Vector Operations
+
+Column vector operations are similar to the row vector ones, where all function names are renamed from row to col and the return type is in general ColVector.
+
 
 
 ## <a name="matrix-operations" href="#wiki-matrix-operations"> **Matrix** operations</a>
+
+<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 * ( *matrix2* ) : Matrix
+
+Computes the product of two matrices
+```scala
+// Computes the product of two matrices
+val matrixProd = matrix1 * matrix2
+```
+
+<a name="map" href="#wiki-matrixDivision">#</a>  matrix / scalar(LiteralScalar) : Matrix
+
+Computes the element-wise division of a matrix by a scalar
+```scala
+// Computes the element-wise division of a matrix by 100
+val matrixDiv = matrix / 100
+```
+
+
+<a name="map" href="#wiki-elemWiseOp">#</a> matrix1.**elemWiseOp**( matrix2 ){ *function* }
+
+Computes the element-wise merging of two matrices
+```scala
+// Computes the element-wise division of a matrix by 100
+matrix1.elemWiseOp(matrix2)((x,y) => x/y)
+```
+
+<a name="map" href="#wiki-matrixSum">#</a>  matrix1 + (matrix2) : Matrix
+
+Computes the sum of two matrices
+```scala
+// Computes the sum of two matrices
+matrixSum = matrix1 + matrix2
+```
+
+
+<a name="map" href="#wiki-matrixDiff">#</a> matrix1 - (matrix2) : Matrix
+
+Computes the difference between two matrices
+```scala
+// Computes the difference between two matrices
+matrixDiff = matrix1 - matrix2
+```
+
+<a name="map" href="#wiki-hProd">#</a> matrix1.**hProd**( matrix2 ) : Matrix
+
+Computes the element-wise product of two matrices
+```scala
+// Computes the element-wise product of two matrices
+matrixProd = matrix1.hProd( matrix2 )
+```
+
+<a name="map" href="#wiki-zip">#</a> matrix1.**zip**( matrix2/row/column ) : Matrix
+ 
+Merges the elements of the two matrices creating a matrix that has as values the pair tuples. Similarly when zipping a matrix with a row or a vector, it zips the values of the row/column across all of the rows/columns of the matrix
+```scala
+// Returns the matrix with elements of the type ( 0, elem2), ( elem1, 0) and (elem1, elem2)
+// matrix = 0 1 1
+//          1 2 0
+// rowVct = 1 0 1
+// matrixVctPairs = (0, 1) (1, 0) (1, 1)
+//                  (1, 1) (2, 0) (0, 1)
+matrixPairs = matrix1.zip( matrix2 )
+matrixVctPairs = matrix.zip ( rowVct )
+```
+
+<a name="map" href="#wiki-nonZerosWith">#</a> matrix.**nonZerosWith**( Scalar )
+
+```scala
+// Similar to zip, but combine the scalar on the right with all non-zeros in this matrix:
+// Computes the element-wise product of two matrices
+matrixProd = matrix1.nonZerosWith( matrix2 )
+```
+
+<a name="map" href="#wiki-trace">#</a> matrix.**trace** : Scalar
+
+Computes the trace of a matrix
+```scala
+// Computes the element-wise product of two matrices
+trace = matrix.trace
+```
+
+<a name="map" href="#wiki-sum">#</a> matrix.**sum** : Scalar
+
+Computes the sum of the elements of a matrix
+```scala
+// Computes the sum of the elements of a matrix
+sum = matrix.sum
+```
+
+<a name="map" href="#wiki-transpose">#</a> matrix.**transpose** : Matrix
+
+Computes the sum of the elements of a matrix
+```scala
+// Computes the sum of the elements of a matrix
+matrixTranspose = matrix.transpose
+```
+
+<a name="map" href="#wiki-diagonal">#</a> matrix.diagonal : DiagonalMatrix
+
+Returns the diagonal of the matrix
+```scala
+// Returns the diagonal of the matrix
+matrixDiag = matrix.diagonal
+```
+
+
+
+
+
+
+
+
 ## <a name="conversionfrom-functions" href="#wiki-conversionfrom-functions"> **ConversionFrom** functions</a>
 ## <a name="conversionto-functions" href="#wiki-conversionto-functions"> **ConversionTo** functions</a>
 ## <a name="other-functions" href="#wiki-other-functions"> **Other** functions</a>
