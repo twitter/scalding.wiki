@@ -12,6 +12,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Getting Started]]
 * [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.  This also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
 * [[Type-safe API Reference]] (experimental).
+* [[Matrix-API-Reference]] 
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
 
 ## How-tos
