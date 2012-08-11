@@ -26,6 +26,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)
 * [Why Hadoop MapReduce needs Scala](http://speakerdeck.com/u/agemooij/p/why-hadoop-mapreduce-needs-scala)
 * [How Twitter is doing its part to democratize big data](http://gigaom.com/cloud/how-twitter-is-doing-its-part-to-democratize-big-data/)
+* [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
 
 ## Other
 * [[Using Scalding with other versions of Scala]]
