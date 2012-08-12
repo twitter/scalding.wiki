@@ -10,3 +10,7 @@ excludedJars in assembly <<= (fullClasspath in assembly) map { cp =>
 elastic-mapreduce --create --name "Test Scalding" --jar s3n://<bucket-and-path-to-scalding-assembly-0.3.5.jar> --arg com.twitter.scalding.examples.WordCountJob --arg --hdfs --arg --input --arg s3n://<bucket-and-path-to-hello.txt> --arg --output --arg s3n://<bucket-and-path-to-output-dir>
 
 Voilà! :-)
+
+For an example of a standalone Scalding job which can be run on Amazon EMR, please see:
+
+https://github.com/snowplow/scalding-example-project
