@@ -1,0 +1,20 @@
+Matrix.scala is a Scalding library that introduces the possibility of treating pipes as sparse matrices and to operate on them using standard matrix operations.
+
+The matrix constructor takes in a pipe containing triples that have the assumed semantics of row, column indexes and the matrix value at the (row,column) position. Additionally, the user can specify the approximate dimensions of the matrix (number of rows, columns, non-zero values) and its skewness (if the distribution of values over the row/column keys is skewed or not). This additional information can help speed-up the computation and improve scalability.
+
+### Type restrictions
+
+The matrix row and column indexes can be of any type T which is comparable.  The usual cases are Int, Long, String.
+The value type decides what operations can be applied to the matrix.
+Minimally, **in order to support addition, the value type T** has to be has to be a monoid / **has to implement the trait Monoid[T]** (as defined in BaseAbstractAlgebra.scala).
+In order to support **substraction**, the value type T has to have the trait **Group[T]**. For **multiplication, Ring[T]**. For **inverse, Field[T]**.
+
+For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and [Monoid](http://en.wikipedia.org/wiki/Monoid),[Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29),[Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
+
+The reason why this is a more powerful approach than to require for the value type to be Numeric is that all of the four operations: addition, subtraction, multiplication, division can be then extended to non-numeric types. For example:
+* String addition can be defined as string concatenation
+* List addition can be defined as list concatenation
+* Set addition can be defined as set union
+
+These operations can be stacked together: for example, Map addition can be defined as set union and the values in the Maps intersection could be aggregated using their own definition of addition.
+By allowing matrix values to be structured types we can literally work with higher-order tensors such as cubes or four-tensors with the same library.
