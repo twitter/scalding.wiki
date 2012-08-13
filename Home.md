@@ -18,6 +18,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## How-tos
 * [[Scalding with CDH3U2 in a Maven project]]
 * [Running your Scalding jobs in Eclipse](http://hokiesuns.blogspot.com/2012/07/running-your-scalding-jobs-in-eclipse.html)
+* [Running scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
 
 ## Articles around the web
 * [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf). Slides from Oscar's talk at Foursquare SF.
