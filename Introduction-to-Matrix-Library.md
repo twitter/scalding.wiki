@@ -1,3 +1,5 @@
+### About
+
 Matrix.scala is a Scalding library that introduces the possibility of treating pipes as sparse matrices and to operate on them using standard matrix operations.
 
 The matrix constructor takes in a pipe containing triples that have the assumed semantics of row, column indexes and the matrix value at the (row,column) position. Additionally, the user can specify the approximate dimensions of the matrix (number of rows, columns, non-zero values) and its skewness (if the distribution of values over the row/column keys is skewed or not). This additional information can help speed-up the computation and improve scalability.
@@ -20,3 +22,6 @@ The reason why this is a more powerful approach than to require for the value ty
 
 These operations can be stacked together: for example, Map addition can be defined as set union and the values in the Maps intersection could be aggregated using their own definition of addition.
 By allowing matrix values to be structured types we can literally work with higher-order tensors such as cubes or four-tensors with the same library.
+
+### Next steps
+* [Matrix API Reference](https://github.com/twitter/scalding/wiki/Matrix-API-Reference): includes code snippets explaining different kinds of matrix functions (e.g., sumRowVectors, matrix product, element-wise product, diagonal, topRowElems) and much more.
