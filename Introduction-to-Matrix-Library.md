@@ -9,7 +9,7 @@ The value type decides what operations can be applied to the matrix.
 Minimally, **in order to support addition, the value type T** has to be has to be a monoid / **has to implement the trait Monoid[T]** (as defined in BaseAbstractAlgebra.scala).
 In order to support **substraction**, the value type T has to have the trait **Group[T]**. For **multiplication, Ring[T]**. For **inverse, Field[T]**.
 
-For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and [Monoid](http://en.wikipedia.org/wiki/Monoid),[Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29),[Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
+For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and the pages on [Monoid](http://en.wikipedia.org/wiki/Monoid), [Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29), [Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
 
 The reason why this is a more powerful approach than to require for the value type to be Numeric is that all of the four operations: addition, subtraction, multiplication, division can be then extended to non-numeric types. For example:
 * String addition can be defined as string concatenation
