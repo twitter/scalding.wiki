@@ -17,6 +17,7 @@ The reason why this is a more powerful approach than to require for the value ty
 * String addition can be defined as string concatenation
 * List addition can be defined as list concatenation
 * Set addition can be defined as set union
+
 These operations can be stacked together: for example, Map addition can be defined as set union and the values in the Maps intersection could be aggregated using their own definition of addition.
 By allowing matrix values to be structured types we can literally work with higher-order tensors such as cubes or four-tensors with the same library.
 
