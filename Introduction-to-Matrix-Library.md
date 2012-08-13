@@ -13,15 +13,14 @@ The value type decides what operations can be applied to the matrix.
 * For **multiplication**, the value type T has to have the trait ```Ring[T]```. 
 * For **inverse**, the value type T has to have the trait ```Field[T]```.
 
-For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and the pages on [Monoid](http://en.wikipedia.org/wiki/Monoid), [Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29), [Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
-
 The reason why this is a more powerful approach than to require for the value type to be Numeric is that all of the four operations: addition, subtraction, multiplication, division can be then extended to non-numeric types. For example:
 * String addition can be defined as string concatenation
 * List addition can be defined as list concatenation
 * Set addition can be defined as set union
-
 These operations can be stacked together: for example, Map addition can be defined as set union and the values in the Maps intersection could be aggregated using their own definition of addition.
 By allowing matrix values to be structured types we can literally work with higher-order tensors such as cubes or four-tensors with the same library.
+
+For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and the pages on [Monoid](http://en.wikipedia.org/wiki/Monoid), [Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29), [Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
 
 ### Next steps
 * [Matrix API Reference](https://github.com/twitter/scalding/wiki/Matrix-API-Reference): includes code snippets explaining different kinds of matrix functions (e.g., sumRowVectors, matrix product, element-wise product, diagonal, topRowElems) and much more.
