@@ -6,8 +6,10 @@ The matrix constructor takes in a pipe containing triples that have the assumed 
 
 The matrix row and column indexes can be of any type T which is comparable.  The usual cases are Int, Long, String.
 The value type decides what operations can be applied to the matrix.
-Minimally, **in order to support addition, the value type T** has to be has to be a monoid / **has to implement the trait Monoid[T]** (as defined in BaseAbstractAlgebra.scala).
-In order to support **substraction**, the value type T has to have the trait **Group[T]**. For **multiplication, Ring[T]**. For **inverse, Field[T]**.
+* Minimally, **in order to support addition, the value type T** has to be has to be a monoid / **has to implement the trait Monoid[T]** (as defined in BaseAbstractAlgebra.scala).
+* In order to support **substraction**, the value type T has to have the trait **Group[T]**. 
+* For **multiplication, Ring[T]**. 
+* For **inverse, Field[T]**.
 
 For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and the pages on [Monoid](http://en.wikipedia.org/wiki/Monoid), [Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29), [Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
 
