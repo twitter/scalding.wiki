@@ -1,7 +1,7 @@
 ### About
 
 Matrix.scala is a Scalding library that introduces the possibility of treating pipes as sparse matrices and to operate on them using standard matrix operations, such as matrix multiplication:
-```
+```scala
 //Computing the innerproduct of matrix A
 innerProd = A * A.transpose
 ```
