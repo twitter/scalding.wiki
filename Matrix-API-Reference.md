@@ -20,8 +20,8 @@ Value operations work over individual values in a matrix, usually transforming t
 Maps the values of the matrix to new values using a function
 
 ```scala
-// The new matrix contains the squares of the elements from the original matrix
-val squaredMatrix = matrix.mapValues{ value : Int => value * value }
+// The new matrix contains the elements from the original matrix multiplied by 2
+val squaredMatrix = matrix.mapValues{ value : Int => value * 2 }
 ```
 
 
@@ -30,7 +30,7 @@ val squaredMatrix = matrix.mapValues{ value : Int => value * value }
 Keep only the values of the matrix that set the function to true
 
 ```scala
-// The new matrix contains only the positive non-zero elements from the matrix
+// The new matrix contains only the positive elements from the matrix
 val filteredMatrix = matrix.filterValues{ _ > 0 }
 ```
 
@@ -48,6 +48,8 @@ val binMatrix = matrix.binarizeAs[Int]
 
 ## <a name="vector-operations" href="#wiki-vector-operations"> **Vector** operations</a>
 
+### RowVector and ColVector
+Vectors are represented as pipes of pairs of indexes and values. The indexes can be either rows or columns,  depending on the class. Objects from the two classes can convert to one another through ```vector.transpose```.
 
 <a name="map" href="#wiki-getRow">#</a> mat.**getRow**( rowNumber ) : RowVector
 
