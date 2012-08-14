@@ -40,7 +40,7 @@ val filteredMatrix = matrix.filterValues{ _ > 0 }
 Sets all of the non-zero values of the matrix to the one element of the type
 
 ```scala
-// The new matrix contains ones as integers for all non-zero values from the matri
+// The new matrix contains ones as integers for all non-zero values from the matrix
 val binMatrix = matrix.binarizeAs[Int]
 ```
 
