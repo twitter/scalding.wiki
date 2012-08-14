@@ -9,7 +9,8 @@ The matrix constructor takes in a pipe containing triples that have the assumed 
 
 ### Type restrictions
 
-The matrix row and column indexes can be of any type T which is comparable. The usual cases are Int, Long, String. That means that labeled matrices are allowed such that for example data about the number of users in a Geo that like a specific Movie genre does not have to be first reindexed:
+The matrix row and column indexes can be of any type that is comparable. The usual cases are Int, Long, String. This means that labeled matrices are allowed. 
+For example, we can create a matrix containing the number of users that like specific movie genres per geo without first reindexing the categorical fields to numerical ids:
 
 ```scala
 //Loading the number of users interested in movie genres per geo from a Tsv source
