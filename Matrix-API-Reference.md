@@ -20,7 +20,7 @@ Value operations work over individual values in a matrix, usually transforming t
 Maps the values of the matrix to new values using a function
 
 ```scala
-// The new matrix contains the elements from the original matrix multiplied by 2
+//The new matrix contains the elements from the original matrix multiplied by 2
 val squaredMatrix = matrix.mapValues{ value : Int => value * 2 }
 ```
 
@@ -30,7 +30,7 @@ val squaredMatrix = matrix.mapValues{ value : Int => value * 2 }
 Keep only the values of the matrix that set the function to true
 
 ```scala
-// The new matrix contains only the positive elements from the matrix
+//The new matrix contains only the positive elements from the matrix
 val filteredMatrix = matrix.filterValues{ _ > 0 }
 ```
 
