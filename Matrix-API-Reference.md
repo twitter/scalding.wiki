@@ -344,7 +344,7 @@ val pipeFields = matrix.fields
 
 Adds a SizeHint to the matrix. The size hint specifies the approximate value of the dimensions of the matrix and impacts the type of joins that. If set to true, the skewness flag triggers an additional split of the data over a set of random keys to evenly distribute the computation.
 ```scala
-// The new matrix has a new SizeHint specifying that there are around 1000 rows, 4000 columns, 1000 non-zeroes and some keys have skew.
+// The new matrix has a new SizeHint specifying that there are around 1000 rows, 4000 columns, 1000 non-zeroes and that there is a skew of the values over the indexes.
 val newMatrix = matrix.withSizeHint( 1000, 4000, 1000, true )
 ```
 <a name="map" href="#wiki-hasHint">#</a> matrix.**hasHint** : SizeHint
