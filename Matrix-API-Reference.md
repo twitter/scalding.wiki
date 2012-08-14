@@ -47,8 +47,6 @@ val binMatrix = matrix.binarizeAs[Int]
 
 ## <a name="vector-operations" href="#wiki-vector-operations"> **Vector** operations</a>
 
-Vectors are represented as pipes of pairs of indexes and values. There are two classes of vectors, one for row and one for column vectors respectively. Objects from the two classes can convert to one another through ```vector.transpose``` and to a two-dimensional matrix using ```toMatrix``` or ```diagonal```.
-
 ### RowVector operations
  
 <a name="map" href="#wiki-getRow">#</a> mat.**getRow**( rowNumber ) : RowVector
