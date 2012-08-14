@@ -54,7 +54,6 @@ Vectors are represented as pipes of pairs of indexes and values. There are two c
 <a name="map" href="#wiki-getRow">#</a> mat.**getRow**( rowNumber ) : RowVector
 
 Returns the row indexed with the specified value from the original matrix
-
 ```scala
 // Returns the 3rd row from the matrix
 val row = matrix.getRow(3)
@@ -62,10 +61,9 @@ val row = matrix.getRow(3)
 val row = matrix.getRow("France")
 ```
 
-
 <a name="map" href="#wiki-reduceRowVectors">#</a> matrix.**reduceRowVectors**{ *reduce function* } : RowVector
-Reduces all row vectors into a single row vector using a associative pairwise aggregation function
 
+Reduces all row vectors into a single row vector using a associative pairwise aggregation function
 ```scala
 // Produces a row vector containing the products of each column's values
 // matrix = 1 1 1
@@ -78,7 +76,6 @@ val rowProd = matrix.reduceRowVectors { (x,y) => x * y }
 <a name="map" href="#wiki-sumRowVectors">#</a> matrix.**sumRowVectors** : RowVector
 
 Reduces all row vectors into the sum row vector
-
 ```scala
 // Returns the row vector of all per-column sums
 val rowSum = matrix.sumRowVectors
@@ -87,7 +84,6 @@ val rowSum = matrix.sumRowVectors
 <a name="map" href="#wiki-mapRows">#</a> matrix.**mapRows**{ *mapping function* } : Matrix
 
 Maps each of the row vectors into a new row vector using a function over the list of non-zero elements in the original rows
-
 ```scala
 // Returns the mean-centered rows of the original matrix
 val rowSum = matrix.mapRows{ meanCenter }
@@ -126,7 +122,6 @@ val matrixL1Norm = matrix.rowL1Normalize
 <a name="map" href="#wiki-rowL2Normalize">#</a> matrix.**rowL2Normalize** : Matrix
 
 Returns the matrix containing the L2 row-normalized elements of the original matrix
-
 ```scala
 // Returns the adjacency matrix of the follow graph normalized by outdegree
 // TODO: add example
