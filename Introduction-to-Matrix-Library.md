@@ -9,7 +9,13 @@ The matrix constructor takes in a pipe containing triples that have the assumed 
 
 ### Type restrictions
 
-The matrix row and column indexes can be of any type T which is comparable.  The usual cases are Int, Long, String.
+The matrix row and column indexes can be of any type T which is comparable. The usual cases are Int, Long, String. That means that labeled matrices are allowed such that for example data about the number of users in a Geo that like a specific Movie genre does not have to be first reindexed:
+
+```scala
+//Loading the number of users interested in movie genres per geo from a Tsv source
+val interestsMatrix = Tsv( args("input") ).read.toMatrix[String,String,Long]('geo, 'movie_genre, 'freq)
+```
+
 The value type decides what operations can be applied to the matrix.
 * Minimally, in order to support **addition**, the value type T has to have the trait ```Monoid[T]``` (as defined in [BaseAbstractAlgebra](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/BaseAbstractAlgebra.scala)).
 * In order to support **subtraction**, the value type T has to have the trait ```Group[T]```. 
