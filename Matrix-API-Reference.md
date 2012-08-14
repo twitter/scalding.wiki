@@ -57,7 +57,7 @@ Vectors are represented as pipes of pairs of indexes and values. There are two c
 Returns the row indexed with the specified value from the original matrix
 
 ```scala
-// Returns the 3-rd row from the matrix
+// Returns the 3rd row from the matrix
 val row = matrix.getRow(3)
 // Returns the row from the matrix that is indexed with “France”
 val row = matrix.getRow("France")
@@ -65,11 +65,10 @@ val row = matrix.getRow("France")
 
 
 <a name="map" href="#wiki-reduceRowVectors">#</a> matrix.**reduceRowVectors**{ *reduce function* } : RowVector
-
 Reduces all row vectors into a single row vector using a associative pairwise aggregation function
 
 ```scala
-// Returns the row vector of all column-wise products of the matrix
+// Produces a row vector containing the products of each column's values
 // matrix = 1 1 1
 //          2 2 1
 //          3 0 1
@@ -82,18 +81,24 @@ val rowProd = matrix.reduceRowVectors { (x,y) => x * y }
 Reduces all row vectors into the sum row vector
 
 ```scala
-// Returns the row vector of all column-wise sums of the matrix
+// Returns the row vector of all per-column sums
 val rowSum = matrix.sumRowVectors
 ```
 
 <a name="map" href="#wiki-mapRows">#</a> matrix.**mapRows**{ *mapping function* } : Matrix
 
-Maps all row vectors into new row vector using a function over the list of non-zero elements in the original rows
+Maps each of the row vectors into a new row vector using a function over the list of non-zero elements in the original rows
 
 ```scala
-// Returns the row vector of all column-wise sums of the matrix
-val rowSum = matrix.mapRows{ fn }
-def fn( list : List[(Int,Double)]) : List[(Int,Double)]  
+// Returns the 
+val rowSum = matrix.mapRows{ meanCenter }
+def meanCenter[T](vct: Iterable[(T,Double)]) : Iterable[(T,Double)] = {
+    val valList = vct.map { _._2 }
+    val sum = valList.sum
+    val count = valList.size
+    val avg = sum / count
+    vct.map { tup => (tup._1, tup._2 - avg) }
+}
 ```
 
 <a name="map" href="#wiki-topRowElems">#</a> matrix.**topRowElems**( numberOfElements ) : Matrix
@@ -145,7 +150,7 @@ Computes the row size, ave and stdev and returns a k x 3 matrix containing the s
 val matrixRowStats = matrix.rowSizeAveStdev
 def rowColValSymbols : List[Symbol] = List(rowSym, colSym, valSym)
 ```
-### Column Vector Operations
+### ColVector operations
 
 Column vector operations are similar to the row vector ones, where all function names are renamed from row to col and the return type is in general ColVector.
 
