@@ -90,7 +90,7 @@ val rowSum = matrix.sumRowVectors
 Maps each of the row vectors into a new row vector using a function over the list of non-zero elements in the original rows
 
 ```scala
-// Returns the 
+// Returns the mean-centered rows of the original matrix
 val rowSum = matrix.mapRows{ meanCenter }
 def meanCenter[T](vct: Iterable[(T,Double)]) : Iterable[(T,Double)] = {
     val valList = vct.map { _._2 }
@@ -103,10 +103,10 @@ def meanCenter[T](vct: Iterable[(T,Double)]) : Iterable[(T,Double)] = {
 
 <a name="map" href="#wiki-topRowElems">#</a> matrix.**topRowElems**( numberOfElements ) : Matrix
 
-Returns the matrix containing only the top K elements in each row
-
+Returns the matrix containing only the top K greatest elements in each row as specified by the type-specific comparator. The new matrix pipe has the elements sorted in decreasing order per row key. 
 ```scala
 // Returns the matrix with top 10 elements
+// TODO: add example
 val topkMatrix = matrix.topRowElems(10)
 ```
 
@@ -130,23 +130,24 @@ Returns the matrix containing the L2 row-normalized elements of the original mat
 
 ```scala
 // Returns the adjacency matrix of the follow graph normalized by outdegree
+// TODO: add example
 val matrixL2Norm = matrix.rowL2Normalize
 ```
 
 <a name="map" href="#wiki-rowMeanCentering">#</a> matrix.**rowMeanCentering** : Matrix
 
-Returns the matrix containing the row-mean centered elements of the original matrix
+Returns the matrix containing the row-mean centered elements of the original matrix, by computing the mean per each row and substracting it from the row elements, such that the original mean value is now zero. (the code is shown above in the mapRows example)
 ```scala
 // Substracts all of the row-wise means from all the elements
 val matrixCentered = matrix.rowMeanCentering
 ```
 
-
 <a name="map" href="#wiki-rowSizeAveStdev">#</a> matrix.**rowSizeAveStdev** : Matrix
 
-Computes the row size, ave and stdev and returns a k x 3 matrix containing the stats
+Computes the row size, average and standard deviation returning a new kx3 matrix where each row is mapped to the 3 values. 
 ```scala
 // Computes the row stats
+// TODO: add example
 val matrixRowStats = matrix.rowSizeAveStdev
 def rowColValSymbols : List[Symbol] = List(rowSym, colSym, valSym)
 ```
@@ -158,7 +159,7 @@ Column vector operations are similar to the row vector ones, where all function 
 
 ## <a name="matrix-operations" href="#wiki-matrix-operations"> **Matrix** operations</a>
 
-<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 * ( *matrix2* ) : Matrix
+<a name="map" href="#wiki-matrixProduct">#</a>  matrix1 *  *matrix2*  : Matrix
 
 Computes the product of two matrices
 ```scala
@@ -183,7 +184,7 @@ Computes the element-wise merging of two matrices
 matrix1.elemWiseOp(matrix2)((x,y) => x/y)
 ```
 
-<a name="map" href="#wiki-matrixSum">#</a>  matrix1 **+** (matrix2) : Matrix
+<a name="map" href="#wiki-matrixSum">#</a>  matrix1 **+** matrix2 : Matrix
 
 Computes the sum of two matrices
 ```scala
@@ -192,7 +193,7 @@ matrixSum = matrix1 + matrix2
 ```
 
 
-<a name="map" href="#wiki-matrixDiff">#</a> matrix1 **-** (matrix2) : Matrix
+<a name="map" href="#wiki-matrixDiff">#</a> matrix1 **-** matrix2 : Matrix
 
 Computes the difference between two matrices
 ```scala
@@ -210,7 +211,7 @@ matrixProd = matrix1.hProd( matrix2 )
 
 <a name="map" href="#wiki-zip">#</a> matrix1.**zip**( matrix2/row/column ) : Matrix
  
-Merges the elements of the two matrices creating a matrix that has as values the pair tuples. Similarly, when zipping a matrix with a row or a vector, it zips the values of the row/column across all of the rows/columns of the matrix
+Merges the elements of the two matrices creating a matrix that has as values the pair tuples. Similarly, when zipping a matrix with a row or a vector, it zips the values of the row/column across all of the rows/columns of the matrix. The resulting value type is a pair tuple that has defined a Monoid trait.
 ```scala
 // Returns the matrix with elements of the type ( 0, elem2), ( elem1, 0) and (elem1, elem2)
 // matrix = 0 1 1
@@ -224,7 +225,7 @@ matrixVctPairs = matrix.zip ( rowVct )
 
 <a name="map" href="#wiki-nonZerosWith">#</a> matrix.**nonZerosWith**( Scalar )
 
-Combines the scalar on the right with all non-zeros in this matrix
+Zips the scalar on the right with all non-zeros in this matrix
 
 ```scala
 // Similar to zip, but combine the scalar on the right with all non-zeros in this matrix:
@@ -233,7 +234,7 @@ matrixProd = matrix1.nonZerosWith( 100 )
 
 <a name="map" href="#wiki-trace">#</a> matrix.**trace** : Scalar
 
-Computes the trace of a matrix
+Computes the trace of a matrix that is equal to the sum of the diagonal values of the matrix.
 ```scala
 // Computes the trace of a matrix
 trace = matrix.trace
@@ -272,8 +273,8 @@ matrixDiag = matrix.diagonal
 
 Constructs a matrix from a pipe.
 ```scala  
-// The matrix will contain all of the data from the pipe and will have the names of the row, column and value dimensions ‘a, ‘b and ‘c.
-val matrix = pipe.toMatrix(‘a,’b,’c)
+// The matrix will contain all of the data from the pipe and will have the names of the row, column and value dimensions ‘row, ‘col and ‘val. Again, the row and column types do not have to be numeric.
+val matrix = pipe.toMatrix(‘row,’col,’val)
 ```
 
 <a name="map" href="#wiki-mapToMatrix">#</a> pipe.**mapToMatrix**( fields ) { *mapping function* } : Matrix
@@ -296,7 +297,7 @@ val matrix = pipe.flatMapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, scala.
 
 <a name="map" href="#wiki-readTSV">#</a> Matrix.**readTSV**( filename ) : Matrix
 
-Loads a matrix from a TSV file that contains a triple per line
+Loads a matrix from a TSV file that contains a (row, column, element) triple per line.
 ```scala
 // The matrix contains the data from the TSV file
 val newMatrix = Matrix.readTSV( "input" )
@@ -306,7 +307,7 @@ val newMatrix = Matrix.readTSV( "input" )
 
 <a name="map" href="#wiki-pipe">#</a> matrix.**pipe** : RichPipe
 
-Returns the pipe associated with the matrix. The pipe contains tuples of three elements that can be accessed using matrix.rowSym, matrix.colSym, matrix.valSym.
+Returns the pipe associated with the matrix. The pipe contains tuples of the three (row,column,value) elements that can be accessed either using the field names or by using the Matrix class variables matrix.rowSym, matrix.colSym, matrix.valSym. 
 ```scala
 // The new pipe contains all of the triples data in matrix
 val newPipe = matrix.pipe
@@ -314,19 +315,19 @@ val newPipe = matrix.pipe
 
 <a name="map" href="#wiki-pipeAs">#</a> matrix.**pipeAs**( toFields ) : RichPipe
 
-Returns the list of the fields of the pipe associated with the matrix: matrix.rowSym, matrix.colSym, matrix.valSym.
+Returns the matrix pipe with the fields renamed
 ```scala
-// The new pipe contains all of the triples data in matrix renamed to
-val pipeFields = matrix.pipeAs( ‘a, ‘b, ‘c)
+// The new pipe contains all of the triples data in matrix renamed to ('user,'movie,'similarity)
+val pipeFields = matrix.pipeAs( ‘user, ‘movie, ‘similarity)
 ```
 
 
-<a name="map" href="#wiki-write">#</a> matrix.**write**( toFields ) : Matrix
+<a name="map" href="#wiki-write">#</a> matrix.**write**( src, outFields ) : Matrix
 
-Writes to a sink and return the matrix data for further processing.
+Writes to a sink and returns the matrix data for further processing.
 ```scala
-// Writes to a sink and return the matrix data for further processing.
-matrix.write( “output” )
+// Writes to a sink and returns the matrix data for further processing.
+matrix.write( Tsv("output") )
 ```
 
 ## <a name="other-functions" href="#wiki-other-functions"> **Other** functions</a>
@@ -349,7 +350,7 @@ val pipeFields = matrix.fields
 
 <a name="map" href="#wiki-withSizeHint">#</a> matrix.**withSizeHint** : Matrix
 
-Adds a SizeHint to the matrix
+Adds a SizeHint to the matrix. The size hint specifies the approximate value of the dimensions of the matrix and impacts the type of joins that. If set to true, the skewness flag triggers an additional split of the data over a set of random keys to evenly distribute the computation.
 ```scala
 // The new matrix has a new SizeHint
 val newMatrix = matrix.withSizeHint( 4000, 4000 )
