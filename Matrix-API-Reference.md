@@ -340,18 +340,17 @@ Returns the list of the fields of the pipe associated with the matrix: matrix.ro
 val pipeFields = matrix.fields
 ```
 
-<a name="map" href="#wiki-hasHint">#</a> matrix.**hasHint** : SizeHint
-
-Returns the list of the fields of the pipe associated with the matrix: matrix.rowSym, matrix.colSym, matrix.valSym.
-```scala
-// The new pipe contains all of the triples data in matrix
-val pipeFields = matrix.fields
-```
-
 <a name="map" href="#wiki-withSizeHint">#</a> matrix.**withSizeHint** : Matrix
 
 Adds a SizeHint to the matrix. The size hint specifies the approximate value of the dimensions of the matrix and impacts the type of joins that. If set to true, the skewness flag triggers an additional split of the data over a set of random keys to evenly distribute the computation.
 ```scala
 // The new matrix has a new SizeHint
 val newMatrix = matrix.withSizeHint( 4000, 4000 )
+```
+<a name="map" href="#wiki-hasHint">#</a> matrix.**hasHint** : SizeHint
+
+Returns true if the matrix has a size hint.
+```scala
+// Check if the matrix has a sizeHint set.
+if (!matrix.hasHint) matrix.withSizeHint(newHint)
 ```
