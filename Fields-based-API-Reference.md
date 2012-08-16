@@ -288,6 +288,14 @@ expenses.groupBy('shoppingLocation) { _.sum('cost) }
 expenses.groupBy('shoppingLocation) { _.sum('cost -> 'totalCost) }
 ```
 
+<a name="max" href="#wiki-max">#</a> group.**max**(*field*), group.**min**(*field*)
+
+Computes the largest or smallest element of a group.
+
+```scala
+expenses.groupBy('shoppingLocation) { _.max('cost) }
+```
+
 <a name="count" href="#wiki-count">#</a> group.**count**(*field*){*function*}
 
 Counts the number of rows in a group that satisfy some predicate.
@@ -328,6 +336,14 @@ Like reduce, but all the work happens on the reduce side (so the fold function i
 ### reducers
 
 <a name="reducers" href="#wiki-reducers">#</a> group.**reducers**(*number*)
+
+### Chained group operations
+
+You can chain together multiple GroupBuilder operations to apply different reductions to different fields:
+
+```scala
+group.sum('x).max('y)
+```
 
 ### pivot, unpivot
 
