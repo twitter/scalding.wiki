@@ -31,7 +31,6 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [How Twitter is doing its part to democratize big data](http://gigaom.com/cloud/how-twitter-is-doing-its-part-to-democratize-big-data/)
 * [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
 * [Meet the combo powering Hadoop at Etsy, Airbnb and Climate Corp.](http://gigaom.com/data/meet-the-combo-behind-etsy-airbnb-and-climate-corp-hadoop-jobs/)
-* [Scalding for the Impatient](http://sujitpal.blogspot.com/2012/08/scalding-for-impatient.html)
 
 ## Other
 * [[Using Scalding with other versions of Scala]]
