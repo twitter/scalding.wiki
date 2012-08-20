@@ -1,6 +1,7 @@
 The field based API toList should not be used if the size of the list in a groupBy is very large/not known in advance. toList doesn't decrease the data size significantly, and it stands a good chance of creating OOM errors if the lists get too long.A good alternative to toList is to use pack/unpack and reduce. Use pack to convert the tuples into an object, then do a groupBy with a reduce function inside it and have your logic to process the grouped items, combine them etc. 
 
 Example:
+
 1.val res_pipe= inputpipe.groupBy('firstname){
  .toList['lastname]
 }
