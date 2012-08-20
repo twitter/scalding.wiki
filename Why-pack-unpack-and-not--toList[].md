@@ -26,7 +26,7 @@ val person= new ProfileData(firstname= firstname,lastname= lastname)
        lastname= personAccumulated.lastname + ","+ person.lastname,
        )
        combined_lastname_person
-}.unpack\[Person\]('combinedperson->('firstname,'lastname))
+}.unpack"["Person"]"('combinedperson->('firstname,'lastname))
 //comma separated last names
 }
 
