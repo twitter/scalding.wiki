@@ -4,7 +4,7 @@ To get started with Scalding, first clone the [Scalding repository](https://gith
 
     git clone git@github.com:twitter/scalding.git
 
-Next, build the code using [sbt](https://github.com/harrah/xsbt/wiki) (a standard Scala build tool). Make sure you have Scala (download [here](http://www.scala-lang.org/downloads)) and sbt 0.11 installed (see [here](https://github.com/harrah/xsbt/wiki/Getting-Started-Setup) for instructions; Mac OS X folks using Homebrew can also check out [[this page|Scala and sbt for Homebrew users]] to get their Scala and sbt versions correct), and run the following commands:
+Next, build the code using [sbt](https://github.com/harrah/xsbt/wiki) (a standard Scala build tool). Make sure you have Scala (download [here](http://www.scala-lang.org/downloads)) and sbt 0.11 installed (see [here](https://github.com/harrah/xsbt/wiki/Getting-Started-Setup) for instructions; Mac OS X folks using Homebrew can also check out [[this page|Scala and sbt for Homebrew users]] to get their Scala and sbt versions correct; Mac OS X folks using MacPorts can also check out [[this page|Scala and sbt for MacPorts users]] to handle sbt 0.12), and run the following commands:
 
     sbt update
     sbt test
