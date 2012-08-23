@@ -27,3 +27,7 @@ As of this writing, MacPorts (2.1.2) installs sbt 0.12, which is not supported b
     +resolvers += Resolver.url("artifactory", url("http://scalasbt.artifactoryonline.com/scalasbt/sbt-plugin-releases"))(Resolver.ivyStylePatterns)
     
     +addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "0.8.3")
+
+You will also need to manually patch /opt/local/bin/sbt or set JAVA_OPTS to (recommendation from master sbt code site):
+
+    JAVA_OPTS="-Xms512M -Xmx1536M -Xss1M -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=384M"
