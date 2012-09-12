@@ -12,6 +12,16 @@ We use Scalding often, for everything from custom ad targeting algorithms, marke
 </p>
 </td>
 </tr>
+<tr>
+<td>
+<a href="http://etsy.com">Etsy</a>
+</td>
+<td>
+<p>
+We're starting to use Scalding alongside the JRuby Cascading stack described <a href="http://codeascraft.etsy.com/2010/02/24/analyzing-etsys-data-with-hadoop-and-cascading/">here</a>. More to come as we use it further.
+</p>
+</td>
+</tr>
 
 <tr>
 <td>
