@@ -22,6 +22,16 @@ We're starting to use Scalding alongside the JRuby Cascading stack described <a 
 </p>
 </td>
 </tr>
+<tr>
+<td>
+<a href="http://www.ebay.com">eBay</a>
+</td>
+<td>
+<p>
+We use Scalding in our Search organization for ad-hoc data analysis jobs as well as more mature data pipelines that feed our production systems. 
+</p>
+</td>
+</tr>
 
 <tr>
 <td>
