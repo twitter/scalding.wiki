@@ -2,6 +2,12 @@ Feel free to add new questions and to ping [@Scalding](http://twitter.com/scaldi
 
 # Running Scalding
 
+### Who actually uses Scalding?
+
+Twitter uses it in production all over the place!
+
+Check out our [Powered By](https://github.com/twitter/scalding/wiki/Powered-By) page for more examples.
+
 ### Can Scalding be run on Amazon's Elastic MapReduce?
 
 Yes! See the [cascading-user group discussion](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/5RfJa8n1JPo).  We would like to see someone prepare a patch for scald.rb to handle submission of scalding jobs to EMR.
