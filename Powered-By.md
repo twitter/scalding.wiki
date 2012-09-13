@@ -32,6 +32,16 @@ We use Scalding in our Search organization for ad-hoc data analysis jobs as well
 </p>
 </td>
 </tr>
+<tr>
+<td>
+<a href="http:/gatling-tool.org">Gatling</a>
+</td>
+<td>
+<p>
+We've just rebuilt our reports generation module on top of Scalding. Handy API on top of an efficient engine. 
+</p>
+</td>
+</tr>
 
 <tr>
 <td>
