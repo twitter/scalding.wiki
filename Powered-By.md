@@ -48,7 +48,7 @@ We've just rebuilt our reports generation module on top of Scalding. Handy API o
 </td>
 <td>
 <p>
-See Sonar's [job listings](http://www.sonar.me/jobs).
+See Sonar's <a href="http://www.sonar.me/jobs">job listings</a>.
 </p>
 </td>
 </tr>
