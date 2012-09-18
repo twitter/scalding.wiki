@@ -37,6 +37,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Scala and sbt for Homebrew users]]
 * [[Scala and sbt for MacPorts users]]
 * [[Comparison to Scrunch and Scoobi]]
+* [[Powered-By]] see who is using scalding in production.
 
 ## Documentation Todo
 * [[scald.rb]]
