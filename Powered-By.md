@@ -34,7 +34,7 @@ We use Scalding in our Search organization for ad-hoc data analysis jobs as well
 </tr>
 <tr>
 <td>
-<a href="http:/gatling-tool.org">Gatling</a>
+<a href="http://gatling-tool.org">Gatling</a>
 </td>
 <td>
 <p>
@@ -42,6 +42,17 @@ We've just rebuilt our reports generation module on top of Scalding. Handy API o
 </p>
 </td>
 </tr>
+<tr>
+<td>
+<a href="http://www.sonar.me/">Sonar</a>
+</td>
+<td>
+<p>
+See Sonar's [job listings](http://www.sonar.me/jobs).
+</p>
+</td>
+</tr>
+
 
 <tr>
 <td>
