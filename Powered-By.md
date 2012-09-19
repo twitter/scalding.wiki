@@ -48,7 +48,7 @@ We've just rebuilt our reports generation module on top of Scalding. Handy API o
 </td>
 <td>
 <p>
-See Sonar's <a href="http://www.sonar.me/jobs">job listings</a>.
+Our platform is built on Hadoop, Scalding, Cassandra and Storm. See Sonar's <a href="http://www.sonar.me/jobs">job listings</a>.
 </p>
 </td>
 </tr>
