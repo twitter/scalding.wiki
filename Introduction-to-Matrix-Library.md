@@ -37,7 +37,7 @@ For more information on algebraic structures see: [Algebraic_structure(Wikipedia
 
 ## Graph nodes outdegrees
 
-Graphs have a straighforward representation with Matrix library as adjacency matrices so we will use the library to compute the outdegrees of the nodes in the graph.
+Graphs have a straightforward representation in Matrix library as adjacency matrices. We will use the library to compute the outdegrees of the nodes in the graph.
 
 ```scala
 package com.twitter.scalding.examples
