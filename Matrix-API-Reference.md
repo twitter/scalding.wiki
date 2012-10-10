@@ -349,7 +349,7 @@ Returns true if the matrix has a size hint.
 if (!matrix.hasHint) matrix.withSizeHint(newHint)
 ```
 
-## Next steps.
+## Next steps
 ### Looking for the introduction or the tutorials? Here are the links:
 * [Introduction to Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
 * [Matrix tutorials](https://github.com/twitter/scalding/tree/master/tutorial)
