@@ -37,7 +37,7 @@ For more information on algebraic structures see: [Algebraic_structure(Wikipedia
 
 ## Graph nodes outdegrees
 
-Graphs have a straighforward representation with Matrix library as adjacency matrices.
+Graphs have a straighforward representation with Matrix library as adjacency matrices so we will use the library to compute the outdegrees of the nodes in the graph.
 
 ```scala
 package com.twitter.scalding.examples
@@ -58,6 +58,8 @@ class GraphOutDegreeJob(args : Args) extends Job(args) {
   adjacencyMatrix.sumColVectors.write( Tsv( args("output") ) )
 }
 ```
+
+We convert a pipe of triples to a sparse matrix where element[i,j] represents and edge between row[i] and column[j]. We then sum the values of the columns together into a column vector that has the outdegree of node[i] at row[i].
 
 
 ### Next steps
