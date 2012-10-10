@@ -60,4 +60,5 @@ class WordCountJob(args : Args) extends Job(args) {
 
 
 ### Next steps
-* [Matrix API Reference](https://github.com/twitter/scalding/wiki/Matrix-API-Reference): includes code snippets explaining different kinds of matrix functions (e.g., sumRowVectors, matrix product, element-wise product, diagonal, topRowElems) and much more.
+* Read the [Matrix API Reference](https://github.com/twitter/scalding/wiki/Matrix-API-Reference): includes code snippets explaining different kinds of matrix functions (e.g., sumRowVectors, matrix product, element-wise product, diagonal, topRowElems) and much more.
+* Go over the [Matrix tutorials](https://github.com/twitter/scalding/tree/master/tutorial): the tutorials range from one-liners to more complex examples that show real applications of the Matrix functions to graph problems and text processing.
