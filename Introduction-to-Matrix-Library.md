@@ -33,5 +33,31 @@ By allowing matrix values to be structured types we can work with higher-order t
 
 For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and the pages on [Monoid](http://en.wikipedia.org/wiki/Monoid), [Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29), [Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
 
+### Getting Started
+
+## Word Count
+
+Hadoop is a distributed system for counting words. Here is how it's done in Scalding.
+
+```scala
+package com.twitter.scalding.examples
+
+import com.twitter.scalding._
+
+class WordCountJob(args : Args) extends Job(args) {
+  TextLine( args("input") )
+    .flatMap('line -> 'word) { line : String => tokenize(line) }
+    .groupBy('word) { _.size }
+    .write( Tsv( args("output") ) )
+
+  // Split a piece of text into individual words.
+  def tokenize(text : String) : Array[String] = {
+    // Lowercase each word and remove punctuation.
+    text.toLowerCase.replaceAll("[^a-zA-Z0-9\\s]", "").split("\\s+")
+  }
+}
+```
+
+
 ### Next steps
 * [Matrix API Reference](https://github.com/twitter/scalding/wiki/Matrix-API-Reference): includes code snippets explaining different kinds of matrix functions (e.g., sumRowVectors, matrix product, element-wise product, diagonal, topRowElems) and much more.
