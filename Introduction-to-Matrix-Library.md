@@ -33,28 +33,29 @@ By allowing matrix values to be structured types we can work with higher-order t
 
 For more information on algebraic structures see: [Algebraic_structure(Wikipedia)](http://en.wikipedia.org/wiki/Algebraic_structure) and the pages on [Monoid](http://en.wikipedia.org/wiki/Monoid), [Group](http://en.wikipedia.org/wiki/Group_%28mathematics%29), [Ring](http://en.wikipedia.org/wiki/Ring_%28mathematics%29), [Field](http://en.wikipedia.org/wiki/Field_%28mathematics%29).
 
-### Getting Started
+### Getting Started. The "Hello World!" example for the Matrix library 
 
-## Word Count
+## Graph nodes outdegrees
 
-Hadoop is a distributed system for counting words. Here is how it's done in Scalding.
+Graphs have a straighforward representation with Matrix library as adjacency matrices.
 
 ```scala
 package com.twitter.scalding.examples
 
 import com.twitter.scalding._
+import com.twitter.scalding.mathematics.Matrix
 
-class WordCountJob(args : Args) extends Job(args) {
-  TextLine( args("input") )
-    .flatMap('line -> 'word) { line : String => tokenize(line) }
-    .groupBy('word) { _.size }
-    .write( Tsv( args("output") ) )
+class GraphOutDegreeJob(args : Args) extends Job(args) {
 
-  // Split a piece of text into individual words.
-  def tokenize(text : String) : Array[String] = {
-    // Lowercase each word and remove punctuation.
-    text.toLowerCase.replaceAll("[^a-zA-Z0-9\\s]", "").split("\\s+")
-  }
+  import Matrix._
+
+  val adjacencyMatrix = Tsv( args("input"), ('user1, 'user2, 'rel) )
+    .read
+    .toMatrix[Long,Long,Double]('user1, 'user2, 'rel)
+
+  // each row i represents all of the outgoing edges from i
+  // by summing out all of the columns we get the outdegree of i
+  adjacencyMatrix.sumColVectors.write( Tsv( args("output") ) )
 }
 ```
 
