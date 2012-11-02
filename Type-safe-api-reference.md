@@ -46,7 +46,7 @@ val words = books.flatMap { _.text.split("\s+") }
 ### filter
 
 ```scala
-def filter( f : T => Boolean) : TypedPipe[T]
+def filter(f : T => Boolean) : TypedPipe[T]
 ```
 
 Filters out rows.
