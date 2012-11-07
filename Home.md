@@ -1,7 +1,7 @@
 Zipkin is a distributed tracing system that helps us gather timing data for all the disparate services at Twitter.
 
 ## Getting help
-* [Cascading Google Group](https://groups.google.com/forum/?fromgroups=#!forum/zipkin-user).
+* [Cascading Google Group](https://groups.google.com/forum/?fromgroups=#!forum/zipkin-user)
 * [@ZipkinProject on Twitter](http://twitter.com/zipkinproject)
 
 ## Documentation
