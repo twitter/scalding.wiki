@@ -1,20 +1,52 @@
-Zipkin is a distributed tracing system that helps us gather timing data for all the disparate services at Twitter.
+Scalding is a Scala library that makes it easy to write MapReduce jobs in Hadoop. It's similar to other MapReduce platforms like Pig and Hive, but offers a higher level of abstraction by leveraging the full power of Scala and the JVM.
+
+Scalding is built on top of [Cascading](http://www.cascading.org/), a Java library that abstracts away much of the complexity of Hadoop (such as the need to write raw `map` and `reduce` functions).
 
 ## Getting help
-* [Cascading Google Group](https://groups.google.com/forum/?fromgroups=#!forum/zipkin-user)
-* [@ZipkinProject on Twitter](http://twitter.com/zipkinproject)
+* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). We are using this Google Group for Scalding questions as well.
+* [@Scalding on Twitter](http://twitter.com/scalding)
+* [[Frequently Asked Questions]]
 
 ## Documentation
-* See http://twitter.github.com/zipkin
+* Note: `sbt doc` will build scaladocs under the `target/2.8.1/api/` directory, which you can then open in your browser.
+* [[Getting Started]]
+* [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.  This also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
+* [[Type-safe API Reference]] (experimental).
+* [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
+* [[Matrix-API-Reference]] 
+* [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
+* [ThinkBigAnalytics's Scalding Workshop](https://github.com/ThinkBigAnalytics/scalding-workshop). Presented by [Dean Wampler](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
 
 ## Videos
-* TODO
+* [Scalding: Powerful & Concise MapReduce Programming](http://www.youtube.com/watch?v=LaAEhPoIm_A)
+* [Scalding lecture for UC Berkeley's Analyzing Big Data with Twitter class](http://blogs.ischool.berkeley.edu/i290-abdt-s12/2012/11/03/video-lecture-intro-to-scalding-by-posco-and-argyris/)
 
-## Presentations
-* TODO
+## How-tos
+* [[Scalding with CDH3U2 in a Maven project]]
+* [Running your Scalding jobs in Eclipse](http://hokiesuns.blogspot.com/2012/07/running-your-scalding-jobs-in-eclipse.html)
+* [Running scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
+* [Scalding for the impatient](http://sujitpal.blogspot.com/2012/08/scalding-for-impatient.html) great set of tutorials on using scalding walking through simple to more complex examples (including TF-IDF).
 
 ## Articles around the web
-* [Twitter Engineering Blog: Distributed Systems Tracing with Zipkin](http://engineering.twitter.com/2012/06/distributed-systems-tracing-with-zipkin.html).
+* [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf). Slides from Oscar's talk at Foursquare SF.
+* [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
+* [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
+* [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)
+* [Why Hadoop MapReduce needs Scala](http://speakerdeck.com/u/agemooij/p/why-hadoop-mapreduce-needs-scala)
+* [How Twitter is doing its part to democratize big data](http://gigaom.com/cloud/how-twitter-is-doing-its-part-to-democratize-big-data/)
+* [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
+* [Meet the combo powering Hadoop at Etsy, Airbnb and Climate Corp.](http://gigaom.com/data/meet-the-combo-behind-etsy-airbnb-and-climate-corp-hadoop-jobs/)
+* [Scalding wins a Bossie award from InfoWorld](http://www.infoworld.com/slideshow/65089/bossie-awards-2012-the-best-open-source-databases-202354#slide3)
 
 ## Other
-* [[Powered-By]] see who is using Zipkin in production.
+* [[Using Scalding with other versions of Scala]]
+* [[Scala and sbt for Homebrew users]]
+* [[Scala and sbt for MacPorts users]]
+* [[Comparison to Scrunch and Scoobi]]
+* [[Powered-By]] see who is using scalding in production.
+
+## Documentation Todo
+* [[scald.rb]]
+* [[Reading/Writing Source and Sink Taps]]
+* [[Scalding on Amazon Elastic MapReduce]]
+* [[Brief Introduction to Cascading]]
