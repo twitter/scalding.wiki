@@ -1,0 +1,4 @@
+Scalding sources are how you get data into and out of your scalding jobs. There are several useful sources baked into the project and a few more in the [scalding-commons](https://github.com/twitter/scalding-commons/tree/develop/src/main/scala/com/twitter/scalding/commons/source) repository. Here are a few basic ones to get you started:
+* File-based Sources (e.g. `TextLine`, `TSV`): These read from (or write to) an underlying file and support different types of formatting.
+* IterableSource: A simple source useful for loading data in a Scala collection into your scalding job (e.g.
+`IterableSource(List(4,8,15,16,23,42))`).
