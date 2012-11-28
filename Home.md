@@ -14,6 +14,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Type-safe API Reference]] (experimental).
 * [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
 * [[Matrix-API-Reference]] 
+* [[Scalding Sources]]
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
 * [ThinkBigAnalytics's Scalding Workshop](https://github.com/ThinkBigAnalytics/scalding-workshop). Presented by [Dean Wampler](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
 
