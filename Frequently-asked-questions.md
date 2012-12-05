@@ -20,6 +20,10 @@ Yes! See the [cascading-user group discussion](https://groups.google.com/forum/?
 
 Pass the option `--tool.partialok` to your job and it will ignore any missing data. It's safer to work around by either filling with place-holder empty files, or writing sources that will skip known-missing dates. Using that option by default is very dangerous.
 
+### I receive this error when running `sbt update`: <tt>Error occurred during initialization of VM. Incompatible minimum and maximum heap sizes specified</tt>
+
+In your sbt script, set `local min=$(( $mem / 2 ))` 
+
 # Writing Jobs
 
 ### How do I perform windowed calculations (for example, moving average) in Scalding?
