@@ -37,6 +37,23 @@ We recommend cases classes **defined outside of your Job**. Case classes defined
 
 See the [discussion on cascading-user](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/kjpohwyC03Y).
 
+### How do I access the jobConf?
+
+If you want to update the jobConf in your job, the way to do it is to override the config method in Job:
+
+https://github.com/twitter/scalding/blob/develop/src/main/scala/com/twitter/scalding/Job.scala#L95
+
+If you really want to just read from the jobConf, you can do it with code like:
+```scala
+implicitly[Mode] match {
+  case Hdfs(_, configuration) => {
+    // use the configuration which is an instance of Configuration
+  }
+  case _ => error("Not running on Hadoop! (maybe cascading local mode?)")
+}
+```
+See this discussion: https://groups.google.com/forum/?fromgroups=#!topic/cascading-user/YppTLebWds8
+
 # Contributing code
 
 ### Do you accept pull requests?
