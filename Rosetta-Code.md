@@ -77,11 +77,10 @@ STORE word_counts INTO 'word_counts.tsv';
 
 (defmapcatop tokenize [text] (seq (.split text "\\s+")))
 
-(defn word-count [input]
-  (?<- (hfs-textline "output.tsv") [?word ?count]
-       ((hfs-textline "tweets.tsv") ?textline)
-       (tokenize ?textline :> ?word)
-       (c/count ?count)))
+(?<- (hfs-textline "output.tsv") [?word ?count]
+     ((hfs-textline "tweets.tsv") ?textline)
+     (tokenize ?textline :> ?word)
+     (c/count ?count)))
 ```
 
 ### Scalding
