@@ -75,8 +75,7 @@ STORE word_counts INTO 'word_counts.tsv';
 ```clojure
 (cascalog.repl/bootstrap)
 
-(defmapcatop tokenize [text]
-  (seq (.split text "\\s+")))
+(defmapcatop tokenize [text] (seq (.split text "\\s+")))
 
 (defn word-count [input]
   (?<- (hfs-textline "output.tsv") [?word ?count]
