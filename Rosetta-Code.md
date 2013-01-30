@@ -73,26 +73,28 @@ STORE word_counts INTO 'word_counts.tsv';
 ### Cascalog
 
 ```clojure
-; Takes a single piece of text as input.
-; Outputs a tuple for each word in the text.
+(cascalog.repl/bootstrap)
+
 (defmapcatop tokenize [text]
   (seq (.split text "\\s+")))
 
 (defn word-count [input]
-  (<- [?word ?count]
-      (input ?textline)
-      (tokenize ?textline :> ?word)
-      (c/count ?count)))
-
-(?- (stdout) (word-count (hfs-textline "tweets.tsv")))
+  (?<- (hfs-textline "output.tsv") [?word ?count]
+       ((hfs-textline "tweets.tsv") ?textline)
+       (tokenize ?textline :> ?word)
+       (c/count ?count)))
 ```
 
 ### Scalding
 ```scala
-Tsv("tweets.tsv", 'text)
-  .flatMap('text -> 'word) { text : String => text.split("\\s+") }
-  .groupBy('word) { _.size }
-  .write(Tsv("word_counts.tsv"))
+import com.twitter.scalding._
+
+class ScaldingTestJob(args: Args) extends Job(args) {
+  Tsv("tweets.tsv", 'text)
+    .flatMap('text -> 'word) { text : String => text.split("\\s+") }
+    .groupBy('word) { _.size }
+    .write(Tsv("word_counts.tsv"))
+}
 ```
 
 ## Distributed Grep
