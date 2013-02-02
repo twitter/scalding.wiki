@@ -35,7 +35,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
 * [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
-* [Fastest Growing County in US, 1969-2011](https://gist.github.com/4696053)
+* [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
 
 ## Articles around the web
 * [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf). Slides from Oscar's talk at Foursquare SF.
