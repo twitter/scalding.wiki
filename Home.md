@@ -34,6 +34,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
 * [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
 * [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
+* [Portfolio Management in Scalding(http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 
 ## Articles around the web
 * [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf). Slides from Oscar's talk at Foursquare SF.
