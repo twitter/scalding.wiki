@@ -27,7 +27,8 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## How-tos
 * [[Scalding with CDH3U2 in a Maven project]]
 * [Running your Scalding jobs in Eclipse](http://hokiesuns.blogspot.com/2012/07/running-your-scalding-jobs-in-eclipse.html)
-* [Running scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
+* [Running Scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
+* [Running Scalding with HBase support](https://github.com/kianwilcox/hbase-scalding)
 
 ## Tutorials
 
