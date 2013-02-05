@@ -15,16 +15,16 @@ In addition, matrix library contains
 
 Value operations work over individual values in a matrix, usually transforming them in some way. 
 
-<a name="map" href="#wiki-mapValues">#</a>  mat.**mapValues**( *mapping function* ): Matrix
+<a name="map" href="#wiki-mapValues">#</a>  mat.<b>mapValues</b>( *mapping function* ): Matrix
 
 Maps the values of the matrix to new values using a function
 
 ```scala
 // The new matrix contains the elements from the original matrix multiplied by 2
-val squaredMatrix = matrix.mapValues{ value : Int => value * 2 }
+val doubledMatrix = matrix.mapValues{ value : Int => value * 2 }
 ```
 
-<a name="map" href="#wiki-filterValues">#</a> mat.**filterValues**( *filter function* ) : Matrix
+<a name="map" href="#wiki-filterValues">#</a> mat.<b>filterValues</b>( *filter function* ) : Matrix
 
 Keep only the values of the matrix that set the function to true
 
@@ -34,7 +34,7 @@ val filteredMatrix = matrix.filterValues{ _ > 0 }
 ```
 
 
-<a name="map" href="#wiki-binarizeAs">#</a> mat.**binarizeAs[NewValT]** : Matrix
+<a name="map" href="#wiki-binarizeAs">#</a> mat.<b>binarizeAs[NewValT]</b> : Matrix
 
 Sets all of the non-zero values of the matrix to the one element of the type
 
@@ -51,7 +51,7 @@ Vectors are represented as pipes of pairs of indexes and values. There are two c
 
 ### RowVector operations
  
-<a name="map" href="#wiki-getRow">#</a> mat.**getRow**( rowNumber ) : RowVector
+<a name="map" href="#wiki-getRow">#</a> mat.<b>getRow</b>( rowNumber ) : RowVector
 
 Returns the row indexed with the specified value from the original matrix
 ```scala
@@ -61,7 +61,7 @@ val row = matrix.getRow(3)
 val row = matrix.getRow("France")
 ```
 
-<a name="map" href="#wiki-reduceRowVectors">#</a> matrix.**reduceRowVectors**{ *reduce function* } : RowVector
+<a name="map" href="#wiki-reduceRowVectors">#</a> matrix.<b>reduceRowVectors</b>{ *reduce function* } : RowVector
 
 Reduces all row vectors into a single row vector using a associative pairwise aggregation function
 ```scala
@@ -73,7 +73,7 @@ Reduces all row vectors into a single row vector using a associative pairwise ag
 val rowProd = matrix.reduceRowVectors { (x,y) => x * y }
 ```
 
-<a name="map" href="#wiki-sumRowVectors">#</a> matrix.**sumRowVectors** : RowVector
+<a name="map" href="#wiki-sumRowVectors">#</a> matrix.<b>sumRowVectors</b> : RowVector
 
 Reduces all row vectors into the sum row vector
 ```scala
@@ -81,7 +81,7 @@ Reduces all row vectors into the sum row vector
 val rowSum = matrix.sumRowVectors
 ```
 
-<a name="map" href="#wiki-mapRows">#</a> matrix.**mapRows**{ *mapping function* } : Matrix
+<a name="map" href="#wiki-mapRows">#</a> matrix.<b>mapRows</b>{ *mapping function* } : Matrix
 
 Maps each of the row vectors into a new row vector using a function over the list of non-zero elements in the original rows
 ```scala
@@ -96,7 +96,7 @@ def meanCenter[T](vct: Iterable[(T,Double)]) : Iterable[(T,Double)] = {
 }
 ```
 
-<a name="map" href="#wiki-topRowElems">#</a> matrix.**topRowElems**( numberOfElements ) : Matrix
+<a name="map" href="#wiki-topRowElems">#</a> matrix.<b>topRowElems</b>( numberOfElements ) : Matrix
 
 Returns the matrix containing only the top K greatest elements in each row as specified by the type-specific comparator. The new matrix pipe has the elements sorted in decreasing order per row key. 
 ```scala
@@ -105,7 +105,7 @@ Returns the matrix containing only the top K greatest elements in each row as sp
 val topkMatrix = matrix.topRowElems(10)
 ```
 
-<a name="map" href="#wiki-rowL1Normalize">#</a> matrix.**rowL1Normalize** : Matrix
+<a name="map" href="#wiki-rowL1Normalize">#</a> matrix.<b>rowL1Normalize</b> : Matrix
 
 Returns the matrix containing the L1 row-normalized elements of the original matrix
 ```scala
@@ -119,7 +119,7 @@ Returns the matrix containing the L1 row-normalized elements of the original mat
 val matrixL1Norm = matrix.rowL1Normalize
 ```
 
-<a name="map" href="#wiki-rowL2Normalize">#</a> matrix.**rowL2Normalize** : Matrix
+<a name="map" href="#wiki-rowL2Normalize">#</a> matrix.<b>rowL2Normalize</b> : Matrix
 
 Returns the matrix containing the L2 row-normalized elements of the original matrix
 ```scala
