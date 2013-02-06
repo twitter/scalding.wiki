@@ -232,7 +232,7 @@ These are implemented in
 [src](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/ReduceOperations.scala) 
 
 
-Here is an overview of some of the most used ones:
+Here is an overview of some of the most popular:
 
 
 <a name="size" href="#wiki-size">#</a> group.<b>size</b>(<i>name</i>)
@@ -279,6 +279,8 @@ wordCounts.groupBy('count) { _.mkString('word, ",") }
 // Same, but call the new column "words".
 wordCounts.groupBy('count) { _.mkString('word -> 'words, ",") }
 ```
+
+<a name="approxUniques" href="#wiki-approxUniques">#</a> group.<b>approxUniques</b>(<i>fields</i> -> <i>fieldsOut<i>, <i>errPercent=1.0</i>)
 
 <a name="toList" href="#wiki-toList">#</a> group.<b>toList</b>[<i>Type</i>](<i>field</i>)
 
@@ -356,7 +358,7 @@ expenses.groupBy('shoppingLocation) {
 ```
 
 
-### take, sortWithTake
+### take, takeWhile, sortWithTake, sortedTake, sortedReverseTake, head, last
 
 <a name="take" href="#wiki-take">#</a> group.<b>take</b>(<i>number</i>)
 ```scala
@@ -366,11 +368,6 @@ groupBy('shoppingLocation) {
 ```
 
 <a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>
-```scala
-groupBy('shoppingLocation) {
- _.sortWithTake('cost, 100)
-}
-```
 
 ### reducers
 
