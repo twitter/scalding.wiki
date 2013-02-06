@@ -276,7 +276,7 @@ Constructs a matrix from a pipe.
 val matrix = pipe.toMatrix(‘row,’col,’val)
 ```
 
-<a name="map" href="#wiki-mapToMatrix">#</a> pipe.**mapToMatrix**( fields ) { *mapping function* } : Matrix
+<a name="map" href="#wiki-mapToMatrix">#</a> pipe.<b>mapToMatrix</b>( fields ) { *mapping function* } : Matrix
 
 Constructs a matrix from a pipe by applying first a mapping function
 ```scala 
