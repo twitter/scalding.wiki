@@ -160,4 +160,18 @@ Scalding automatically knows how to sum tuples (it does so element-wise, see [Ge
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
 
-Mention: pipe.typed, and TypedPipe.from.
+If you `import TDsl._` you get an enrichment on cascading Pipe objects to jump into a Typed block:
+
+```scala
+  pipe.typed(('in0, 'in1) -> 'out) { tpipe : TypedPipe[(Int,Int)] =>
+  // let's group all:
+    tpipe.groupBy { x => 1 }
+     .mapValues { tup => tup._1 + tup._2 }
+     .sum
+     .values // discard the key which is 1
+  }
+  //The above sums all the tuples and returns a TypedPipe[Int] which has the total sum, which
+  // Is this converted back into a cascading Pipe with the Field("out") and a single Tuple holding the sum
+```
+
+If you want to convert directly to a TypedPipe, you use: `mypipe.toTypedPipe[T](myFieldsHere)`. To go from a TypedPipe[T] to a pipe, you call the `TypedPipe.toPipe(f: Fields)` method.
