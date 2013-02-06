@@ -34,7 +34,7 @@ val filteredMatrix = matrix.filterValues{ _ > 0 }
 ```
 
 
-<a name="map" href="#wiki-binarizeAs">#</a> mat.<b>binarizeAs[NewValT]</b> : Matrix
+<a name="map" href="#wiki-binarizeAs">#</a> mat.<b>binarizeAs</b>[NewValT] : Matrix
 
 Sets all of the non-zero values of the matrix to the one element of the type
 
@@ -124,11 +124,16 @@ val matrixL1Norm = matrix.rowL1Normalize
 Returns the matrix containing the L2 row-normalized elements of the original matrix
 ```scala
 // Returns the adjacency matrix of the follow graph normalized by outdegree
-// TODO: add example
+// matrix = 3 0 4
+//          0 0 0
+//          2 0 0
+// matrixL1Norm = 0.6 0 0.8
+//                0   0 0
+//                1   0 0
 val matrixL2Norm = matrix.rowL2Normalize
 ```
 
-<a name="map" href="#wiki-rowMeanCentering">#</a> matrix.**rowMeanCentering** : Matrix
+<a name="map" href="#wiki-rowMeanCentering">#</a> matrix.<b>rowMeanCentering</b> : Matrix
 
 Returns the matrix containing the row-mean centered elements of the original matrix, by computing the mean per each row and substracting it from the row elements, such that the original mean value is now zero. (the code is shown above in the mapRows example)
 ```scala
@@ -136,7 +141,7 @@ Returns the matrix containing the row-mean centered elements of the original mat
 val matrixCentered = matrix.rowMeanCentering
 ```
 
-<a name="map" href="#wiki-rowSizeAveStdev">#</a> matrix.**rowSizeAveStdev** : Matrix
+<a name="map" href="#wiki-rowSizeAveStdev">#</a> matrix.<b>rowSizeAveStdev</b> : Matrix
 
 Computes the row size, average and standard deviation returning a new kx3 matrix where each row is mapped to the 3 values. 
 ```scala
@@ -170,7 +175,7 @@ val matrixDiv = matrix / 100
 ```
 
 
-<a name="map" href="#wiki-elemWiseOp">#</a> matrix1.**elemWiseOp**( matrix2 ){ *function* }
+<a name="map" href="#wiki-elemWiseOp">#</a> matrix1.<b>elemWiseOp</b>( matrix2 ){ *function* }
 
 Computes the element-wise merging of two matrices
 ```scala
@@ -195,7 +200,7 @@ Computes the difference between two matrices
 matrixDiff = matrix1 - matrix2
 ```
 
-<a name="map" href="#wiki-hProd">#</a> matrix1.**hProd**( matrix2 ) : Matrix
+<a name="map" href="#wiki-hProd">#</a> matrix1.<b>hProd</b>( matrix2 ) : Matrix
 
 Computes the element-wise product of two matrices
 ```scala
@@ -203,7 +208,7 @@ Computes the element-wise product of two matrices
 matrixProd = matrix1.hProd( matrix2 )
 ```
 
-<a name="map" href="#wiki-zip">#</a> matrix1.**zip**( matrix2/row/column ) : Matrix
+<a name="map" href="#wiki-zip">#</a> matrix1.<b>zip</b>( matrix2/row/column ) : Matrix
  
 Merges the elements of the two matrices creating a matrix that has as values the pair tuples. Similarly, when zipping a matrix with a row or a vector, it zips the values of the row/column across all of the rows/columns of the matrix. The resulting value type is a pair tuple that has defined a Monoid trait.
 ```scala
@@ -217,7 +222,7 @@ matrixPairs = matrix1.zip( matrix2 )
 matrixVctPairs = matrix.zip ( rowVct )
 ```
 
-<a name="map" href="#wiki-nonZerosWith">#</a> matrix.**nonZerosWith**( Scalar )
+<a name="map" href="#wiki-nonZerosWith">#</a> matrix.<b>nonZerosWith</b>( Scalar )
 
 Zips the scalar on the right with all non-zeros in this matrix
 
@@ -226,7 +231,7 @@ Zips the scalar on the right with all non-zeros in this matrix
 matrixProd = matrix1.nonZerosWith( 100 )
 ```
 
-<a name="map" href="#wiki-trace">#</a> matrix.**trace** : Scalar
+<a name="map" href="#wiki-trace">#</a> matrix.<b>trace</b> : Scalar
 
 Computes the trace of a matrix that is equal to the sum of the diagonal values of the matrix.
 ```scala
@@ -234,7 +239,7 @@ Computes the trace of a matrix that is equal to the sum of the diagonal values o
 trace = matrix.trace
 ```
 
-<a name="map" href="#wiki-sum">#</a> matrix.**sum** : Scalar
+<a name="map" href="#wiki-sum">#</a> matrix.<b>sum</b> : Scalar
 
 Computes the sum of the elements of a matrix
 ```scala
@@ -242,7 +247,7 @@ Computes the sum of the elements of a matrix
 sum = matrix.sum
 ```
 
-<a name="map" href="#wiki-transpose">#</a> matrix.**transpose** : Matrix
+<a name="map" href="#wiki-transpose">#</a> matrix.<b>transpose</b> : Matrix
 
 Computes the transpose of the matrix
 ```scala
@@ -250,7 +255,7 @@ Computes the transpose of the matrix
 matrixTranspose = matrix.transpose
 ```
 
-<a name="map" href="#wiki-diagonal">#</a> matrix.**diagonal** : DiagonalMatrix
+<a name="map" href="#wiki-diagonal">#</a> matrix.<b>diagonal</b> : DiagonalMatrix
 
 Returns the diagonal of the matrix
 ```scala
@@ -263,7 +268,7 @@ matrixDiag = matrix.diagonal
 
 ### PipeExtensions
 
-<a name="map" href="#wiki-toMatrix">#</a> pipe.**toMatrix**( fields ) : Matrix
+<a name="map" href="#wiki-toMatrix">#</a> pipe.<b>toMatrix</b>( fields ) : Matrix
 
 Constructs a matrix from a pipe.
 ```scala  
@@ -279,7 +284,7 @@ Constructs a matrix from a pipe by applying first a mapping function
 val matrix = pipe.mapToMatrix(‘a, ‘b, ‘c){ (x, y, z) => (x, y, z * z) }
 ```
 
-<a name="map" href="#wiki-mapToMatrix">#</a> pipe.**flatMapToMatrix**( fields ) { *mapping function* } : Matrix
+<a name="map" href="#wiki-mapToMatrix">#</a> pipe.<b>flatMapToMatrix</b>( fields ) { *mapping function* } : Matrix
 
 Constructs a matrix from a pipe by applying first a mapping function
 ```scala 
@@ -289,7 +294,7 @@ val matrix = pipe.flatMapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, scala.
 
 ### Companion object methods
 
-<a name="map" href="#wiki-readTSV">#</a> Matrix.**readTSV**( filename ) : Matrix
+<a name="map" href="#wiki-readTSV">#</a> Matrix.<b>readTSV</b>( filename ) : Matrix
 
 Loads a matrix from a TSV file that contains a (row, column, element) triple per line.
 ```scala
@@ -299,7 +304,7 @@ val newMatrix = Matrix.readTSV( "input" )
 
 ## <a name="conversionto-functions" href="#wiki-conversionto-functions"> **ConversionTo** functions</a>
 
-<a name="map" href="#wiki-pipe">#</a> matrix.**pipe** : RichPipe
+<a name="map" href="#wiki-pipe">#</a> matrix.<b>pipe</b> : RichPipe
 
 Returns the pipe associated with the matrix. The pipe contains tuples of the three (row,column,value) elements that can be accessed either using the field names or by using the Matrix class variables matrix.rowSym, matrix.colSym, matrix.valSym. 
 ```scala
@@ -307,7 +312,7 @@ Returns the pipe associated with the matrix. The pipe contains tuples of the thr
 val newPipe = matrix.pipe
 ```
 
-<a name="map" href="#wiki-pipeAs">#</a> matrix.**pipeAs**( toFields ) : RichPipe
+<a name="map" href="#wiki-pipeAs">#</a> matrix.<b>pipeAs</b>( toFields ) : RichPipe
 
 Returns the matrix pipe with the fields renamed
 ```scala
@@ -326,7 +331,7 @@ matrix.write( Tsv("output") )
 
 ## <a name="other-functions" href="#wiki-other-functions"> **Other** functions</a>
 
-<a name="map" href="#wiki-fields">#</a> matrix.**fields** : List[Symbol]
+<a name="map" href="#wiki-fields">#</a> matrix.<b>fields</b> : List[Symbol]
 
 Returns the list of the fields of the pipe associated with the matrix: matrix.rowSym, matrix.colSym, matrix.valSym.
 ```scala
@@ -334,14 +339,14 @@ Returns the list of the fields of the pipe associated with the matrix: matrix.ro
 val pipeFields = matrix.fields
 ```
 
-<a name="map" href="#wiki-withSizeHint">#</a> matrix.**withSizeHint** : Matrix
+<a name="map" href="#wiki-withSizeHint">#</a> matrix.<b>withSizeHint</b> : Matrix
 
 Adds a SizeHint to the matrix. The size hint specifies the approximate value of the dimensions of the matrix and impacts the type of joins that. If set to true, the skewness flag triggers an additional split of the data over a set of random keys to evenly distribute the computation.
 ```scala
 // The new matrix has a new SizeHint specifying that there are around 1000 rows, 4000 columns, 1000 non-zeroes and that there is a skew of the values over the indexes.
 val newMatrix = matrix.withSizeHint( 1000, 4000, 1000, true )
 ```
-<a name="map" href="#wiki-hasHint">#</a> matrix.**hasHint** : SizeHint
+<a name="map" href="#wiki-hasHint">#</a> matrix.<b>hasHint</b> : SizeHint
 
 Returns true if the matrix has a size hint.
 ```scala
