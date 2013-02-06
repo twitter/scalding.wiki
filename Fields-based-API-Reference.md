@@ -32,6 +32,8 @@ val britishBirds =
   }
 ```
 
+You can use `'*` (here and elsewhere) to mean all fields.
+
 <a name="flatMap" href="#wiki-flatMap">#</a> pipe.<b>flatMap</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
 Maps each element to a list (or an `Option`), and then flattens that list (emits a Cascading Tuple per each item in the returned list).
@@ -64,7 +66,7 @@ val forgetBirth = people.discard('birthplace, 'birthday)
 
 <a name="mapTo" href="#wiki-mapTo">#</a> pipe.<b>mapTo</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
-MapTo is equivalent to mapping and then projecting to the new fields (but it is more efficient). Thus, the following two lines produce the same result:
+MapTo is equivalent to mapping and then projecting to the new fields, but is more efficient. Thus, the following two lines produce the same result:
 
 ```scala
 pipe.mapTo(existingFields -> additionalFields){ ... }
@@ -166,8 +168,7 @@ Conversely, you can unpack the contents of an object into multiple fields.
 val data = people.unpack[Person]('person -> ('age, 'height))
 ```
 
-The default reflection-based unpacker works for case classes as well as standard Thrift- and Protobuf-generated
-classes.
+The default reflection-based unpacker works for case classes as well as standard Thrift- and Protobuf-generated classes.
 
 If you want to use tuple packing and unpacking for objects that do not depend on Java reflection, then you need to implement the `TuplePacker` and `TupleUnpacker` abstract classes and define implicit conversions in the context of your `Job` class.
 See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
@@ -220,6 +221,20 @@ val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
 
 ### Group operations
 
+These are implemented in
+[`StreamOperations`](http://twitter.github.com/scalding/target/scala-2.9.2/api/#com.twitter.scalding.StreamOperations) 
+[src](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/StreamOperations.scala), 
+[`FoldOperations`]
+(http://twitter.github.com/scalding/target/scala-2.9.2/api/#com.twitter.scalding.FoldOperations) 
+[src](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/FoldOperations.scala),
+[`ReduceOperations`]
+(http://twitter.github.com/scalding/target/scala-2.9.2/api/#com.twitter.scalding.ReduceOperations)
+[src](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/ReduceOperations.scala) 
+
+
+Here is an overview of some of the most used ones:
+
+
 <a name="size" href="#wiki-size">#</a> group.<b>size</b>(<i>name</i>)
 
 Counts the number of rows in this group. By default, the name of the new field is `size`, but you can pass in a new name as well.
@@ -265,7 +280,7 @@ wordCounts.groupBy('count) { _.mkString('word, ",") }
 wordCounts.groupBy('count) { _.mkString('word -> 'words, ",") }
 ```
 
-<a name="toList" href="#wiki-toList">#</a> group.<b>toList</b>(<i>Type</i>)(<i>field</i>)
+<a name="toList" href="#wiki-toList">#</a> group.<b>toList</b>[<i>Type</i>](<i>field</i>)
 
 Turns a column in the group into a list. An idiosyncracy about this is that null items in the list are removed. It is equivalent to first filtering null items. Be careful about depending on this behavior as it may be changed before scalding 1.0.
 
@@ -327,11 +342,35 @@ expenses.groupBy('shoppingLocation) {
 
 Like reduce, but all the work happens on the reduce side (so the fold function is not required to be associative, and can in fact output a type different from what it takes in). Fold is the fundamental reduce function.
 
+```scala
+// for the sake of example, assume we want to discount cost so far by specified amounts
+// and that items are in the order we want
+expenses.groupBy('shoppingLocation) {
+ val init_cost_so_far = 0.0
+ _.foldLeft(('cost, 'inflation) -> 'discountedCost)(init_cost_so_far) {
+        (discountedCostSoFar: Long, cost_infl: (Double, Double)) =>
+        val (cost, inflation) = cost_infl
+        discountedCostSoFar * inflation + cost
+    }
+  }
+```
+
+
 ### take, sortWithTake
 
 <a name="take" href="#wiki-take">#</a> group.<b>take</b>(<i>number</i>)
+```scala
+groupBy('shoppingLocation) {
+ _.take(100)
+}
+```
 
 <a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>
+```scala
+groupBy('shoppingLocation) {
+ _.sortWithTake('cost, 100)
+}
+```
 
 ### reducers
 
