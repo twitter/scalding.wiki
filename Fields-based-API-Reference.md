@@ -62,7 +62,7 @@ Removes specified fields. `discard` is the opposite of `project`.
 val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
-### mapTo, flatMapTo
+### mapTo, flatMapTo, insert, rename
 
 <a name="mapTo" href="#wiki-mapTo">#</a> pipe.<b>mapTo</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
@@ -93,6 +93,23 @@ val savingsSame =
       price - discountedPrice
     }
     .project('savings)
+```
+
+You can map from a field to itself to update its value:
+```scala
+  items.map('price -> 'price) { price : Float => price * 1.1 }
+```
+
+<a name="insert" href="#wiki-insert">#</a> pipe.<b>insert</b>(<i>field</i>, <i>value</i>)
+Insert field(s) with constant value(s)
+```scala
+  items.insert(('inflation, 'collegeCostInflation), (0.02, 0.10))
+```
+
+<a name="rename" href="#wiki-rename">#</a> pipe.<b>rename</b>(<i>fields</i> -> <i>fields</i>)
+Rename fields
+```scala
+  items.rename(('x, 'y) -> ('X, 'Y))
 ```
 
 <a name="flatMapTo" href="#wiki-flatMapTo">#</a> pipe.<b>flatMapTo</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
@@ -180,7 +197,7 @@ Grouping/reducing functions operate over <i>groups</i> of rows in a pipe, often 
 
 Most of these functions are inspired by the [scala.collection.Iterable](http://www.scala-lang.org/api/current/scala/collection/Iterable.html) API.
 
-### groupBy, groupAll
+### groupBy, groupAll, groupRandomly, shard
 
 <a name="groupBy" href="#wiki-groupBy">#</a> pipe.<b>groupBy</b>(<i>fields</i>){ <i>group => ...</i> }
 
