@@ -527,8 +527,13 @@ Performs the cross product of two pipes.  The right (pipe2) is replicated to all
 
 
 ## <a name="misc-functions" href="#wiki-misc-functions"> <b>Miscellaneous</b> functions</a>
-
+All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala):
 * `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
 * `pipe1 ++ pipe2` to union two pipes 
 * `p.name("myPipe")` to name your pipe
-* dot('x,'y), histogram, plus, times
+* `p.dot('x,'y)`
+* `read`
+* `p.debug` to see rows on stdout/stderr
+* `p.write(Tsv("myfile"))`
+* `p.addTrap`
+* `p.histogram`, plus, times
