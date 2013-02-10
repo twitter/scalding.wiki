@@ -3,6 +3,7 @@ Scalding functions can be divided into three types:
 * <a href="#wiki-map-functions"><b>Map-like</b> functions</a>
 * <a href="#wiki-grouping-functions"><b>Grouping/reducing</b> functions</a>
 * <a href="#wiki-join-functions"><b>Join</b> operations</a>
+* <a href="#wiki-misc-functions"><b>Misc</b> functions</a>
 
 ## <a name="map-functions" href="#wiki-map-functions"> <b>Map-like</b> functions</a>
 
@@ -518,8 +519,16 @@ However, joining on common field names is not allowed for the left joins, right 
 people.joinWithSmaller('ssn -> 'ssn, teachers, joiner = new OuterJoin)
 ```
 
-## crossWithTiny
+### crossWithTiny
 
 <a name="crossWithTiny" href="#wiki-crossWithTiny">#</a> pipe1.<b>crossWithTiny</b>(<i>pipe2</i>)
 
 Performs the cross product of two pipes.  The right (pipe2) is replicated to all the nodes, and the left is not moved at all.  Therefore, the "tiny" part should be on the right.existingFields
+
+
+## <a name="misc-functions" href="#wiki-misc-functions"> <b>Miscellaneous</b> functions</a>
+
+* `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
+* `pipe1 ++ pipe2` to union two pipes 
+* `p.name("myPipe")` to name your pipe
+* dot('x,'y), histogram, plus, times
