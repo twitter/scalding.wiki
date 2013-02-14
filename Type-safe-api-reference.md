@@ -83,7 +83,7 @@ by applying ```f : T => Iterable[U]``` followed by flattening.
 ```scala
 case class Book(title : String, author : String, text : String)
 val books : TypedPipe[Book] = getBooks
-val words = books.flatMap { _.text.split("\s+") }
+val words : TypedPipe[String] = books.flatMap { _.text.split("\s+") }
 ```
 
 ### filter
