@@ -64,7 +64,7 @@ Converts a ```TypedPipe[T]``` to a ```TypedPipe[U]``` via ```f : T => U```
 ```scala
 case class Bird(name : String, winLb : Float, hinFt : Float, color : String)
 val birds : TypedPipe[Bird] = getBirdPipe
-val britishBirds =
+val britishBirds : TypedPipe[(Float, Float)] =
   birds.map { bird =>
     val (weightInLbs, heightInFt) = (bird.winLb, bird.hinFt)
     (0.454 * weightInLbs, 0.305 * heightInFt)
