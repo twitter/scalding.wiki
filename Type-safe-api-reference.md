@@ -3,10 +3,53 @@ There are two main concepts in the type-safe API: a ```TypedPipe[T]``` which is 
 Generally, all the methods from the [[Fields-based API Reference]] are present with the following exceptions.  First, your mapping functions always replace the input with the output, as is the case in scala's ```Iterable.map``` and ```Iterable.flatMap```.  Compare to the fields API, this is similar to the mapTo or flatMapTo variants.  Secondly, due to the previous statement, there is never a need to name fields.
 
 Methods:
+* [Interoperating between Fields API and Type-safe API](#fieldsinterop)
 * [map/flatMap/filter](#mapfn)
 * [Creating Groups and Joining (CoGrouping)](#cogroup)
 * [Aggregation and Stream processing](#aggregation)
-* [Interoperating between Fields API and Type-safe API](#fieldsinterop)
+
+## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
+
+If you `import TDsl._` you get an enrichment on cascading Pipe objects to jump into a Typed block:
+
+```scala
+  pipe.typed(('in0, 'in1) -> 'out) { tpipe : TypedPipe[(Int,Int)] =>
+  // let's group all:
+    tpipe.groupBy { x => 1 }
+     .mapValues { tup => tup._1 + tup._2 }
+     .sum
+     .values // discard the key which is 1
+  }
+  //The above sums all the tuples and returns a TypedPipe[Int] which has the total sum, which
+  // Is this converted back into a cascading Pipe with the Field("out") and a single Tuple holding the sum
+```
+
+If you want to convert directly to a TypedPipe, you use: `mypipe.toTypedPipe[T](myFieldsHere)`. To go from a TypedPipe[T] to a pipe, you call the `myTypedPipe.toPipe(f: Fields)` method.
+
+For example:
+```scala
+import TDsl._
+
+case class Bird(name : String, winLb : Float, hinFt : Float, color : String)
+val birds : TypedPipe[Bird] = getBirdPipe
+birds.toPipe('name, 'color)
+
+val p : TypedPipe[(Double, Double)] = TypedTsv[(Double,Double)](input, ('a, 'b)).toTypedPipe[(Double, Double)]('a, 'b)
+```
+
+`TypedPipe[MyClass]` is slightly more involved, but you can get it in several ways. One straightforward way is:
+```scala
+object Bird {
+  def fromTuple(t : (Double, Double)) : Bird = Bird(t._1, t._2)
+}
+
+case class Bird(weight : Double, height : Double) {
+  def toTuple : (Double, Double) = { (weight, height) }
+}
+
+import TDsl._
+val birds : TypedPipe[Bird] = TypedTsv[(Double, Double)](path, ('weight, 'height).map{ Bird.fromTuple(_) }
+```
 
 ## <a id="mapfn">**Map-like** functions</a>
 
@@ -157,21 +200,3 @@ everybody.map { person => (1L, if(person.ridesFixie) 1L else 0L, if(person.rimme
   .write(('total, 'fixies, 'glasses, 'thehipster), Tsv("maxHipster"))
 ```
 Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/GeneratedAbstractAlgebra.scala))
-
-## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
-
-If you `import TDsl._` you get an enrichment on cascading Pipe objects to jump into a Typed block:
-
-```scala
-  pipe.typed(('in0, 'in1) -> 'out) { tpipe : TypedPipe[(Int,Int)] =>
-  // let's group all:
-    tpipe.groupBy { x => 1 }
-     .mapValues { tup => tup._1 + tup._2 }
-     .sum
-     .values // discard the key which is 1
-  }
-  //The above sums all the tuples and returns a TypedPipe[Int] which has the total sum, which
-  // Is this converted back into a cascading Pipe with the Field("out") and a single Tuple holding the sum
-```
-
-If you want to convert directly to a TypedPipe, you use: `mypipe.toTypedPipe[T](myFieldsHere)`. To go from a TypedPipe[T] to a pipe, you call the `TypedPipe.toPipe(f: Fields)` method.
