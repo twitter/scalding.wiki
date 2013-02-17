@@ -48,7 +48,7 @@ case class Bird(weight : Double, height : Double) {
 }
 
 import TDsl._
-val birds : TypedPipe[Bird] = TypedTsv[(Double, Double)](path, ('weight, 'height).map{ Bird.fromTuple(_) }
+val birds : TypedPipe[Bird] = TypedTsv[(Double, Double)](path, ('weight, 'height)).map{ Bird.fromTuple(_) }
 ```
 
 ## <a id="mapfn">**Map-like** functions</a>
