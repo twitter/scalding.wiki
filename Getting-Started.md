@@ -141,3 +141,4 @@ You now know the basics of Scalding! To learn more, check out the following reso
 * [tutorial/](https://github.com/twitter/scalding/tree/master/tutorial): this folder contains an introductory series of runnable jobs.
 * [[API Reference]]: includes code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join) and much more.
 * [[Matrix API Reference]]: the API reference for the Type-safe Matrix library
+* [Cookbook](https://github.com/willf/scalding_cookbook): Short recipes for common tasks. 
