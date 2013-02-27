@@ -294,14 +294,6 @@ val matrix = pipe.flatMapToMatrix( ‘a, ‘b, ‘c){ (x, y, z) => (x, y, scala.
 
 ### Companion object methods
 
-<a name="map" href="#wiki-readTSV">#</a> Matrix.<b>readTSV</b>( filename ) : Matrix
-
-Loads a matrix from a TSV file that contains a (row, column, element) triple per line.
-```scala
-// The matrix contains the data from the TSV file
-val newMatrix = Matrix.readTSV( "input" )
-```
-
 ## <a name="conversionto-functions" href="#wiki-conversionto-functions"> **ConversionTo** functions</a>
 
 <a name="map" href="#wiki-pipe">#</a> matrix.<b>pipe</b> : RichPipe
