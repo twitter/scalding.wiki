@@ -216,7 +216,7 @@ Group operations chain together.
 // (country, sex, # of people in country of sex, mean age sliced by country and sex).
 val demographics = people.groupBy('country, 'sex) { _.size.average('age) }
 ```
-
+When the field to group by is an enum or a thrift type, currently it won't work properly. Please avoid using enum type for group by.
 <a name="groupAll" href="#wiki-groupAll">#</a> pipe.<b>groupAll</b>{ <i>group => ...</i> }
 
 Creates a single group consisting of the entire pipe.
