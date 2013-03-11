@@ -20,6 +20,10 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf). Slides from Oscar's talk at Foursquare SF.
 * [ThinkBigAnalytics's Scalding Workshop](https://github.com/ThinkBigAnalytics/scalding-workshop). Presented by [Dean Wampler](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
 
+## Third Party Modules
+* [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra) support for reading/writing cassandra
+* [Scalding Avro](https://github.com/ccsevers/scalding.avro) support for Apache Avro.
+
 ## Videos
 * [Scalding: Powerful & Concise MapReduce Programming](http://www.youtube.com/watch?v=LaAEhPoIm_A)
 * [Scalding lecture for UC Berkeley's Analyzing Big Data with Twitter class](http://blogs.ischool.berkeley.edu/i290-abdt-s12/2012/11/03/video-lecture-intro-to-scalding-by-posco-and-argyris/)
