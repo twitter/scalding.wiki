@@ -8,7 +8,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Frequently Asked Questions]]
 
 ## Documentation
-* [Scaladocs](http://twitter.github.com/scalding/target/scala-2.9.2/api): Generated documentation for current version of Scalding. 
+* [Scaladocs](http://twitter.github.com/scalding): Generated documentation for current version of Scalding. 
 * Note: `sbt doc` will build scaladocs under the `target/2.9.2/api/` directory, which you can then open in your browser.
 * [[Getting Started]]
 * [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.  This also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
