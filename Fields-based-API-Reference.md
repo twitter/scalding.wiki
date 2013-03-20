@@ -126,7 +126,7 @@ val words =
 
 <a name="filter" href="#wiki-filter">#</a> pipe.<b>filter</b>(<i>fields</i>){<i>function</i>}
 
-Filters out rows.
+Filters out rows for which function is false.
 
 ```scala
 val birds = animals.filter('type) { type : String => type == "bird" }
