@@ -501,6 +501,8 @@ val celebrityBirthplaces = cities.joinWithTiny('id -> 'birthCityId, celebrities)
 By default, all joins are inner joins. You can also specify that you want a <b>left join<b/>, a <b>right join<b/>, or an <b>outer join<b/>.
 
 ```scala
+import cascading.pipe.joiner._
+
 people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new LeftJoin)
 people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new RightJoin)
 people.joinWithSmaller('birthCityId -> 'id, cities, joiner = new OuterJoin)
