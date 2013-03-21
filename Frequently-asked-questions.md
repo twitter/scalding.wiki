@@ -54,6 +54,20 @@ implicitly[Mode] match {
 ```
 See this discussion: https://groups.google.com/forum/?fromgroups=#!topic/cascading-user/YppTLebWds8
 
+### What if I have more than 22 fields in my data-set?
+
+Many of the examples (e.g. in the `tutorial/` directory) show that the fields argument is specified as a Scala Tuple when reading a delimited file. However Scala Tuples are currently limited to a maximum of 22 elements. To read-in a data-set with more than 22 fields, you can use a List of Symbols as fields specifier. E.g.
+
+```
+val mySchema = List('first, 'last, 'phone, 'age, 'country)
+
+val input = Csv("/path/to/file.txt", separator = ",", fields = mySchema)
+val output = TextLine("/path/to/out.txt")
+input.read
+     .project('age, 'country)
+     .write(Tsv(output))
+```
+
 # Contributing code
 
 ### Do you accept pull requests?
