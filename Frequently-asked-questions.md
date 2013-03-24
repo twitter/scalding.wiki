@@ -68,6 +68,35 @@ input.read
      .write(Tsv(output))
 ```
 
+# Issues with Testing
+
+### How do I get my tests working with Spec2?
+from [Alex Dean, @alexatkeplar](https://twitter.com/alexatkeplar)
+
+The problem was in how I was defining my tests. For Scalding, your Specs2 tests must look like this:
+```scala
+"A job which trys to do blah" should {
+  <<RUN JOB>>
+  "successfully do blah" in {
+    expected.blah must_== actual.blah
+  }
+}
+```
+My problem was that my tests looked like this:
+```scala
+"A job which trys to do blah" should {
+  "successfully do blah" in {
+    <<RUN JOB>>
+    expected.blah must_== actual.blah
+  }
+}
+```
+In other words, running the job was inside the `in {}`. For some reason, this was leading to multiple jobs running at the same time and conflicting with each others' output.
+
+If anyone is interested, the diff which fixed my tests is here:
+
+https://github.com/snowplow/snowplow/commit/792ed2f9082b871ecedcf36956427a2f0935588c
+
 # Contributing code
 
 ### Do you accept pull requests?
