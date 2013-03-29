@@ -7,7 +7,7 @@ Scalding functions can be divided into three types:
 
 ## <a name="map-functions" href="#wiki-map-functions"> <b>Map-like</b> functions</a>
 
-Map-like functions operate over individual rows in a pipe, usually transforming them in some way. They are defined in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala).
+Map-like functions operate over individual rows in a pipe, usually transforming them in some way. They are defined in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/RichPipe.scala).
 
 ### map, flatMap
 
@@ -530,7 +530,7 @@ Performs the cross product of two pipes.  The right (pipe2) is replicated to all
 
 
 ## <a name="misc-functions" href="#wiki-misc-functions"> <b>Miscellaneous</b> functions</a>
-All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/RichPipe.scala):
+All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/RichPipe.scala):
 * `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
 * `pipe1 ++ pipe2` to union two pipes 
 * `p.name("myPipe")` to name your pipe
