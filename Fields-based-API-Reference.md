@@ -279,7 +279,7 @@ val demographics = people.groupBy('sex) { _.average('age -> 'meanAge) }
 ```
 <a name="sizeAveStdev" href="#wiki-sizeavestdev">#</a> group.<b>sizeAveStdev</b>(<i>field</i>, <i>fields</i>)
 
-Computes the count, average and standard deviation over a field. You must pass new fields to accomudate the output data
+Computes the count, average and standard deviation over a field. You must pass new fields to accommodate the output data
 
 ```scala
 // Find the count of boys vs. girls, their mean age and standard deviation. 
