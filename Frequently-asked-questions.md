@@ -68,6 +68,20 @@ input.read
      .write(Tsv(output))
 ```
 
+Another way to specify fields is using Scala Enumerations, which is available in the `develop` branch (as of Apr 2, 2013), as demonstrated in [Tutorial 6](https://github.com/twitter/scalding/blob/develop/tutorial/Tutorial6.scala):
+
+```
+object Schema extends Enumeration {
+   val first, last, phone, age, country = Value // arbitrary number of fields
+}
+
+import Schema._
+
+Csv("tutorial/data/phones.txt", separator = " ", fields = Schema)
+  .read
+  .project(first,age)
+  .write(Tsv("tutorial/data/output6.tsv"))
+```
 # Issues with Testing
 
 ### How do I get my tests working with Spec2?
