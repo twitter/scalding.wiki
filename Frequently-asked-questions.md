@@ -41,7 +41,7 @@ See the [discussion on cascading-user](https://groups.google.com/forum/?fromgrou
 
 If you want to update the jobConf in your job, the way to do it is to override the config method in Job:
 
-https://github.com/twitter/scalding/blob/develop/src/main/scala/com/twitter/scalding/Job.scala#L95
+https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/Job.scala#L95
 
 If you really want to just read from the jobConf, you can do it with code like:
 ```scala
