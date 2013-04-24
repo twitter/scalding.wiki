@@ -482,7 +482,7 @@ Joins two pipes on a specified set of fields. Use this when `pipe2` has more row
 ```scala
 // `cities` is a small pipe with an "id" field. 
 // Join it against the larger `people` pipe, which contains a "birthCityId" field.
-val peopleWithBirthplaces = cites.joinWithLarger('id -> 'birthCityId, people)
+val peopleWithBirthplaces = cities.joinWithLarger('id -> 'birthCityId, people)
 ```
 
 <a name="joinWithTiny" href="#wiki-joinWithTiny">#</a> pipe1.<b>joinWithTiny</b>(<i>fields</i>, <i>pipe2</i>)
