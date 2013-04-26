@@ -114,9 +114,10 @@ https://github.com/snowplow/snowplow/commit/792ed2f9082b871ecedcf36956427a2f0935
 # Issues with SBT
 Q) What version of SBT do I need? (It'd be great to capture the actual error that happens when you use the wrong version)
 
-A) Get SBT 0.12.2. If you're having an old version of SBT, you can update it by:
-brew update
-brew unlink sbt
+A) Get SBT 0.12.2. If you're having an old version of SBT, you can update it by typing in command line:
+
+brew update;
+brew unlink sbt;
 brew install sbt
 
 Q) What happens if I get OutOfMemoryErrors when running "sbt assembly"?
