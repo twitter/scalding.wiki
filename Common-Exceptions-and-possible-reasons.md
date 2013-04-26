@@ -1,4 +1,4 @@
-## classjava.lang.NoClassDefFoundError
+## class java.lang.NoClassDefFoundError
 This is probably when you have a problem with the binary version of a dependency. 
 
 ## class java.lang.AbstractMethodError
