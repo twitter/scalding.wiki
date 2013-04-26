@@ -111,6 +111,15 @@ If anyone is interested, the diff which fixed my tests is here:
 
 https://github.com/snowplow/snowplow/commit/792ed2f9082b871ecedcf36956427a2f0935588c
 
+# Issues with SBT
+Q) What version of SBT do I need? (It'd be great to capture the actual error that happens when you use the wrong version)
+A) Get SBT 0.12.2.
+
+Q) What happens if I get OutOfMemoryErrors when running "sbt assembly"?
+A) Create ~/.sbtconfig with these options:
+    SBT_OPTS="-XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
+
+
 # Contributing code
 
 ### Do you accept pull requests?
