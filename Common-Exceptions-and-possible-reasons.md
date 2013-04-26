@@ -1,10 +1,10 @@
-## java.lang.NoClassDefFoundError
+## class java.lang.NoClassDefFoundError
 This is probably when you have a problem with the binary version of a dependency. 
 
-## java.lang.AbstractMethodError
+## class java.lang.AbstractMethodError
 
-## java.lang.NoSuchMethodError
+## class java.lang.NoSuchMethodError
 
-## cascading.flow.planner.PlannerException
+## class cascading.flow.planner.PlannerException
 
-## com.twitter.scalding.InvalidSourceException
+## class com.twitter.scalding.InvalidSourceException
