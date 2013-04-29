@@ -1,7 +1,7 @@
 ## class java.lang.NoClassDefFoundError
 This is probably when you have a problem with the binary version of a dependency. 
 
-## class java.lang.AbstractMethodError
+## java.lang.AbstractMethodError
 This probably is also a jar version problem.
 
 ## class java.lang.NoSuchMethodError
