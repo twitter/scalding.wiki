@@ -53,6 +53,10 @@ To run the job, copy the code to `WordCountJob.scala`, and enter the following c
 
 This runs the WordCount job in _local_ mode (i.e., not on a Hadoop cluster). After a few seconds, your first Scalding job should be done!
 
+### Alternative using Leiningen
+
+If you're averse to SBT and scripts/scald.rb, [https://github.com/masverba/scalding-on-leiningen](https://github.com/masverba/scalding-on-leiningen) provides a complete, runnable example of this WordCount job, built using [Leiningen](http://leiningen.org).
+
 ## WordCount dissection
 
 Let's take a closer look at the job.
@@ -133,6 +137,8 @@ If you're running many Scalding jobs, it can be useful to add `scald.rb` to your
 This creates a symlink to the `scald.rb` script in your `$HOME/bin/` directory (which should already be included in your PATH).
 
 See [[scald.rb]] for more information, including instructions on how to set up the script to run jobs remotely.
+
+For an alternative based on Leiningen, see [https://github.com/masverba/scalding-on-leiningen](https://github.com/masverba/scalding-on-leiningen).
 
 ## Next Steps
 
