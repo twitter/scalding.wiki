@@ -82,6 +82,15 @@ Csv("tutorial/data/phones.txt", separator = " ", fields = Schema)
   .project(first,age)
   .write(Tsv("tutorial/data/output6.tsv"))
 ```
+### How do I increase the spill threshold?
+The spilling is controlled with the same hadoop option as cascading:
+
+-Dcascading.spill.list.threshold=1000000
+
+Would keep 1 million items in memory.
+
+The rule of thumb is use as much as you can without getting OOM.
+
 # Issues with Testing
 
 ### How do I get my tests working with Spec2?
