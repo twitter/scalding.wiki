@@ -91,6 +91,10 @@ Would keep 1 million items in memory.
 
 The rule of thumb is use as much as you can without getting OOM.
 
+### How do I increase the AggregateBy threshold value?
+
+You can't set a default for AggregateBy, you need to set it in each reducer by calling spillThreshold function on GroupBuilder.
+https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/GroupBuilder.scala#L97
 # Issues with Testing
 
 ### How do I get my tests working with Spec2?
