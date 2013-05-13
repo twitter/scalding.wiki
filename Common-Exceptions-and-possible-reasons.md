@@ -7,6 +7,10 @@ This probably is also a jar version problem.
 ## java.lang.NoSuchMethodError
 This probably is also a jar version problem.
 
+## java.util.zip.ZipException
+   : invalid CEN header (bad signature)
+This is the jar file exceeding 64k problem. The solution is to use --bundle option of scald.rb.
+
 ## cascading.flow.planner.PlannerException
 Cascading requires all sources to have final sinks on disk. 
 This exception happens when you miss an output for an input.
