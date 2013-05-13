@@ -9,6 +9,7 @@ This probably is also a jar version problem.
 
 ## java.util.zip.ZipException
    : invalid CEN header (bad signature)
+
 This is the jar file exceeding 64k problem. The solution is to use --bundle option of scald.rb.
 
 ## cascading.flow.planner.PlannerException
