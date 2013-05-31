@@ -15,6 +15,7 @@ This is the jar file exceeding 64k problem. The solution is to use --bundle opti
 ## cascading.flow.planner.PlannerException
 Cascading requires all sources to have final sinks on disk. 
 This exception happens when you miss an output for an input.
+It also could signify an attempt to write an unserializable datatype.
 
 ## com.twitter.scalding.InvalidSourceException
 This happens when data is missing from the path you provied.
