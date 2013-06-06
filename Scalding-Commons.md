@@ -37,20 +37,3 @@ VersionedKeyValSource[String,Int]("path")
 // This source produces version 12345:
 VersionedKeyValSource[String,Int]("path", Some(12345))
 ```
-
-## Maven
-
-Current version is `0.1.5`. `groupid="com.twitter"`,  `artifact=scalding-commons_2.9.2"`.
-
-## Authors
-
-* Oscar Boykin <http://twitter.com/posco>
-* Mike Jahr <http://twitter.com/mjahr>
-* Sam Ritchie <http://twitter.com/sritchie>
-* Ashu Singhal <http://twitter.com/daashu>
-
-## License
-
-Copyright 2012 Twitter, Inc.
-
-Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
