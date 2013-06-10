@@ -24,7 +24,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## Third Party Modules
 * [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra) support for reading/writing cassandra
 * [Scalding Avro](https://github.com/ccsevers/scalding.avro) support for Apache Avro.
-* [Spy Glass - Advanced featured HBase wrapper for Cascading and Scalding] (https://github.com/ParallelAI/SpyGlass)
+* [Spy Glass] (https://github.com/ParallelAI/SpyGlass) - Advanced featured HBase wrapper for Cascading and Scalding
 
 ## Videos
 * [Scalding: Powerful & Concise MapReduce Programming](http://www.youtube.com/watch?v=LaAEhPoIm_A)
