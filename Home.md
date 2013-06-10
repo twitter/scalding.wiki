@@ -24,6 +24,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## Third Party Modules
 * [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra) support for reading/writing cassandra
 * [Scalding Avro](https://github.com/ccsevers/scalding.avro) support for Apache Avro.
+* [Spy Glass - Advanced featured HBase wrapper for Cascading and Scalding] (https://github.com/ParallelAI/SpyGlass)
 
 ## Videos
 * [Scalding: Powerful & Concise MapReduce Programming](http://www.youtube.com/watch?v=LaAEhPoIm_A)
@@ -52,7 +53,6 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [How Twitter is doing its part to democratize big data](http://gigaom.com/cloud/how-twitter-is-doing-its-part-to-democratize-big-data/)
 * [Meet the combo powering Hadoop at Etsy, Airbnb and Climate Corp.](http://gigaom.com/data/meet-the-combo-behind-etsy-airbnb-and-climate-corp-hadoop-jobs/)
 * [Scalding wins a Bossie award from InfoWorld](http://www.infoworld.com/slideshow/65089/bossie-awards-2012-the-best-open-source-databases-202354#slide3)
-* [Spy Glass - Advanced featured HBase wrapper for Cascading and Scalding] (https://github.com/ParallelAI/SpyGlass)
 
 ## Other
 * [[Using Scalding with other versions of Scala]]
