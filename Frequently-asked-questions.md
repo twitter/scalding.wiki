@@ -6,7 +6,7 @@ Feel free to add new questions and to ping [@Scalding](http://twitter.com/scaldi
 
 Twitter uses it in production all over the place!
 
-Check out our [Powered By](https://github.com/twitter/scalding/wiki/Powered-By) page for more examples.
+Check out our [[Powered By]] page for more examples.
 
 ### I'm having trouble with scald.rb, and I just want to run jars in my own system:
 
@@ -123,6 +123,10 @@ In other words, running the job was inside the `in {}`. For some reason, this wa
 If anyone is interested, the diff which fixed my tests is here:
 
 https://github.com/snowplow/snowplow/commit/792ed2f9082b871ecedcf36956427a2f0935588c
+
+### How can I work with HBase with scalding?
+
+See the [[Scalding HBase]] page.
 
 # Issues with SBT
 Q) What version of SBT do I need? (It'd be great to capture the actual error that happens when you use the wrong version)
