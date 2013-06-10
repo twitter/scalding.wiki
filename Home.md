@@ -35,7 +35,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Running your Scalding jobs in Eclipse](http://hokiesuns.blogspot.com/2012/07/running-your-scalding-jobs-in-eclipse.html)
 * [Running your Scalding jobs in IDEA intellij](http://willwhim.wpengine.com/2013/02/28/using-intellij-with-twitters-scalding/)
 * [Running Scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
-* [Running Scalding with HBase support](https://github.com/kianwilcox/hbase-scalding)
+* Running Scalding with HBase support: [[Scalding HBase]] wiki
 * [Using the distributed cache](https://github.com/twitter/scalding/wiki/Using-the-distributed-cache)
 
 ## Tutorials
