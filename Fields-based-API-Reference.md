@@ -1,9 +1,11 @@
-Scalding functions can be divided into three types:
+Scalding functions can be divided into four types:
 
 * <a href="#wiki-map-functions"><b>Map-like</b> functions</a>
 * <a href="#wiki-grouping-functions"><b>Grouping/reducing</b> functions</a>
 * <a href="#wiki-join-functions"><b>Join</b> operations</a>
 * <a href="#wiki-misc-functions"><b>Misc</b> functions</a>
+
+<a href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 
 ## <a name="map-functions" href="#wiki-map-functions"> <b>Map-like</b> functions</a>
 
@@ -540,3 +542,25 @@ All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob
 * `p.write(Tsv("myfile"))`
 * `p.addTrap`
 * `p.histogram`, plus, times
+
+## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
+In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
+For example:
+```scala
+val britishBirds =
+  birds.map(('weightInLbs, 'heightInFt) -> ('weightInKg, 'heightInMeters)) {
+    x : (Float, Float) =>
+    val (weightInLbs, heightInFt) = x
+    (0.454 * weightInLbs, 0.305 * heightInFt)
+  }
+```
+The parameter x is a tuple of size 2 which is consistent with the number of fields the function is expected to operate on. As an alternative you can also import FunctionImplicits._ and use a a regular function with multiple input arguments:
+```scala
+import com.twitter.scalding.FunctionImplicits._
+
+val britishBirds =
+  birds.map(('weightInLbs, 'heightInFt) -> ('weightInKg, 'heightInMeters)) {
+    (weightInLbs: Float, heightInFt: Float) =>
+    (0.454 * weightInLbs, 0.305 * heightInFt)
+  }
+```
