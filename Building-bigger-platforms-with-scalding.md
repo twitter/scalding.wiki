@@ -16,7 +16,7 @@ Talk about `import Dsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in a
 
 Mention specialized Job examples (CascadeJob for instance).
 
-## Using scalding outside of a Job
+## Using scalding outside of a com.twitter.scalding.Job (or Tool)
 
 Just do what you would with cascading:
 ```scala
