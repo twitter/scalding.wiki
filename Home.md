@@ -15,6 +15,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Type-safe API Reference]]. This API is very close to the scala collections API.
 * [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
 * [[Matrix-API-Reference]] 
+* [[Building Bigger Platforms With Scalding]] some approaches for modular design and composing with scalding.
 * [[Scalding Sources]]
 * [[Scalding-Commons]]. The README of the former scalding-commons library.
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
