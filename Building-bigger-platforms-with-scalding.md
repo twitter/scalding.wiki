@@ -1,16 +1,16 @@
-# Using the Fields-API outside of a Job constructor
+## Using the Fields-API outside of a Job constructor
 
 Talk about `import Dsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
 
-# Using the Typed-API outside of a Job constructor
+## Using the Typed-API outside of a Job constructor
 
 Talk about `import TDsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
 
-# Customizing Job execution
+## Customizing Job execution
 
 Mention specialized Job examples (CascadeJob for instance).
 
-# Using scalding outside of a Job
+## Using scalding outside of a Job
 
 Just do what you would with cascading:
 ```scala
