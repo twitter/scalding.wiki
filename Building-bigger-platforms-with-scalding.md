@@ -1,10 +1,16 @@
-## Using the Fields-API outside of a Job constructor
+_Please add to this, only a sketch is here now_.
 
-Talk about `import Dsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
+You can implement methods on `object`s or on `class`es that do scalding computations.
 
 ## Using the Typed-API outside of a Job constructor
+This is the recommended approach because you can see the types going in and out, and the compiler can help you get it right.
 
 Talk about `import TDsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
+
+## Using the Fields-API outside of a Job constructor
+This is bit challenging because you have to be careful about what fields you leave in the Pipe and there is little help from the compiler.
+
+Talk about `import Dsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
 
 ## Customizing Job execution
 
