@@ -195,8 +195,9 @@ everybody.map { person => (1L, if(person.ridesFixie) 1L else 0L, if(person.rimme
   .groupAll
   .sum
   //Throw away the unit key created by groupAll
-  .map { kv => kv._2 } // just keep the values, TODO: add .values and .keys that does this.
+  .values
+  // annoying, but mapping a single part in the tuple is a pain (here we want .name)
   .map { results => (results._1, results._2, results._3, results._4.name)
-  .write(('total, 'fixies, 'glasses, 'thehipster), Tsv("maxHipster"))
+  .write(TypedTsv[(Long, Long, Long, String)]("maxHipster"))
 ```
 Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/GeneratedAbstractAlgebra.scala))
