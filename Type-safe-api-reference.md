@@ -7,6 +7,7 @@ Methods:
 * [map/flatMap/filter](#mapfn)
 * [Creating Groups and Joining (CoGrouping)](#cogroup)
 * [Aggregation and Stream processing](#aggregation)
+* [Powerful Aggregation with Algebird](#algebird)
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
 
@@ -201,3 +202,6 @@ everybody.map { person => (1L, if(person.ridesFixie) 1L else 0L, if(person.rimme
   .write(TypedTsv[(Long, Long, Long, String)]("maxHipster"))
 ```
 Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/GeneratedAbstractAlgebra.scala))
+
+## <a id="algebird">**Powerful Aggregation with Algebird**</a>
+TO ADD
