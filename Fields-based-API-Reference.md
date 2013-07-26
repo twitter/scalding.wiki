@@ -475,6 +475,9 @@ Joins two pipes on a specified set of fields. Use this when `pipe2` has fewer ro
 // `people` is a large pipe with a "birthCityId" field. 
 // Join it against the smaller `cities` pipe, which contains an "id" field.
 val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
+
+// Join on both city.id and state.id
+val peopleWithBirthplaces = people.joinWithSmaller( ('birthCityId , 'birthStateID) -> ('id,'StateID) , cities)
 ```
 
 <a name="joinWithLarger" href="#wiki-joinWithLarger">#</a> pipe1.<b>joinWithLarger</b>(<i>fields</i>, <i>pipe2</i>)
