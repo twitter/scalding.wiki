@@ -244,13 +244,13 @@ val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
 
 These are implemented in
 [`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) 
-[src](http://twitter.github.io/scalding/#com.twitter.scalding.FoldOperations), 
+[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/StreamOperations.scala), 
 [`FoldOperations`]
 (http://twitter.github.io/scalding/#com.twitter.scalding.FoldOperations) 
-[src](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/FoldOperations.scala),
+[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/FoldOperations.scala),
 [`ReduceOperations`]
 (http://twitter.github.io/scalding/#com.twitter.scalding.ReduceOperations)
-[src](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/ReduceOperations.scala) 
+[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/ReduceOperations.scala) 
 
 
 Here is an overview of some of the most popular:
