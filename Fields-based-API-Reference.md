@@ -388,7 +388,18 @@ groupBy('shoppingLocation) {
 }
 ```
 
-<a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>
+<a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>
+
+```scala
+//calculates top 50 cities and states by number of newborn count. 
+val TopBirthPlaces=peoplePipe 
+.groupBy('CityName, 'StateName) { _.size('CountNewBorns) }
+.groupAll { _.sortedReverseTake[(Long, String,String)](( 'CountNewBorns, 'CityName,'StateName) -> 'top, 50) }
+.flattenTo[(Long,String,String)]('top -> ('CountNewBorns, 'CityName, 'StateName)) //flatenTo as oppose to just flatten to exclude the intermediate top tuple.  
+}
+```
+
+
 
 ### reducers
 
