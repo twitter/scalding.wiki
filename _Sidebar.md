@@ -2,7 +2,7 @@
 
 ## Getting help
 
-* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). We are using this Google Group for Scalding questions as well.
+* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user)
 * [@Scalding on Twitter](http://twitter.com/scalding)
 * [[Frequently Asked Questions]]
 
