@@ -11,4 +11,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://www.soundcloud.com/">SoundCloud</a> | We use Scalding in our search and recommendations production pipelines to pre and post-process data for various machine learning and graph-based learning algorithms. We also use Scalding for ad-hoc and regular jobs run over production logs for things like click tracking and quality evaluation on search results and recommendations. | - |
 | <a href="http://www.sonar.me/">Sonar</a> | Our platform is built on Hadoop, Scalding, Cassandra and Storm. See Sonar's <a href="http://www.sonar.me/jobs">job listings</a>. | - |
 | <a href="http://www.sky.com/">BSkyB</a> | Sky is using Scalding on Hadoop and utilizing HBase through the SpyGlass library for statistical analysis , content related jobs and reporting. | - |
-
+| [LivePerson](http://www.liveperson.com/) | See this [tweet](https://twitter.com/davidshimon/status/367251401375617024) | TODO |
