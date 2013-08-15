@@ -12,3 +12,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://www.sonar.me/">Sonar</a> | Our platform is built on Hadoop, Scalding, Cassandra and Storm. See Sonar's <a href="http://www.sonar.me/jobs">job listings</a>. | - |
 | <a href="http://www.sky.com/">BSkyB</a> | Sky is using Scalding on Hadoop and utilizing HBase through the SpyGlass library for statistical analysis , content related jobs and reporting. | - |
 | [LivePerson](http://www.liveperson.com/) | See this [tweet](https://twitter.com/davidshimon/status/367251401375617024) | TODO |
+| <a href="http://www.sharethrough.com/engineering/">Sharethrough</a> | Sharethrough uses Scalding throughout our production data infrastructure. We use it for everything from advertiser reporting and ML feature engineering, to ad targeting and click forecasting. | - |
