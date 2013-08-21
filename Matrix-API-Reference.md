@@ -101,8 +101,21 @@ def meanCenter[T](vct: Iterable[(T,Double)]) : Iterable[(T,Double)] = {
 Returns the matrix containing only the top K greatest elements in each row as specified by the type-specific comparator. The new matrix pipe has the elements sorted in decreasing order per row key. 
 ```scala
 // Returns the matrix with top 10 elements
-// TODO: add example
-val topkMatrix = matrix.topRowElems(10)
+// Given a matrix:
+// matrix =     jim apple       3
+                jim orange      6
+                jim banana     10
+                jim grapefruit  4
+                bob apple       7
+                bob orange      0
+                bob banana      1
+                bob grapefruit  3
+
+// topkMatrix = jim banana    10
+                jim orange     6
+                bob apple      7
+                bob grapefruit 3
+val topkMatrix = matrix.topRowElems(2)
 ```
 
 <a name="map" href="#wiki-rowL1Normalize">#</a> matrix.<b>rowL1Normalize</b> : Matrix
