@@ -78,7 +78,7 @@ Another common source is a `Tsv` source that reads tab-delimited files. You can 
 ```scala
 TextLine(args("input"))
   // flat map the "line" field to a new "word" field
-  .flatMap('line -> 'word) { line : String => line.split("\\s+") }
+  .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
 ```
 
 First, we specify the name of the field we want to flatMap over (`line`, in this case), as well as the name of the *additional* output field (`word`). We then pass in a function that describes how to flat map over these fields (here, we split each line into individual words).
@@ -100,7 +100,7 @@ Next, we group the same words together, and count the size of each group.
 ```scala
 TextLine(args("input"))
   .read
-  .flatMap('line -> 'word) { line : String => line.split("\\s+") }
+  .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
   .groupBy('word) { _.size } // equivalent to .groupBy('word) { group => group.size }
 ```
 
@@ -121,7 +121,7 @@ Finally, just as we read from a `TextLine` source, we can also output our comput
 
 ```scala
 TextLine(args("input"))
-  .flatMap('line -> 'word) { line : String => line.split("\\s+") }
+  .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
   .groupBy('word) { _.size }
   .write(Tsv(args("output")))
 ```
