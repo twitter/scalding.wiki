@@ -47,7 +47,7 @@ class WordCountJob(args : Args) extends Job(args) {
 
 This job reads in a file, emits every word in a line, counts the occurrences of each word, and writes these word-count pairs to a tab-separated file.
 
-To run the job, copy the code to `WordCountJob.scala`, and enter the following command from the root of the Scalding repository:
+To run the job, copy the source code above into a `WordCountJob.scala` file, create a file named `someInputfile.txt` containing some arbitrary text, and then enter the following command from the root of the Scalding repository:
 
     scripts/scald.rb --local WordCountJob.scala --input someInputfile.txt --output ./someOutputFile.tsv
 
