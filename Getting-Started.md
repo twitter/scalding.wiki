@@ -14,7 +14,7 @@ Now you're good to go!
 
 ## Using Scalding with other versions of Scala
 
-Scalding works with Scala 2.8.1, 2.9.1, 2.9.2, and 2.9.3, though a few configuration files must be change for this to work. In project/Build.scala, ensure that the proper scalaVersion value is set. Additionally, you'll need to ensure the proper version of specs in the same config. Change the following line
+Scalding works with Scala 2.8.1, 2.9.1, 2.9.2, and 2.9.3, though a few configuration files must be changed for this to work. In project/Build.scala, ensure that the proper scalaVersion value is set. Additionally, you'll need to ensure the proper version of specs in the same config. Change the following line
 
     libraryDependencies += "org.scala-tools.testing" % "specs_2.9.1" % "1.6.9" % "test"
 
