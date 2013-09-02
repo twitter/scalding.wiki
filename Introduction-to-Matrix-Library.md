@@ -18,7 +18,7 @@ val interestsMatrix = Tsv( args("input") ).read.toMatrix[String,String,Long]('ge
 ```
 
 The value type decides what operations can be applied to the matrix.
-* Minimally, in order to support **addition**, the value type T has to have the trait ```Monoid[T]``` (as defined in [BaseAbstractAlgebra](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/BaseAbstractAlgebra.scala)).
+* Minimally, in order to support **addition**, the value type T has to have the trait ```Monoid[T]``` (as defined in [algebird/Monoid](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/Monoid.scala)).
 * In order to support **subtraction**, the value type T has to have the trait ```Group[T]```. 
 * For **multiplication**, the value type T has to have the trait ```Ring[T]```. 
 * For **division**, the value type T has to have the trait ```Field[T]```.
