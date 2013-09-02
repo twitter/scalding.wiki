@@ -19,9 +19,9 @@ val interestsMatrix = Tsv( args("input") ).read.toMatrix[String,String,Long]('ge
 
 The value type decides what operations can be applied to the matrix.
 * Minimally, in order to support **addition**, the value type T has to have the trait ```Monoid[T]``` (as defined in [algebird/Monoid](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/Monoid.scala)).
-* In order to support **subtraction**, the value type T has to have the trait ```Group[T]```. 
-* For **multiplication**, the value type T has to have the trait ```Ring[T]```. 
-* For **division**, the value type T has to have the trait ```Field[T]```.
+* In order to support **subtraction**, the value type T has to have the trait ```Group[T]``` ([algebird/Group](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/Group.scala)). 
+* For **multiplication**, the value type T has to have the trait ```Ring[T]``` ([algebird/Ring] (https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/Ring.scala)). 
+* For **division**, the value type T has to have the trait ```Field[T]``` ([algebird/Field](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/Field.scala)).
 
 The reason why this is a more powerful approach than to require for the value type to be Numeric is that all of the four operations: addition, subtraction, multiplication, division can be then extended to non-numeric types. For example:
 * String addition can be defined as string concatenation
