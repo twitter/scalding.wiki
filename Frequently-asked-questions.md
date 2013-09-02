@@ -95,6 +95,35 @@ The rule of thumb is use as much as you can without getting OOM.
 
 You can't set a default for AggregateBy, you need to set it in each reducer by calling spillThreshold function on GroupBuilder.
 https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/GroupBuilder.scala#L97
+
+### Q. My Hadoop job is erroring out with AbstractMethodError or IncompatibleClassChangeError.
+
+A. If your job has dependencies that clash with Hadoop's, Hadoop can replace your version of a library (like log4j or ASM) with its own native version. You can fix this with an environment flag that makes sure that your jars show up on the classpath before Hadoop's. Set these environment variables:
+
+    bash
+    export HADOOP_CLASSPATH=<your_jar_file>
+    export HADOOP_USER_CLASSPATH_FIRST=true
+
+### Q. I'm getting a NotSerializableException on Hadoop job submission.
+
+A. For a better stacktrace than the usual opaque dump, try submitting your job again with the `extendedDebugInfo` flag set:
+
+    export HADOOP_OPTS="-Dsun.io.serialization.extendedDebugInfo=true"; hadoop <your-commands>
+
+You should see a much larger stacktrace, with many entries like this:
+
+    - field (class "com.twitter.scalding.MapsideReduce", name: "commutativeSemigroup", type: "interface com.twitter.algebird.Semigroup")
+    - object (class "com.twitter.scalding.MapsideReduce", MapsideReduce[decl:'key', 'value'])
+    - field (class "cascading.pipe.Operator", name: "operation", type: "interface cascading.operation.Operation")
+    - object (class "cascading.pipe.Each", Each(_pipe_2*_pipe_3)[MapsideReduce[decl:'key', 'value']])
+    - field (class "org.jgrapht.graph.IntrusiveEdge", name: "target", type: "class java.lang.Object")
+    - object (class "org.jgrapht.graph.IntrusiveEdge", org.jgrapht.graph.IntrusiveEdge@6ed95e60)
+    - custom writeObject data (class "java.util.HashMap")
+    - object (class "java.util.LinkedHashMap", {[{?}:UNKNOWN]
+[{?}:UNKNOWN]=org.jgrapht.graph.IntrusiveEdge@6ce4ece3, [{2}:0:1]
+
+Typically, if you start reading from the bottom of these entries upward, the first familiar class you see will be the object that's being unexpectedly serialized and causing you issues. In this case, the error was with Scalding's =MapsideReduce= class.
+
 # Issues with Testing
 
 ### How do I get my tests working with Spec2?
