@@ -301,7 +301,7 @@ wordCounts.groupBy('count) { _.mkString('word, ",") }
 wordCounts.groupBy('count) { _.mkString('word -> 'words, ",") }
 ```
 
-<a name="approxUniques" href="#wiki-approxUniques">#</a> group.<b>approxUniques</b>(<i>fields</i> -> <i>fieldsOut<i>, <i>errPercent=1.0</i>)
+<a name="approxUniques" href="#wiki-approxUniques">#</a> group.<b>approxUniques</b>(<i>fields</i> -> <i>fieldsOut</i>, <i>errPercent=1.0</i>)
 
 <a name="toList" href="#wiki-toList">#</a> group.<b>toList</b>[<i>Type</i>](<i>field</i>)
 
@@ -514,7 +514,7 @@ val celebrityBirthplaces = cities.joinWithTiny('id -> 'birthCityId, celebrities)
 
 ## join modes
 
-By default, all joins are inner joins. You can also specify that you want a <b>left join<b/>, a <b>right join<b/>, or an <b>outer join<b/>.
+By default, all joins are inner joins. You can also specify that you want a <b>left join</b>, a <b>right join</b>, or an <b>outer join</b>.
 
 ```scala
 import cascading.pipe.joiner._
