@@ -555,6 +555,11 @@ All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob
 * `p.debug` to see rows on stdout/stderr
 * `p.write(Tsv("myfile"))`
 * `p.addTrap`
+```scala
+val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
+   .addTrap(Tsv("/home/data/error_folder/"))
+
+```
 * `p.histogram`, plus, times
 
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
