@@ -106,7 +106,12 @@ A. If your job has dependencies that clash with Hadoop's, Hadoop can replace you
 
 ### Q. I'm getting a NotSerializableException on Hadoop job submission.
 
-A. For a better stacktrace than the usual opaque dump, try submitting your job again with the `extendedDebugInfo` flag set:
+A. All fields in Job get serialized and sent to Hadoop. Your job contains an object that 
+is not serializable, even with Kryo.
+
+First, try to figure out which object is causing the problem.
+
+For a better stacktrace than the usual opaque dump, try submitting your job again with the `extendedDebugInfo` flag set:
 
     export HADOOP_OPTS="-Dsun.io.serialization.extendedDebugInfo=true"; hadoop <your-commands>
 
@@ -123,6 +128,12 @@ You should see a much larger stacktrace, with many entries like this:
 [{?}:UNKNOWN]=org.jgrapht.graph.IntrusiveEdge@6ce4ece3, [{2}:0:1]
 
 Typically, if you start reading from the bottom of these entries upward, the first familiar class you see will be the object that's being unexpectedly serialized and causing you issues. In this case, the error was with Scalding's =MapsideReduce= class.
+
+Once you know which object is causing the problem, try one of the following remedies:
+
+1. Put the object in a lazy val
+
+2. Move it into a companion object, which will not be serialized.
 
 # Issues with Testing
 
