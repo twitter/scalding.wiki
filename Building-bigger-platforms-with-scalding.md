@@ -27,3 +27,14 @@ Just do what you would with cascading:
         // Now we have a populated flowDef, time to let Cascading do it's thing:
         mode.newFlowConnector(config).connect(flowDef).complete
 ```
+
+## Required settings outside of a com.twitter.scalding.Job (or Tool)
+
+com.twitter.scalding.Job makes changes to the config passed into the Cascading FlowConnector for scalding to function properly. When using scalding outside of a com.twitter.scalding.Job you need to set these.
+```scala
+val config: Map[AnyRef, AnyRef] = Map(
+  "io.serializations" -> "org.apache.hadoop.io.serializer.WritableSerialization,cascading.tuple.hadoop.TupleSerialization,com.twitter.chill.hadoop.KryoSerialization",
+  "com.twitter.chill.config.configuredinstantiator" -> "com.twitter.scalding.serialization.KryoHadoop",
+  "cascading.flow.tuple.element.comparator" -> "com.twitter.scalding.IntegralComparator")
+mode.newFlowConnector(config).connect(flowDef).complete
+```
