@@ -54,6 +54,17 @@ implicitly[Mode] match {
 ```
 See this discussion: https://groups.google.com/forum/?fromgroups=#!topic/cascading-user/YppTLebWds8
 
+### How do I append my parameters to jobConf ?
+```scala
+class WordCountJob(args : Args) extends Job(args) {
+
+// Prior to 0.9.0 we need the mode, after 0.9.0 mode is a def on Job.
+override def config(implicit m: Mode): Map[AnyRef,AnyRef] = {
+   super.config ++ Map ("my.job.name" -> "my new job name")
+
+  }
+```
+
 ### What if I have more than 22 fields in my data-set?
 
 Many of the examples (e.g. in the `tutorial/` directory) show that the fields argument is specified as a Scala Tuple when reading a delimited file. However Scala Tuples are currently limited to a maximum of 22 elements. To read-in a data-set with more than 22 fields, you can use a List of Symbols as fields specifier. E.g.
