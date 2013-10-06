@@ -93,12 +93,26 @@ val words : TypedPipe[String] = books.flatMap { _.text.split("\s+") }
 def filter(f : T => Boolean) : TypedPipe[T]
 ```
 
-Filters out rows.
+Filters out rows. If you return `true` you keep it, `false` to get rid (like in the scala.collection API).
 
 ```scala
 case class Animal(name : String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
 val birds = animals.filter { _.kind == "bird" }
+```
+
+### collect
+
+```scala
+def collect(f : PartialFunction[T,U]): TypedPipe[U]
+```
+
+Filters and maps with scala's partial function syntax (case):.
+
+```scala
+case class Animal(name : String, kind: String)
+val animals : TypedPipe[Animal] = getAnimals
+val birds: TypedPipe[String] = animals.collect { case Animal(name, "bird") => name }
 ```
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
