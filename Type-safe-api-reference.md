@@ -115,6 +115,17 @@ val animals : TypedPipe[Animal] = getAnimals
 val birds: TypedPipe[String] = animals.collect { case Animal(name, "bird") => name }
 ```
 
+Same as:
+```scala
+animals.flatMap { an =>
+  if(an.kind == "bird") {
+    Some(an.name)
+  }
+  else
+    None
+}
+```
+
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
 
 ### Grouping
