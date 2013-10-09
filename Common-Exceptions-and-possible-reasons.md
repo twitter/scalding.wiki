@@ -1,5 +1,5 @@
 ## java.lang.NoClassDefFoundError
-This is probably when you have a problem with the binary version of a dependency. 
+This is probably when you are missing a dependency, or have a problem with the binary version of a dependency. Some libraries required at run time, such as Hadoop and many of Hadoop's includes, are expected to be on the classpath and are not bundled by Scalding itself. So check for that.
 
 ## java.lang.AbstractMethodError
 This probably is also a jar version problem.
