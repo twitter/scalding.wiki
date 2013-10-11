@@ -7,6 +7,7 @@ Methods:
 * [map/flatMap/filter](#mapfn)
 * [Creating Groups and Joining (CoGrouping)](#cogroup)
 * [Aggregation and Stream processing](#aggregation)
+* [ValuePipe: summing everything](#valuepipe)
 * [Powerful Aggregation with Algebird](#algebird)
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
@@ -193,6 +194,29 @@ def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
 Suppose we want to send every value from one ```TypedPipe[U]``` to each value of a ```TypedPipe[T]```.  For instance: ```List(1,2,3) cross List(4,5)``` would give ```List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))```.  Obviously the final size
  is ```left.size * right.size```.  *ONLY use this for TINY pipes on the right side*.
 
+## <a id="valuepipe">**ValuePipe: working with values that will be computed**</a>
+
+Sometimes we reduce everything down to one value:
+```scala
+val userFollowers: TypedPipe[(Long, Int)] = // function to get 
+
+val topUsers: TypedPipe[Long] = allUsers
+  .collect { case (uid, followers) if followers > 1000000 => uid }
+
+// put it in a value:
+val topUsers: ValuePipe[Set[Long]] = topUsers.map(Set(_)).sum
+```
+A value Pipe is a kind of future value: it is a value that will be computed by your job, but is not there yet. TypedPipe.sum returns a ValuePipe.
+
+When you have this, you can then use it on another TypedPipe:
+```scala
+val allClickers: TypedPipe[Long] = //...
+
+val topClickers = allClickers.filterWithValue(topUsers) { (clicker, optSet) =>
+  optSet.get.contains(clicker) // keep the topUsers that are also clickers
+}
+```
+You can also mapWithValue or flatMapWithValue.  See [ValuePipe.scala](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/typed/ValuePipe.scala) for more.
 
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
