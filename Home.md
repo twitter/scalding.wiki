@@ -8,7 +8,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Frequently Asked Questions]]
 
 ## Documentation
-* Upgrading to 0.9.0 means fixing some compile issues. These [sed rules](https://gist.github.com/johnynek/6632488) may help.
+* [Upgrading to 0.9.0] means fixing some compile issues. These [sed rules](https://gist.github.com/johnynek/6632488) may help.
 * [Scaladocs](http://twitter.github.com/scalding): Generated documentation for current version of Scalding. 
 * Note: `sbt doc` will build scaladocs under the `target/2.9.2/api/` directory, which you can then open in your browser.
 * [[Getting Started]]
