@@ -131,7 +131,7 @@ animals.flatMap { an =>
 
 ### Grouping
 
-These are all methods on ```TypedPipe[T]```. Notice that these methods do not return a ```TypedPipe[T]``` anymore; instead, they ```Grouped[K,T]```. 
+These are all methods on ```TypedPipe[T]```. Notice that these methods do not return a ```TypedPipe[T]``` anymore; instead, they return ```Grouped[K,T]```.
 
 <a id="groupBy">groupBy</a>
 ```scala
@@ -139,7 +139,7 @@ def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
 ```
 
 Call ```g : T => K``` on a ```TypedPipe[T]``` to create a ```Grouped[K,T]```.
-Subsequent aggregation methods use ```K``` as the type of the grouping key.
+Subsequent aggregation methods use ```K``` as the type of the grouping key. Basically, ```K``` is the field we choose to groupBy and ```T``` is the input we get from the pipe we group on. 
 
 <a id="group">group (implicit grouping)</a>
 ```scala
