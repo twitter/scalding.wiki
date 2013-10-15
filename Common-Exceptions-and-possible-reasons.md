@@ -20,3 +20,6 @@ It also could signify an attempt to write an unserializable datatype.
 
 ## com.twitter.scalding.InvalidSourceException
 This happens when data is missing from the path you provied.
+
+## Caused by: java.lang.RuntimeException: Please only provide a single value for --<some input key here>
+Try putting quotes around your input value
