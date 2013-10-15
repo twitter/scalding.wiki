@@ -131,7 +131,7 @@ animals.flatMap { an =>
 
 ### Grouping
 
-These are all methods on ```TypedPipe[T]```
+These are all methods on ```TypedPipe[T]```. Notice that these methods do not return a ```TypedPipe[T]``` anymore; instead, they ```Grouped[K,T]```. 
 
 <a id="groupBy">groupBy</a>
 ```scala
