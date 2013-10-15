@@ -244,7 +244,10 @@ defined class Record
 scala> List(Record("Bob", 180.3), Record("Lisa", 154.3))
 res22: List[Record] = List(Record(Bob,180.3), Record(Lisa,154.3))
 
-scala> List(Record("Bob", 180.3), Record("Lisa", 154.3)).map { r => val w = r.weight + 10.0; r.copy(weight = w) }
+scala> List(Record("Bob", 180.3), Record("Lisa", 154.3)).map { r =>
+  val w = r.weight + 10.0
+  r.copy(weight = w)
+}
 res23: List[Record] = List(Record(Bob,190.3), Record(Lisa,164.3))
 ```
 
