@@ -150,7 +150,9 @@ fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
 //Notice, that now we have Grouped[String*, (String, String, Int)**].
 //*This String corresponds to the author.
 //**This Tuple corresponds to the original fields found on the TypedPipe named fields.
-//Now, we can use any of the functions specified on the Field Api to transform the Grouped[K, T] to a TypedPipe[U].
+//Now, we can use any of the functions on Groups specified on the Fields Api to transform the Grouped[K, T] to a TypedPipe[U]. For example:
+fields.size
+//This creates a TypedPipe[String, Int], where the String corresponds to the author and the Int corresponds to the number of books that the author wrote.
 
 ```
 
