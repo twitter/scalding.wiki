@@ -147,7 +147,7 @@ val books : TypedPipe[Book] = getBooks
 val fields : TypedPipe[String, String, Int] = books.map { b : Book => (b.title, b.author, b.year) }
 //We want to group all the books based on their author
 fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
-//Notice, that now we have Grouped[String*, (String, String, Int)**].
+//Now, we have Grouped[String*, (String, String, Int)**].
 //*This String corresponds to the author.
 //**This Tuple corresponds to the original fields found on the TypedPipe named fields.
 fields.size
