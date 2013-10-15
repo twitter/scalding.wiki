@@ -8,6 +8,7 @@ Methods:
 * [Creating Groups and Joining (CoGrouping)](#cogroup)
 * [Aggregation and Stream processing](#aggregation)
 * [ValuePipe: summing everything](#valuepipe)
+* [Working with Records](#records)
 * [Powerful Aggregation with Algebird](#algebird)
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
@@ -231,6 +232,25 @@ val topClickers = allClickers.filterWithValue(topUsers) { (clicker, optSet) =>
 }
 ```
 You can also mapWithValue or flatMapWithValue.  See [ValuePipe.scala](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/typed/ValuePipe.scala) for more.
+
+## <a id="records">**Records**</a>
+Suppose you have many fields and you want to update just one or two. Did you know about the copy method on all case classes?
+
+Consider this example:
+```scala
+scala> case class Record(name: String, weight: Double)
+defined class Record
+
+scala> List(Record("Bob", 180.3), Record("Lisa", 154.3))
+res22: List[Record] = List(Record(Bob,180.3), Record(Lisa,154.3))
+
+scala> List(Record("Bob", 180.3), Record("Lisa", 154.3)).map { r => val w = r.weight + 10.0; r.copy(weight = w) }
+res23: List[Record] = List(Record(Bob,190.3), Record(Lisa,164.3))
+```
+
+In exactly the same way, we you can update just one or two fields in a case class on scalding with the typed API.
+
+This is how we recommend making records, but WATCH OUT: you need to define case classes OUTSIDE of your job due to serialization reasons (otherwise they create circular references).
 
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
