@@ -139,7 +139,20 @@ def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
 ```
 
 Call ```g : T => K``` on a ```TypedPipe[T]``` to create a ```Grouped[K,T]```.
-Subsequent aggregation methods use ```K``` as the type of the grouping key. Basically, ```K``` is the field we choose to groupBy and ```T``` is the input we get from the pipe we group on. 
+Subsequent aggregation methods use ```K``` as the type of the grouping key. 
+
+```scala
+case class Book(title : String, author : String, year : Int)
+val books : TypedPipe[Book] = getBooks
+val fields : TypedPipe[String, String, Int] = books.map { b : Book => (b.title, b.author, b.year) }
+//We want to group all the books based on their author
+fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
+//Notice, that now we have Grouped[String*, (String, String, Int)**].
+//*This String corresponds to the author.
+//**This Tuple corresponds to the original fields found on the TypedPipe named fields.
+//Now, we can use any of the functions specified on the Field Api to transform the Grouped[K, T] to a TypedPipe[U].
+
+```
 
 <a id="group">group (implicit grouping)</a>
 ```scala
