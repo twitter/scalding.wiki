@@ -109,7 +109,7 @@ Removes specified fields. `discard` is the opposite of `project`.
 val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
-### insert, rename
+### insert, rename, limit
 
 <a name="insert" href="#wiki-insert">#</a> pipe.<b>insert</b>(<i>field</i>, <i>value</i>)
 Insert field(s) with constant value(s)
@@ -122,6 +122,11 @@ Rename fields
 ```scala
   items.rename(('x, 'y) -> ('X, 'Y))
 ```
+
+<a name="limit" href="#wiki-limit">#</a> pipe.<b>limit</b>(<i>number</i>)
+
+Allows only a fixed number of items to pass in a pipe.
+
 ### filter
 
 <a name="filter" href="#wiki-filter">#</a> pipe.<b>filter</b>(<i>fields</i>){<i>function</i>}
@@ -140,16 +145,6 @@ val fastAndTallBirds =
     val (speed, height) = fields
     (speed > 100) && (height > 100)
   }
-```
-
-### limit
-
-<a name="limit" href="#wiki-limit">#</a> pipe.<b>limit</b>(<i>number</i>)
-
-Allows only a fixed number of items to pass in a pipe.
-
-```scala
-val oneHundredPeople = people.limit(100)
 ```
 
 ### unique
