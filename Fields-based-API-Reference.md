@@ -1,8 +1,8 @@
 Scalding functions can be divided into four types:
 
 * <a href="#wiki-map-functions"><b>Map-like</b> functions</a>
-* <a href="#wiki-grouping-functions"><b>Grouping/reducing</b> functions</a>
-* <a href="#wiki-group-operations"><b>Group</b> operations</a>
+* <a href="#wiki-grouping-functions"><b>Grouping</b> functions</a>
+* <a href="#wiki-group-operations"><b>Group/Reduce</b> operations</a>
 * <a href="#wiki-join-functions"><b>Join</b> operations</a>
 
 <a href="#wiki-misc-functions"><b>Miscellaneous </b> functions</a>
@@ -191,7 +191,7 @@ If you want to use tuple packing and unpacking for objects that do not depend on
 See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
 for more.
 
-## <a name="grouping-functions" href="#wiki-grouping-functions"> <b>Grouping/reducing</b> functions</a>
+## <a name="grouping-functions" href="#wiki-grouping-functions"> <b>Grouping</b> functions</a>
 
 Grouping/reducing functions operate over <i>groups</i> of rows in a pipe, often aggregating them in some way. They usually involve a reduce phase. These functions are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBuilder.scala).
 
@@ -238,7 +238,7 @@ val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
 ```
 As we mentioned earlier, groupBy splits the various groups among different reducers, which do not collaborate. Therefore, if we want to sort everything we use groupAll, which basically sends everything to 1 reducer (since it creates a single group of the entire pipe). Then, the sorting can happen on the reducer.
 
-## <a name="group-operations" href="#wiki-group-operations"> <b>Group Operations</b></a>
+## <a name="group-operations" href="#wiki-group-operations"> <b>Group/Reduce Operations</b></a>
 
 These are implemented in
 [`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) 
