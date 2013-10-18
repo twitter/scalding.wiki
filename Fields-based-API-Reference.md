@@ -380,6 +380,20 @@ groupBy('shoppingLocation) {
  _.take(100)
 }
 ```
+<a name="takeWhile" href="#wiki-takeWhile">#</a> group.<b>takeWhile</b>[T](f : Fields)(fn : (T) => Boolean)
+Take while the predicate is true; stop at the first false.
+
+<a name="drop" href="#wiki-drop">#</a> group.<b>drop</b>(<i>number</i>)
+drop(n) drops the first n elements of the group.
+
+<a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>(<i> fields -> result_field,take_number</i>)
+
+Equivalent to sorting by a comparison function, then taking k items.  This is MUCH more efficient than doing a total sort followed by a take, since these bounded sorts are done on the mapper, so only a sort of size k is needed.
+```scala
+sortWithTake( ('clicks, 'tweet) -> 'results, 5) {
+   comparison_function : (clickTweet1 :(Long,Long), clickTweet2:(Long,Long) => clickTweet1._1 < clickTweet2._1 }
+```
+
 <a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>[Field Types](fields -> temporary_field_tuple, number)
 Reverse stands for decreasing order.
 ```scala
@@ -545,13 +559,16 @@ Performs the cross product of two pipes.  The right (pipe2) is replicated to all
 
 
 ## <a name="misc-functions" href="#wiki-misc-functions"> <b>Miscellaneous</b> functions</a>
+### On pipes
 All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/RichPipe.scala):
-* `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
-* `pipe1 ++ pipe2` to union two pipes that have the same fields 
+* `pipe1 ++ pipe2` to union two pipes that have the same fields
+* `p.addTrap` to capture any exceptions thrown on the pipe
+```scala
+val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
+   .addTrap(Tsv("/home/data/error_folder/"))
+```
+* `p.debug` to see rows on stdout/stderr 
 * `p.name("myPipe")` to name your pipe
-* `p.debug` to see rows on stdout/stderr
-* `p.write(Tsv("myfile"))`
-* `p.sample(percentage)` where 0.00 < percentage < 1.00
 * `p.partition(fields_to_apply_function -> field_based_on_function_output) {function} {group}` 
 Given a function, it partitions the pipe into several groups based on the output of the function. Then applies a GroupBuilder function on each of the groups.
 ```scala
@@ -559,11 +576,21 @@ pipe.mapTo(()->('age, 'weight) { ... }
     .partition('age -> 'isAdult) { _ > 18 } { _.average('weight) }
 //pipe now contains the average weights of adults (above 18) and minors.
 ```
-* `p.addTrap` to capture any exceptions thrown on the pipe
+* `p.sample(percentage)` where 0.00 < percentage < 1.00
+* `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
+* `p.write(Tsv("myfile"))`
+
+### On groups
+All this and more in [`ReduceOperations.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/ReduceOperations.scala):
+* `group.dot('a, 'b, 'a_dot_b)` dot product
 ```scala
-val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
-   .addTrap(Tsv("/home/data/error_folder/"))
+groupBy('x) { _.dot('y,'z, 'ydotz) }
+//First do "times" on each pair, then "plus" them all together.
 ```
+* `group.head` Return the first element ; useful mostly for sorted case.
+* `group.histogram`
+* `group.last` Return the last element; again, useful mostly for sorted case.
+
 
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
