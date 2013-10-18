@@ -11,7 +11,7 @@ Scalding functions can be divided into four types:
 
 Map-like functions operate over individual rows in a pipe, usually transforming them in some way. They are defined in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/RichPipe.scala).
 
-### map, flatMap
+### map, flatMap, mapTo, flatMapTo 
 
 <a name="map" href="#wiki-map">#</a> pipe.<b>map</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
@@ -45,28 +45,6 @@ Maps each element to a list (or an `Option`), and then flattens that list (emits
 val words =
   books.flatMap('text -> 'word) { text : String => text.split("\\s+") }
 ```
-
-### project, discard
-
-<a name="project" href="#wiki-project">#</a> pipe.<b>project</b>(<i>fields</i>)
-
-Remove all unspecified fields.
-
-```scala
-// The new pipe contains only two fields: `jobTitle` and `salary`.
-val onlyKeepWorkInfo = people.project('jobTitle, 'salary)
-```
-
-<a name="discard" href="#wiki-discard">#</a> pipe.<b>discard</b>(<i>fields</i>)
-
-Removes specified fields. `discard` is the opposite of `project`.
-
-```scala
-val forgetBirth = people.discard('birthplace, 'birthday)
-```
-
-### mapTo, flatMapTo, insert, rename
-
 <a name="mapTo" href="#wiki-mapTo">#</a> pipe.<b>mapTo</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
 MapTo is equivalent to mapping and then projecting to the new fields, but is more efficient. Thus, the following two lines produce the same result:
@@ -133,6 +111,28 @@ Filters out rows for which function is false.
 ```scala
 val birds = animals.filter('type) { type : String => type == "bird" }
 ```
+### project, discard
+
+<a name="project" href="#wiki-project">#</a> pipe.<b>project</b>(<i>fields</i>)
+
+Remove all unspecified fields.
+
+```scala
+// The new pipe contains only two fields: `jobTitle` and `salary`.
+val onlyKeepWorkInfo = people.project('jobTitle, 'salary)
+```
+
+<a name="discard" href="#wiki-discard">#</a> pipe.<b>discard</b>(<i>fields</i>)
+
+Removes specified fields. `discard` is the opposite of `project`.
+
+```scala
+val forgetBirth = people.discard('birthplace, 'birthday)
+```
+
+### mapTo, flatMapTo, insert, rename
+
+
 
 You can also filter over multiple fields at once.
 
