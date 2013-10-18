@@ -592,6 +592,7 @@ groupBy('x) { _.dot('y,'z, 'ydotz) }
 * `group.head` Return the first element ; useful mostly for sorted case.
 * `group.histogram`
 * `group.last` Return the last element; again, useful mostly for sorted case.
+
 More functions can be found at
 [`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) 
 [src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/StreamOperations.scala) for stream-like functions (e.g take, drop)
