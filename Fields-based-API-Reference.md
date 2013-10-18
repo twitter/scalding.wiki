@@ -2,7 +2,7 @@ Scalding functions can be divided into four types:
 
 * <a href="#wiki-map-functions"><b>Map-like</b> functions</a>
 * <a href="#wiki-grouping-functions"><b>Grouping/reducing</b> functions</a>
-** <a href="#wiki-group-operations"><b>Group operations</b> functions</a>
+* * <a href="#wiki-group-operations"><b>Group</b> operations</a>
 * <a href="#wiki-join-functions"><b>Join</b> operations</a>
 * <a href="#wiki-misc-functions"><b>Misc</b> functions</a>
 
