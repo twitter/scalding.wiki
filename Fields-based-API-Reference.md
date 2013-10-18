@@ -248,9 +248,7 @@ These are implemented in
 (http://twitter.github.io/scalding/#com.twitter.scalding.ReduceOperations)
 [src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/ReduceOperations.scala) 
 
-
 Here is an overview of some of the most popular:
-
 
 <a name="size" href="#wiki-size">#</a> group.<b>size</b>(<i>name</i>)
 
@@ -395,7 +393,7 @@ Equivalent to sorting by a comparison function, then taking k items.  This is MU
 ```scala
 sortWithTake( ('clicks, 'tweet) -> 'results, 5) {
   comparison_function : ( clickTweet1 :(Long,Long), clickTweet2:(Long,Long) => 
-clickTweet1._1 < clickTweet2._1 }
+  clickTweet1._1 < clickTweet2._1 }
 ```
 
 <a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>[Field Types](fields -> temporary_field_tuple, number)
@@ -594,7 +592,13 @@ groupBy('x) { _.dot('y,'z, 'ydotz) }
 * `group.head` Return the first element ; useful mostly for sorted case.
 * `group.histogram`
 * `group.last` Return the last element; again, useful mostly for sorted case.
-
+More functions can be found at
+[`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) 
+[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/StreamOperations.scala) for stream-like functions (e.g take, drop)
+and  
+[`FoldOperations`]
+(http://twitter.github.io/scalding/#com.twitter.scalding.FoldOperations) 
+[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/FoldOperations.scala) for fold/reduce-like functions (e.g. foldLeft). 
 
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
