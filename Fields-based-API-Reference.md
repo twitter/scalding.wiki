@@ -81,18 +81,6 @@ You can map from a field to itself to update its value:
   items.map('price -> 'price) { price : Float => price * 1.1 }
 ```
 
-<a name="insert" href="#wiki-insert">#</a> pipe.<b>insert</b>(<i>field</i>, <i>value</i>)
-Insert field(s) with constant value(s)
-```scala
-  items.insert(('inflation, 'collegeCostInflation), (0.02, 0.10))
-```
-
-<a name="rename" href="#wiki-rename">#</a> pipe.<b>rename</b>(<i>fields</i> -> <i>fields</i>)
-Rename fields
-```scala
-  items.rename(('x, 'y) -> ('X, 'Y))
-```
-
 <a name="flatMapTo" href="#wiki-flatMapTo">#</a> pipe.<b>flatMapTo</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
 The `flatMap` analogue of `mapTo`.
@@ -102,15 +90,6 @@ val words =
   books.flatMapTo('text -> 'word) { text : String => text.split("\\s+") }
 ```
 
-### filter
-
-<a name="filter" href="#wiki-filter">#</a> pipe.<b>filter</b>(<i>fields</i>){<i>function</i>}
-
-Filters out rows for which function is false.
-
-```scala
-val birds = animals.filter('type) { type : String => type == "bird" }
-```
 ### project, discard
 
 <a name="project" href="#wiki-project">#</a> pipe.<b>project</b>(<i>fields</i>)
@@ -130,10 +109,28 @@ Removes specified fields. `discard` is the opposite of `project`.
 val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
-### mapTo, flatMapTo, insert, rename
+### insert, rename, filter
 
+<a name="insert" href="#wiki-insert">#</a> pipe.<b>insert</b>(<i>field</i>, <i>value</i>)
+Insert field(s) with constant value(s)
+```scala
+  items.insert(('inflation, 'collegeCostInflation), (0.02, 0.10))
+```
 
+<a name="rename" href="#wiki-rename">#</a> pipe.<b>rename</b>(<i>fields</i> -> <i>fields</i>)
+Rename fields
+```scala
+  items.rename(('x, 'y) -> ('X, 'Y))
+```
+### filter
 
+<a name="filter" href="#wiki-filter">#</a> pipe.<b>filter</b>(<i>fields</i>){<i>function</i>}
+
+Filters out rows for which function is false.
+
+```scala
+val birds = animals.filter('type) { type : String => type == "bird" }
+```
 You can also filter over multiple fields at once.
 
 ```scala
