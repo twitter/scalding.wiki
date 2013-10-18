@@ -299,7 +299,7 @@ wordCounts.groupBy('count) { _.mkString('word -> 'words, ",") }
 
 <a name="approxUniques" href="#wiki-approxUniques">#</a> group.<b>approxUniques</b>(<i>fields</i> -> <i>fieldsOut</i>, <i>errPercent=1.0</i>)
 
-<a name="toList" href="#wiki-toList">#</a> group.<b>toList</b>[<i>Type</i>](<i>field</i>)
+<a name="toList" href="#wiki-toList">#</a> group.<b>toList</b>\[<i>Type</i>\](<i>field</i>)
 
 Turns a column in the group into a list. An idiosyncracy about this is that null items in the list are removed. It is equivalent to first filtering null items. Be careful about depending on this behavior as it may be changed before scalding 1.0.
 
