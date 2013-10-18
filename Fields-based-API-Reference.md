@@ -594,12 +594,7 @@ groupBy('x) { _.dot('y,'z, 'ydotz) }
 * `group.last` Return the last element; again, useful mostly for sorted case.
 
 More functions can be found at
-[`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) 
-[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/StreamOperations.scala) for stream-like functions (e.g take, drop)
-and  
-[`FoldOperations`]
-(http://twitter.github.io/scalding/#com.twitter.scalding.FoldOperations) 
-[src](https://github.com/twitter/scalding/blob/master/scalding-core/src/main/scala/com/twitter/scalding/FoldOperations.scala) for fold/reduce-like functions (e.g. foldLeft). 
+[`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) for stream-like functions (e.g take, drop) and [`FoldOperations`] (http://twitter.github.io/scalding/#com.twitter.scalding.FoldOperations) for fold/reduce-like functions (e.g. foldLeft). 
 
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
