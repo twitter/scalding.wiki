@@ -34,7 +34,10 @@ val britishBirds =
     (0.454 * weightInLbs, 0.305 * heightInFt)
   }
 ```
-
+You can map from a field to itself to update its value:
+```scala
+  items.map('price -> 'price) { price : Float => price * 1.1 }
+```
 You can use `'*` (here and elsewhere) to mean all fields.
 
 <a name="flatMap" href="#wiki-flatMap">#</a> pipe.<b>flatMap</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
@@ -76,11 +79,6 @@ val savingsSame =
     .project('savings)
 ```
 
-You can map from a field to itself to update its value:
-```scala
-  items.map('price -> 'price) { price : Float => price * 1.1 }
-```
-
 <a name="flatMapTo" href="#wiki-flatMapTo">#</a> pipe.<b>flatMapTo</b>(<i>existingFields</i> -> <i>additionalFields</i>){<i>function</i>}
 
 The `flatMap` analogue of `mapTo`.
@@ -109,7 +107,7 @@ Removes specified fields. `discard` is the opposite of `project`.
 val forgetBirth = people.discard('birthplace, 'birthday)
 ```
 
-### insert, rename, filter
+### insert, rename
 
 <a name="insert" href="#wiki-insert">#</a> pipe.<b>insert</b>(<i>field</i>, <i>value</i>)
 Insert field(s) with constant value(s)
