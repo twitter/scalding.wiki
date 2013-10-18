@@ -375,8 +375,7 @@ expenses.groupBy('shoppingLocation) {
 ```
 
 
-### take, takeWhile, sortWithTake, sortedTake, sortedReverseTake, head, last
-
+### take & sorting 
 <a name="take" href="#wiki-take">#</a> group.<b>take</b>(<i>number</i>)
 take(n) keeps the first n elements of the group.
 ```scala
@@ -384,7 +383,6 @@ groupBy('shoppingLocation) {
  _.take(100)
 }
 ```
-
 <a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>[Field Types](fields -> temporary_field_tuple, number)
 Reverse stands for decreasing order.
 ```scala
@@ -397,7 +395,14 @@ val TopBirthPlaces=peoplePipe
 ```
 In this example, we first sort by 'CountNewBorns, then by 'CityName and finally by'StateName. Since it is decreasing order, the entry with most new borns will be the first one. All the fields are stored as a tuple in the 'top field, which we then flatten to get the original fields.
 
+More `take` and `sort` functions
+<a name="takeWhile" href="#wiki-takeWhile">#</a> group.<b>takeWhile</b>(<i>condition</i>)
+<a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>(<i> </i>)
+<a name="sortedTake" href="#wiki-sortedTake">#</a> group.<b>sortedTake</b>(<i> </i>)
 
+### head, last
+<a name="head" href="#wiki-head">#</a> group.<b>head</b>(<i> </i>)
+<a name="last" href="#wiki-last">#</a> group.<b>last</b>(<i> </i>)
 
 ### reducers
 
