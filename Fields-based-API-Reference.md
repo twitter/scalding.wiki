@@ -394,7 +394,8 @@ drop(n) drops the first n elements of the group.
 Equivalent to sorting by a comparison function, then taking k items.  This is MUCH more efficient than doing a total sort followed by a take, since these bounded sorts are done on the mapper, so only a sort of size k is needed.
 ```scala
 sortWithTake( ('clicks, 'tweet) -> 'results, 5) {
-   comparison_function : (clickTweet1 :(Long,Long), clickTweet2:(Long,Long) => clickTweet1._1 < clickTweet2._1 }
+  comparison_function : ( clickTweet1 :(Long,Long), clickTweet2:(Long,Long) => 
+clickTweet1._1 < clickTweet2._1 }
 ```
 
 <a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>[Field Types](fields -> temporary_field_tuple, number)
