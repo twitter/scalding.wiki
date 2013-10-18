@@ -383,14 +383,15 @@ expenses.groupBy('shoppingLocation) {
 ### take, takeWhile, sortWithTake, sortedTake, sortedReverseTake, head, last
 
 <a name="take" href="#wiki-take">#</a> group.<b>take</b>(<i>number</i>)
+take(n) keeps the first n elements of the group.
 ```scala
 groupBy('shoppingLocation) {
  _.take(100)
 }
 ```
 
-<a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>
-
+<a name="sortedReverseTake" href="#wiki-sortedReverseTake">#</a> group.<b>sortedReverseTake</b>[Field Types](fields -> temporary_field_tuple, number)
+Reverse stands for decreasing order.
 ```scala
 //calculates top 50 cities and states by number of newborn count. 
 val TopBirthPlaces=peoplePipe 
@@ -399,6 +400,7 @@ val TopBirthPlaces=peoplePipe
 .flattenTo[(Long,String,String)]('top -> ('CountNewBorns, 'CityName, 'StateName)) //flatenTo as oppose to just flatten to exclude the intermediate top tuple.  
 }
 ```
+In this example, we first sort by 'CountNewBorns, then by 'CityName and finally by'StateName. Since it is decreasing order, the entry with most new borns will be the first one. All the fields are stored as a tuple in the 'top field, which we then flatten to get the original fields.
 
 
 
@@ -471,11 +473,11 @@ All the expected joining modes are present: inner, outer, left, and right. Casca
 
 ## joins
 
-Since it is important to hint at the relative sizes of your data, Scalding provides three main types of joins:
+Since it is important to hint at the relative sizes of your data, Scalding provides three main types of joins. All of them are inner joins:
 
 * `joinWithSmaller`
 * `joinWithLarger`
-* `joinWithTiny`: this is a special map-side join that does not move the left-hand side from from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side.
+* `joinWithTiny`: this is a special map-side join that does not move the left-hand side from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side. By, "right hand side," we mean the significantly smaller pipe that we are passing as an argument to this function.
 
 When in doubt, choose `joinWithSmaller` and optimize if that step seems to be taking a very long time.
 
@@ -504,7 +506,7 @@ val peopleWithBirthplaces = cities.joinWithLarger('id -> 'birthCityId, people)
 
 <a name="joinWithTiny" href="#wiki-joinWithTiny">#</a> pipe1.<b>joinWithTiny</b>(<i>fields</i>, <i>pipe2</i>)
 
-Joins two pipes on a specified set of fields. As explained above, this is a special map-side join that does not move the left-hand side from from mappers to reducers. Instead, the entire right hand side is replicated to the nodes holding the left side. `joinWithTiny` is appropriate when you know that `# of rows in bigger pipe > Nodes * # rows in smaller pipe`, where `Nodes` is the number of nodes in the job.
+Joins two pipes on a specified set of fields. As explained above, this is a special map-side join that does not move the left-hand side from mappers to reducers. Instead, the entire right hand side is replicated to the mappers (nodes) holding the left side. `joinWithTiny` is appropriate when you know that `# of rows in bigger pipe > mappers * # rows in smaller pipe`, where `mappers` is the number of mappers in the job.
 
 ```scala
 // Assume this is a small pipe containing at most couple thousand rows.
