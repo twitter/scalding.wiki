@@ -562,22 +562,18 @@ All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob
 * `p.debug` to see rows on stdout/stderr
 * `p.write(Tsv("myfile"))`
 * `p.sample(percentage)` where 0.00 < percentage < 1.00
-* `p.partition(fields_to_apply_function -> field_based_on_function_output) {function} {group.group_function}` 
+* `p.partition(fields_to_apply_function -> field_based_on_function_output) {function} {group}` 
 Given a function, it partitions the pipe into several groups based on the output of the function. Then applies a GroupBuilder function on each of the groups.
 ```scala
 pipe.mapTo(()->('age, 'weight) { ... }
     .partition('age -> 'isAdult) { _ > 18 } { _.average('weight) }
-//`pipe` now contains the average weights of adults (above 18) and minors.
+//pipe now contains the average weights of adults (above 18) and minors.
 ```
 * `p.addTrap` to capture any exceptions thrown on the pipe
 ```scala
 val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
    .addTrap(Tsv("/home/data/error_folder/"))
 ```
-* `read`
-* `p.histogram`, plus, times
-* `p.dot('x,'y)`
-
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
 For example:
