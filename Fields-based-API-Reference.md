@@ -518,6 +518,9 @@ val celebrityBirthplaces = cities.joinWithTiny('id -> 'birthCityId, celebrities)
 ## join modes
 
 By default, all joins are inner joins. You can also specify that you want a <b>left join</b>, a <b>right join</b>, or an <b>outer join</b>.
+<b>left join</b>: It keeps all the rows/entries from the left pipe and attaches the entries that have matching keys from the right pipe. The entries of the left pipe that do not have any matches with the right pipe have `null` for the new fields introduced by the right pipe.
+<b>right join</b>: Similar to the left join; it keeps all the rows/entries from the right pipe.
+<b>outer join</b>: This join keeps all entries from both pipes. Again, if there is no match the empty fields contain `null`.
 
 ```scala
 import cascading.pipe.joiner._
@@ -532,6 +535,9 @@ Note that when performing an inner join, the left and right pipes are allowed to
 ```scala
 // This is allowed. Only a single "ssn" field will be left in the resulting merged pipe.
 people.joinWithSmaller('ssn -> 'ssn, teachers)
+// Instead
+people.joinWithSmaller('ssn_left -> 'ssn_right, teachers)
+// Both fields are kept after the join.
 ```
 
 However, joining on common field names is not allowed for the left joins, right joins, or outer joins (since it is useful to know whether a missing field value comes from the left pipe or the right pipe).
@@ -551,19 +557,26 @@ Performs the cross product of two pipes.  The right (pipe2) is replicated to all
 ## <a name="misc-functions" href="#wiki-misc-functions"> <b>Miscellaneous</b> functions</a>
 All this and more in [`RichPipe.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/RichPipe.scala):
 * `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
-* `pipe1 ++ pipe2` to union two pipes 
+* `pipe1 ++ pipe2` to union two pipes that have the same fields 
 * `p.name("myPipe")` to name your pipe
-* `p.dot('x,'y)`
-* `read`
 * `p.debug` to see rows on stdout/stderr
 * `p.write(Tsv("myfile"))`
-* `p.addTrap`
+* `p.sample(percentage)` where 0.00 < percentage < 1.00
+* `p.partition(fields_to_apply_function -> field_based_on_function_output) {function} {group.group_function}` 
+Given a function, it partitions the pipe into several groups based on the output of the function. Then applies a GroupBuilder function on each of the groups.
+```scala
+pipe.mapTo(()->('age, 'weight) { ... }
+    .partition('age -> 'isAdult) { _ > 18 } { _.average('weight) }
+//`pipe` now contains the average weights of adults (above 18) and minors.
+```
+* `p.addTrap` to capture any exceptions thrown on the pipe
 ```scala
 val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
    .addTrap(Tsv("/home/data/error_folder/"))
-
 ```
+* `read`
 * `p.histogram`, plus, times
+* `p.dot('x,'y)`
 
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
