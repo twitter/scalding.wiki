@@ -186,6 +186,7 @@ If you want to use tuple packing and unpacking for objects that do not depend on
 See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
 for more.
 
+
 ## <a name="grouping-functions" href="#wiki-grouping-functions"> <b>Grouping</b> functions</a>
 
 Grouping/reducing functions operate over <i>groups</i> of rows in a pipe, often aggregating them in some way. They usually involve a reduce phase. These functions are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBuilder.scala).
