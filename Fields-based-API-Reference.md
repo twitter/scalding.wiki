@@ -574,6 +574,7 @@ pipe.mapTo(()->('age, 'weight) { ... }
 val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
    .addTrap(Tsv("/home/data/error_folder/"))
 ```
+
 ## <a name="notes-tuples" href="#wiki-notes-tuples">About functions on multiple fields at once</a>
 In many places in the scalding fields-based API can functions be applied to multiple fields at once. 
 For example:
