@@ -374,6 +374,7 @@ expenses.groupBy('shoppingLocation) {
 
 ### take & sorting 
 <a name="take" href="#wiki-take">#</a> group.<b>take</b>(<i>number</i>)
+
 take(n) keeps the first n elements of the group.
 ```scala
 groupBy('shoppingLocation) {
@@ -381,12 +382,14 @@ groupBy('shoppingLocation) {
 }
 ```
 <a name="takeWhile" href="#wiki-takeWhile">#</a> group.<b>takeWhile</b>[T](f : Fields)(fn : (T) => Boolean)
+
 Take while the predicate is true; stop at the first false.
 
 <a name="drop" href="#wiki-drop">#</a> group.<b>drop</b>(<i>number</i>)
+
 drop(n) drops the first n elements of the group.
 
-<a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>(<i> fields -> result_field,take_number</i>)
+<a name="sortWithTake" href="#wiki-sortWithTake">#</a> group.<b>sortWithTake</b>(<i> fields -> result_field, take_number</i>)
 
 Equivalent to sorting by a comparison function, then taking k items.  This is MUCH more efficient than doing a total sort followed by a take, since these bounded sorts are done on the mapper, so only a sort of size k is needed.
 ```scala
