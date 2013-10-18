@@ -164,7 +164,7 @@ people.unique('firstName, 'lastName)
 
 <a name="pack" href="#wiki-pack">#</a> pipe.<b>pack</b>(<i>Type</i>)(<i>fields</i> -> <i>object</i>)
 
-You can pack multiple fields into a single object, by using Java reflection. For now this only works for objects that have a default constructor that takes no arguments. The Java reflection only happens once for each field, so the performance should be very good.
+You can pack multiple fields into a single object, by using Java reflection. For now this only works for objects that have a default constructor that takes no arguments. The Java reflection only happens once for each field, so the performance should be very good. Basically, the pack and unpack functions are used to group or ungroup fields, respectively, by using Objects.
 
 For example suppose that you have a class called `Person`, with fields `age` and `height`, and setters `setAge` and `setHeight`. Then you can do the following to populate those fields:
 
@@ -185,9 +185,6 @@ The default reflection-based unpacker works for case classes as well as standard
 If you want to use tuple packing and unpacking for objects that do not depend on Java reflection, then you need to implement the `TuplePacker` and `TupleUnpacker` abstract classes and define implicit conversions in the context of your `Job` class.
 See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
 for more.
-
-
-
 
 ## <a name="grouping-functions" href="#wiki-grouping-functions"> <b>Grouping</b> functions</a>
 
