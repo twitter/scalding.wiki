@@ -236,7 +236,8 @@ val sortedPeople = people.groupAll { _.sortBy('lastName, 'firstName) }
 ```
 As we mentioned earlier, groupBy splits the various groups among different reducers, which do not collaborate. Therefore, if we want to sort everything we use groupAll, which basically sends everything to 1 reducer (since it creates a single group of the entire pipe). Then, the sorting can happen on the reducer.
 
-### Group operations
+## Group operations
+<a name="group-operations" href="#wiki-group-operations"> <b>Group Operations</b></a>
 
 These are implemented in
 [`StreamOperations`](http://twitter.github.io/scalding/#com.twitter.scalding.StreamOperations) 
