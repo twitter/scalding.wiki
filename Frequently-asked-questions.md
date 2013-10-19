@@ -146,6 +146,10 @@ Once you know which object is causing the problem, try one of the following reme
 
 2. Move it into a companion object, which will not be serialized.
 
+3. If the item is only needed at submission, but not on the Mappers/Reducers, make it `@transient`.
+
+If you see a common case we overlooked, let us know. Some common issues are inner classes to the Job (don't do that), Logger objects (don't put those in the job, put them in a companion), and some mutable Guava objects have given us trouble (we'd love to see this ticket closed: https://github.com/twitter/chill/issues/66 )
+
 # Issues with Testing
 
 ### How do I get my tests working with Spec2?
