@@ -95,7 +95,7 @@ val words : TypedPipe[String] = books.flatMap { _.text.split("\s+") }
 ```
 
 ```scala
-//Example that uses Option. In this case, either an animal name passes by in the pipe or nothing.
+//Example that uses Option. (either an animal name passes by in the pipe or nothing)
 animals.flatMap { an =>
   if (an.kind == "bird") {Some(an.name)} else None
 }
