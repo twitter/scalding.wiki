@@ -96,11 +96,7 @@ val words : TypedPipe[String] = books.flatMap { _.text.split("\s+") }
 
 ```scala
 animals.flatMap { an =>
-  if(an.kind == "bird") {
-    Some(an.name)
-  }
-  else
-    None
+  if (an.kind == "bird") { Some(an.name) } else None
 }
 ```
 
