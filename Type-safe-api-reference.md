@@ -94,6 +94,16 @@ val books : TypedPipe[Book] = getBooks
 val words : TypedPipe[String] = books.flatMap { _.text.split("\s+") }
 ```
 
+```scala
+animals.flatMap { an =>
+  if(an.kind == "bird") {
+    Some(an.name)
+  }
+  else
+    None
+}
+```
+
 ### filter
 
 ```scala
@@ -120,17 +130,6 @@ Filters and maps with scala's partial function syntax (case):.
 case class Animal(name : String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
 val birds: TypedPipe[String] = animals.collect { case Animal(name, "bird") => name }
-```
-
-Same as:
-```scala
-animals.flatMap { an =>
-  if(an.kind == "bird") {
-    Some(an.name)
-  }
-  else
-    None
-}
 ```
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
