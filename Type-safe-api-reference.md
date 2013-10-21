@@ -107,7 +107,7 @@ animals.flatMap { an =>
 def filter(f : T => Boolean) : TypedPipe[T]
 ```
 
-Filters out rows. If you return `true` you keep it, `false` to get rid (like in the scala.collection API).
+Filters out rows. If you return `true` you keep the row, otherwise the row is ignored.
 
 ```scala
 case class Animal(name : String, kind: String)
@@ -121,12 +121,13 @@ val birds = animals.filter { _.kind == "bird" }
 def collect(f : PartialFunction[T,U]): TypedPipe[U]
 ```
 
-Filters and maps with scala's partial function syntax (case):.
+Filters and maps with Scala's partial function syntax (case):
 
 ```scala
 case class Animal(name : String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
 val birds: TypedPipe[String] = animals.collect { case Animal(name, "bird") => name }
+//This is the same as flatMapping an Option.
 ```
 
 ## <a id="cogroup">**Creating Groups and Joining (CoGrouping)**</a>
