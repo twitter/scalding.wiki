@@ -26,7 +26,7 @@ If you `import TDsl._` you get an enrichment on cascading Pipe objects to jump i
      .values // discard the key which is 1
   }
 ```
-Here we start off with a cascading Pipe (pipe), which has the `'in0` and `'in1` fields. We use the method `typed` in order to create a new TypedPipe (tpipe). Then, we apply all of our functions on the TypedPipe[(Int, Int)] to obtain a TypedPipe[Int] which has the total sum. Finally, this is converted back into the cascading Pipe (pipe) with the single field `'out`, which contains a single Tuple holding the total sum.
+In this example, we start off with a cascading Pipe (pipe), which has the `'in0` and `'in1` fields. We use the method `typed` in order to create a new TypedPipe (tpipe). Then, we apply all of our functions on the TypedPipe[(Int, Int)] to obtain a TypedPipe[Int] which has the total sum. Finally, this is converted back into the cascading Pipe (pipe) with the single field `'out`, which contains a single Tuple holding the total sum.
 
 If you want to convert directly to a TypedPipe, you use: `mypipe.toTypedPipe[T](myFieldsHere)`. To go from a TypedPipe[T] to a pipe, you call the `myTypedPipe.toPipe(f: Fields)` method.
 
