@@ -20,15 +20,13 @@ If you `import TDsl._` you get an enrichment on cascading Pipe objects to jump i
 
 ```scala
   pipe.typed(('in0, 'in1) -> 'out) { tpipe : TypedPipe[(Int,Int)] =>
-  // let's group all:
-    tpipe.groupBy { x => 1 }
-     .mapValues { tup => tup._1 + tup._2 }
-     .sum
+     tpipe.groupBy { x => 1 } //groups on all the input tuples (equivalent to groupAll)
+     .mapValues { tup => tup._1 + tup._2 } //sum the two values in each tuple
+     .sum //sum all the tuple sums (i.e. sum everything)
      .values // discard the key which is 1
   }
-  //The above sums all the tuples and returns a TypedPipe[Int] which has the total sum, which
-  // Is this converted back into a cascading Pipe with the Field("out") and a single Tuple holding the sum
 ```
+Here we start off with a cascading Pipe (pipe), which has the `'in0` and `'in1` fields. We use the method `typed` in order to create a new TypedPipe (tpipe). Then, we apply all of our functions on the TypedPipe[(Int, Int)] to obtain a TypedPipe[Int] which has the total sum. Finally, this is converted back into the cascading Pipe (pipe) with the single field `'out`, which contains a single Tuple holding the total sum.
 
 If you want to convert directly to a TypedPipe, you use: `mypipe.toTypedPipe[T](myFieldsHere)`. To go from a TypedPipe[T] to a pipe, you call the `myTypedPipe.toPipe(f: Fields)` method.
 
