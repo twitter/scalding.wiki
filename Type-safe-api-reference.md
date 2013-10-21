@@ -175,10 +175,9 @@ Uses ```Unit``` as the grouping key. Useful to send all tuples to 1 reducer.
 
 ### Joining/CoGrouping
 General information about Joins can be found at the Fields API documentation, in the [Joins](https://github.com/twitter/scalding/wiki/Fields-based-API-Reference#joins) section.
-These are all methods on ```Grouped[K,V]```.  *ALWAYS put the smaller grouping
-on the right* (to improve performance, but correctness is not impacted).
 
-First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
+These are all methods on ```Grouped[K,V]```.  Always, put the smaller grouping
+on the right; this improves performance, but correctness is not impacted. First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
 
 <a id="join">join (inner-join)</a>
 ```scala
