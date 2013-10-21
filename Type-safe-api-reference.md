@@ -178,9 +178,12 @@ Uses ```Unit``` as the grouping key. Useful to send all tuples to 1 reducer.
 These are all methods on ```Grouped[K,V]```.  *ALWAYS put the smaller grouping
 on the right* (to improve performance, but correctness is not impacted).
 
+First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
+
 <a id="join">join (inner-join)</a>
 ```scala
 def join[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,W)]
+//We already know K and V. The only type that could be specified in the join function is W, which is the value in the key-valued group of the smaller group that we are trying to join with the "current" one.
 ```
 
 <a id="join">leftJoin</a>
