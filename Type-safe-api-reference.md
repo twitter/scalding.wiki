@@ -5,10 +5,10 @@ Generally, all the methods from the [[Fields-based API Reference]] are present w
 map and flatMap in the Type safe API are similar to the mapTo and flatMapTo functions (respectively) in the Fields-based API.
 2. Due to the previous statement, there is no need to name fields.
 
-Methods:
+Chapters:
 * [Interoperating between Fields API and Type-safe API](#fieldsinterop)
-* [map/flatMap/filter](#mapfn)
-* [Creating Groups and Joining (CoGrouping)](#cogroup)
+* [Map-like functions](#mapfn)
+* [Groups and Joins (CoGroups)](#cogroup)
 * [Aggregation and Stream processing](#aggregation)
 * [ValuePipe: summing everything](#valuepipe)
 * [Working with Records](#records)
