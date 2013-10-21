@@ -30,9 +30,9 @@ In this example, we start off with a cascading Pipe (pipe), which has the `'in0`
 
 **Converting pipes**
 * To go from a pipe to a TypedPipe[T]: `mypipe.toTypedPipe[T](Fields_Kept)`. 
-\n Fields_Kept specifies the fields in mypipe that we want to keep in the Typed Pipe.
+Fields_Kept specifies the fields in mypipe that we want to keep in the Typed Pipe.
 * To go from a TypedPipe[T] to a pipe: `myTypedPipe.toPipe(f: Fields)` method. 
-\n Since we go from a Typed to a cascading pipe, we actually need to give names to the fields.
+Since we go from a Typed to a cascading pipe, we actually need to give names to the fields.
 
 For example:
 ```scala
