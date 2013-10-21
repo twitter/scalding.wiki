@@ -155,7 +155,6 @@ fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
 //**This Tuple corresponds to the original fields found on the TypedPipe named fields.
 fields.size
 //This creates a TypedPipe[String, Int], where the String corresponds to the author and the Int corresponds to the number of books that the author wrote.
-
 ```
 
 <a id="group">group (implicit grouping)</a>
@@ -184,6 +183,27 @@ on the right; this improves performance, but correctness is not impacted. First,
 def join[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,W)]
 //We already know K and V. The only type that could be specified in the join function is W, which is the value in the key-valued group of the smaller group that we are trying to join with the "current" one.
 ```
+```scala
+//In this example, we have two libraries and we want to get a list of the books they have in common.
+//The books of Library 2 have an additional field "copies" to distinguish them from those of Library 1.
+case class Book(title : String, author : String, year : Int)
+case class Extended_Book(title : String, author : String, year : Int, copies : Long)
+//Group the books of Library 1 by book title.
+val library1 : TypedPipe[Book] = getBooks1
+val L1 : TypedPipe[String, String, Int] = library1.map { b : Book => (b.title, b.author, b.year) }
+val group1 = L1.groupBy{ book_info : (String, String, Int) => book_info._1 }
+//Similarly, group the books of Library 2 by book title.
+val library2 : TypedPipe[Extended_Book] = getBooks2
+val L2 : TypedPipe[String, String, Int, Long] = library2.map { b : Book => (b.title, b.author, b.year, b.copies) }
+val group2 = L2.groupBy{ book_info : (String, String, Int, Long) => book_info._1 }
+
+//If Library 1 is larger than Library 2, then we do:
+val TheJoin: CoGrouped1[String, (String, String, Int), (String, String, Int, Long), ((String, String, Int), (String, String, Int, Long))  ] =group1.join(group2)
+
+//We want to group all the books based on their author
+fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
+```
+
 
 <a id="join">leftJoin</a>
 ```scala
