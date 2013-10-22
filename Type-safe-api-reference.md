@@ -212,7 +212,6 @@ val group2 = L2.groupBy{ book_info : (String, Int, Long) => book_info._1 }
 val TheJoin : CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), (String, Int, Long))] = group1.join(group2)
 ```
 
-
 <a id="join">leftJoin</a>
 ```scala
 def leftJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,Option[W])]
@@ -230,6 +229,11 @@ def rightJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(Option[V],W)]
 <a id="join">outerJoin</a>
 ```scala
 def outerJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(Option[V],Option[W])]
+```
+The most useful function of `CoGrouped2` is `toTypedPipe`.
+```scala
+val myJoin : CoGrouped2[K,V,W,(V,W)]
+val tpipe : TypedPipe[K,(V,W)] = myJoin.toTypedPipe
 ```
 
 ### Map-side (replicated) joins:
