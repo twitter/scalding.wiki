@@ -34,7 +34,17 @@ Fields_Kept specifies the fields in mypipe that we want to keep in the Typed Pip
 * To go from a TypedPipe[T] to a pipe: `myTypedPipe.toPipe(f: Fields)` method. 
 Since we go from a Typed to a cascading pipe, we actually need to give names to the fields.
 
-For example:
+Example:
+```scala
+import TDsl._
+
+case class Bird(name : String, winLb : Float, color : String)
+val birds : TypedPipe[Bird] = getBirdPipe
+birds.toPipe('name, 'winLb, 'color) //birds is now a cascading pipe with the 3 specified fields.
+birds.toTypedPipe[String, String]('name, 'color) //birds is now a Typed Pipe. We only kept the fields "name" and "color."
+```
+
+Advanced examples:
 ```scala
 import TDsl._
 
