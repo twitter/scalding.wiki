@@ -198,16 +198,17 @@ val L2 : TypedPipe[String, Int, Long] = library2.map { b : Extended_Book => (b.t
 val group2 = L2.groupBy{ book_info : (String, Int, Long) => book_info._1 }
 
 //If Library 1 is larger than Library 2, then we do:
-val TheJoin: CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), (String, Int, Long))] = group1.join(group2)
-
-//We want to group all the books based on their author
-fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
+val TheJoin : CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), (String, Int, Long))] = group1.join(group2)
 ```
 
 
 <a id="join">leftJoin</a>
 ```scala
 def leftJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,Option[W])]
+```
+Using the definitions from the previous example, assume you are the general manager of Library 1 and you are interested in a complete list of all the books in your library. In addition, you would like to know, which of those books can also be found in Library 2, in case the ones in your library are being used:
+```scala
+val TheLeftJoin : CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), Option(String, Int, Long))] = group1.leftJoin(group2)
 ```
 
 <a id="join">rightJoin</a>
