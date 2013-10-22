@@ -181,8 +181,8 @@ on the right; this improves performance, but correctness is not impacted. First,
 <a id="join">join (inner-join)</a>
 ```scala
 def join[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,W)]
-//We already know K and V. The only type that could be specified in the join function is W, which is the value in the key-valued group of the smaller group that we are trying to join with the "current" one.
 ```
+We already know K and V. The only type that could be specified in the join function is W, which is the value in the key-valued group of the smaller group that we are trying to join with the "current" one.
 ```scala
 //We have two libraries and we want to get a list of the books they have in common.
 //The books of Library 2 have an additional field "copies."
