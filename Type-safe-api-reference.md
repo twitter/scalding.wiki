@@ -40,8 +40,8 @@ import TDsl._
 
 case class Bird(name : String, winLb : Float, color : String)
 val birds : TypedPipe[Bird] = getBirdPipe
-birds.toPipe('name, 'winLb, 'color) //birds is now a cascading pipe with the 3 specified fields.
-birds.toTypedPipe[String, String]('name, 'color) //birds is now a Typed Pipe. We only kept the fields "name" and "color."
+birds.toPipe('name, 'winLb, 'color) //Cascading Pipe with the 3 specified fields.
+birds.toTypedPipe[String, String]('name, 'color) //Typed Pipe. We only kept the fields "name" and "color."
 ```
 
 Advanced examples:
