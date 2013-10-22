@@ -281,7 +281,7 @@ val topClickers = allClickers.filterWithValue(topUsers) { (clicker, optSet) =>
 You can also mapWithValue or flatMapWithValue.  See [ValuePipe.scala](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/typed/ValuePipe.scala) for more.
 
 ## <a id="records">**Records**</a>
-Suppose you have many fields and you want to update just one or two. Did you know about the copy method on all case classes?
+Suppose you have many fields and you want to update just one or two. Did you know about the `copy` method on all case classes?
 
 Consider this example:
 ```scala
