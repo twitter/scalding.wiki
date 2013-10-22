@@ -239,7 +239,7 @@ argument to do the join.
 
 <a id="cross">cross</a>
 ```scala
-// Implements a cross project.  The right side should be tiny
+// Implements a cross product.  The right side should be tiny
 def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
 ```
 Suppose we want to send every value from one ```TypedPipe[U]``` to each value of a ```TypedPipe[T]```.  For instance: ```List(1,2,3) cross List(4,5)``` would give ```List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))```.  Obviously the final size
