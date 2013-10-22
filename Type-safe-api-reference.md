@@ -198,7 +198,7 @@ val L2 : TypedPipe[String, Int, Long] = library2.map { b : Extended_Book => (b.t
 val group2 = L2.groupBy{ book_info : (String, Int, Long) => book_info._1 }
 
 //If Library 1 is larger than Library 2, then we do:
-val TheJoin: CoGrouped1[String, (String, Int), (String, Int, Long), ((String, Int), (String, Int, Long))] = group1.join(group2)
+val TheJoin: CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), (String, Int, Long))] = group1.join(group2)
 
 //We want to group all the books based on their author
 fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
