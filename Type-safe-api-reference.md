@@ -240,15 +240,16 @@ val tpipe : TypedPipe[K,(V,W)] = myJoin.toTypedPipe
 These methods do not require a reduce step, but should only be used on extremely small arguments since each mapper will read the entire argument to do the join.
 
 <a id="cross">cross</a>
+
+Suppose we want to send every value from one ```TypedPipe[U]``` to each value of a ```TypedPipe[T]```. ```List(1,2,3) cross List(4,5)``` gives ```List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))```.  The final size is ```left.size * right.size```.
 ```scala
 // Implements a cross product.  The right side should be tiny.
 def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
-```
-Suppose we want to send every value from one ```TypedPipe[U]``` to each value of a ```TypedPipe[T]```. ```List(1,2,3) cross List(4,5)``` gives ```List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))```.  Obviously, the final size is ```left.size * right.size```. 
+``` 
 
 <a id="hashJoin">hashJoin</a>
 
-A very efficient join, which works when the right side is tiny, is hashJoin. All the (key, value) pairs from the right side are stored in a hash table for quick retrieval. Every hash table is replicated on every mapper and the hashJoin operation takes place entirely on the mappers (no reducers involved).
+A very efficient join, which works when the right side is tiny, is hashJoin. All the (key, value) pairs from the right side are stored in a hash table for quick retrieval. The hash table is replicated on every mapper and the hashJoin operation takes place entirely on the mappers (no reducers involved).
 ```scala
 // Again, the right side should be tiny.
 def hashJoin[W](tiny : Grouped[K,W]) : TypedPipe[(K,(V,W))]
