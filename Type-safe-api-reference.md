@@ -151,7 +151,7 @@ def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
 ```
 
 Call ```g : T => K``` on a ```TypedPipe[T]``` to create a ```Grouped[K,T]```.
-Subsequent aggregation methods use ```K``` as the type of the grouping key. We can use any of the functions on Groups specified on the Fields Api to transform the Grouped[K, T] to a TypedPipe[U]. Notice that those functions act on ```T```.
+Subsequent aggregation methods use ```K``` as the type of the grouping key. We can use any of the functions on Groups specified on the Fields Api to transform the Grouped[K, T] to a TypedPipe[U]. Notice that those functions act on ```T```. Groups need an `Ordering` (i.e. a comparator) for the key `K` that we are grouping by. This is implemented for all the standard variable types that we use, in which case no explicit declaration is necessary.
 
 ```scala
 case class Book(title : String, author : String, year : Int)
