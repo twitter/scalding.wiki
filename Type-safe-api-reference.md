@@ -186,9 +186,12 @@ Uses ```Unit``` as the grouping key. Useful to send all tuples to 1 reducer.
 Useful functions on `Grouped[K,V]`.
 ```scala
 val group: Grouped[K, V]
-group.keys //Creates a TypedPipe[K] consisting of the keys in the (key, value) pairs of group.
-group.values //Creates a TypedPipe[V] consisting of the values in the (key, value) pairs of group.
-group.mapValues{values:V => mapingFuncion(values)} //Creates a Grouped[K, V'], where the keys in the (key, value) pairs of group are unchanged, but the values are changed to V'.
+group.keys 
+//Creates a TypedPipe[K] consisting of the keys in the (key, value) pairs of group.
+group.values 
+//Creates a TypedPipe[V] consisting of the values in the (key, value) pairs of group.
+group.mapValues{values:V => mapingFuncion(values)} 
+//Creates a Grouped[K, V'], where the keys in the (key, value) pairs of group are unchanged, but the values are changed to V'.
 ```
 
 ### Joining/CoGrouping
