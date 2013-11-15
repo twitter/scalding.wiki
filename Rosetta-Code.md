@@ -70,16 +70,14 @@ word_counts = FOREACH word_groups GENERATE group AS word, COUNT(words) AS count;
 STORE word_counts INTO 'word_counts.tsv';
 ```
 
-### Cascalog
+### Cascalog 2.0
 
 ```clojure
 (cascalog.repl/bootstrap)
 
-(defmapcatop tokenize [text] (seq (.split text "\\s+")))
-
 (?<- (hfs-textline "word_counts.tsv") [?word ?count]
      ((hfs-textline "tweets.tsv") ?text)
-     (tokenize ?text :> ?word)
+     ((mapcatfn [text] (.split text "\\s+")) ?text :> ?word)
      (c/count ?count)))
 ```
 
