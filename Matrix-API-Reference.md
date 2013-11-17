@@ -140,7 +140,7 @@ Returns the matrix containing the L2 row-normalized elements of the original mat
 // matrix = 3 0 4
 //          0 0 0
 //          2 0 0
-// matrixL1Norm = 0.6 0 0.8
+// matrixL2Norm = 0.6 0 0.8
 //                0   0 0
 //                1   0 0
 val matrixL2Norm = matrix.rowL2Normalize
