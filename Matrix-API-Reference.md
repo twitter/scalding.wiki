@@ -78,7 +78,18 @@ val rowProd = matrix.reduceRowVectors { (x,y) => x * y }
 Reduces all row vectors into the sum row vector
 ```scala
 // Returns the row vector of all per-column sums
+//      101   102 
+//    ------------- 
+//  1 |  1       2
+//  2 |          1
+//  3 |  3       5
+
 val rowSum = matrix.sumRowVectors
+
+// rowSum (a 1x2 vector) is 
+//  101  102
+// --------
+// | 4    8
 ```
 
 <a name="map" href="#wiki-mapRows">#</a> matrix.<b>mapRows</b>{ *mapping function* } : Matrix
