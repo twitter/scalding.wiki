@@ -49,12 +49,13 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
 
-## Articles around the web
+## Articles and presentations from around the web
 * [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)
 * [Why Hadoop MapReduce needs Scala](http://speakerdeck.com/u/agemooij/p/why-hadoop-mapreduce-needs-scala)
 * [How Twitter is doing its part to democratize big data](http://gigaom.com/cloud/how-twitter-is-doing-its-part-to-democratize-big-data/)
 * [Meet the combo powering Hadoop at Etsy, Airbnb and Climate Corp.](http://gigaom.com/data/meet-the-combo-behind-etsy-airbnb-and-climate-corp-hadoop-jobs/)
 * [Scalding wins a Bossie award from InfoWorld](http://www.infoworld.com/slideshow/65089/bossie-awards-2012-the-best-open-source-databases-202354#slide3)
+* [Scalding: Hadoop Word Count in LESS than 70 lines of code](http://www.slideshare.net/ktoso/scalding-hadoop-word-count-in-less-than-60-lines-of-code)
 
 ## Other
 * [[Using Scalding with other versions of Scala]]
