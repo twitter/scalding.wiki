@@ -53,6 +53,7 @@
 * [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
+* [Mod-4 matrix arithmetic with Scalding and Algebird](https://github.com/wibiclint/mod4matrix-arithmetic/blob/master/Mod4.scala)
 
 ## Articles
 
