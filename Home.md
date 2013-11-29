@@ -21,7 +21,6 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Scalding-Commons]]. The README of the former scalding-commons library.
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
 * [Oscar's Scalding Talk at the Hadoop Summit](http://www.slideshare.net/johnynek/scalding). Slides from Oscar's talk at the Hadoop Summit.
-* [ThinkBigAnalytics's Scalding Workshop](https://github.com/deanwampler/scalding-workshop). Presented by [Dean Wampler](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
 
 ## Third Party Modules
 * [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra) support for reading/writing cassandra
@@ -48,6 +47,8 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
+* [Dean Wampler's Scalding Workshop](https://github.com/deanwampler/scalding-workshop). Presented by [Dean](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
+* [Typesafe's Activator Scalding Example](http://typesafe.com/activator/template/activator-scalding). Also created by [Dean Wampler](https://twitter.com/deanwampler).
 
 ## Articles and presentations from around the web
 * [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)
