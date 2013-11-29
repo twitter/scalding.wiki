@@ -48,7 +48,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
 * [Dean Wampler's Scalding Workshop](https://github.com/deanwampler/scalding-workshop). Presented by [Dean](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
-* [Typesafe's Activator Scalding Example](http://typesafe.com/activator/template/activator-scalding). Also created by [Dean Wampler](https://twitter.com/deanwampler).
+* [Typesafe's Activator for Scalding](http://typesafe.com/activator/template/activator-scalding). Also created by [Dean Wampler](https://twitter.com/deanwampler).
 
 ## Articles and presentations from around the web
 * [Hive, Pig, Scalding, Scoobi, Scrunch and Spark: A Comparison of Hadoop Frameworks](http://blog.samibadawi.com/2012/03/hive-pig-scalding-scoobi-scrunch-and.html)

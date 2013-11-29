@@ -18,7 +18,6 @@
 * [[Scalding-Commons]]
 * [[Rosetta Code]]
 * [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf)
-* [ThinkBigAnalytics's Scalding Workshop](https://github.com/deanwampler/scalding-workshop)
 
 ## Matrix API
 
@@ -54,6 +53,8 @@
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
 * [Mod-4 matrix arithmetic with Scalding and Algebird](https://github.com/wibiclint/mod4matrix-arithmetic/blob/master/Mod4.scala)
+* [Dean Wampler's Scalding Workshop](https://github.com/deanwampler/scalding-workshop)
+* [Typesafe's Activator for Scalding](http://typesafe.com/activator/template/activator-scalding)
 
 ## Articles
 
