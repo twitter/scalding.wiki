@@ -13,3 +13,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://www.sky.com/">BSkyB</a> | Sky is using Scalding on Hadoop and utilizing HBase through the SpyGlass library for statistical analysis , content related jobs and reporting. | - |
 | [LivePerson](http://www.liveperson.com/) | LivePerson's data science group is using Scalding on Hadoop, to develop machine learning algorithms and big data analysis.  | - |
 | <a href="http://www.sharethrough.com/engineering/">Sharethrough</a> | Sharethrough uses Scalding throughout our production data infrastructure. We use it for everything from advertiser reporting and ML feature engineering, to ad targeting and click forecasting. | - |
+| <a href="http://data.linkedin.com/team">LinkedIn</a> | Scalding is being used at LinkedIn both at the Product Data Science team and the Email Experience team. | - |
