@@ -358,7 +358,7 @@ You can also **reverse** the sort-order used (descending, instead of ascending):
 users.groupAll { _.sortBy('age).reverse }
 ```
 
-At the moment it is a limitation that **reverse** _must_ be called after a **sortBy**, so this: `_.reverse.sortBy('age) /* wrong */` would compile, it would throw an "Cannot sort when reducing" error during the planning phase.
+At the moment it is a limitation that **reverse** _must_ be called after a **sortBy**, so this: `_.reverse.sortBy('age) /* wrong */` would compile, but would throw an "Cannot sort when reducing" exception during the planning phase.
 
 ### reduce, foldLeft
 
