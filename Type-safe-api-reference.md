@@ -139,7 +139,7 @@ Acts like `filter` with a negated predicate - keeps the rows where the predicate
 ```scala
 case class Animal(name : String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
-val notBirds = animals.filter { _.kind == "bird" }
+val notBirds = animals.filterNot { _.kind == "bird" }
 ```
 
 ### collect
