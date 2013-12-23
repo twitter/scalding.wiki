@@ -127,7 +127,7 @@ Rename fields
 
 Allows only a fixed number of items to pass in a pipe.
 
-### filter
+### filter, filterNot
 
 <a name="filter" href="#wiki-filter">#</a> pipe.<b>filter</b>(<i>fields</i>){<i>function</i>}
 
@@ -145,6 +145,15 @@ val fastAndTallBirds =
     val (speed, height) = fields
     (speed > 100) && (height > 100)
   }
+```
+
+<a name="filterNot" href="#wiki-filterNot">#</a> pipe.<b>filterNot</b>(<i>fields</i>){<i>function</i>}
+
+Works exactly like a negated `filter` operation. 
+It will filter out the rows for which the predicate function returns `true`.
+
+```scala
+val notBirds = animals.filterNot('type) { type : String => type == "bird" }
 ```
 
 ### unique
