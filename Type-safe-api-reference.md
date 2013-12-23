@@ -112,16 +112,34 @@ animals.flatMap { an =>
 
 ### filter
 
+Filters out rows.
+
+*filter* 
+
 ```scala
 def filter(f : T => Boolean) : TypedPipe[T]
 ```
 
-Filters out rows. If you return `true` you keep the row, otherwise the row is ignored.
+If you return `true` you keep the row, otherwise the row is ignored.
 
 ```scala
 case class Animal(name : String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
 val birds = animals.filter { _.kind == "bird" }
+```
+
+*filterNot*
+
+```scala
+def filterNot(f : T => Boolean) : TypedPipe[T]
+```
+
+Acts like `filter` with a negated predicate - keeps the rows where the predicate function returns `false`, otherwise the row is ignored.
+
+```scala
+case class Animal(name : String, kind: String)
+val animals : TypedPipe[Animal] = getAnimals
+val notBirds = animals.filter { _.kind == "bird" }
 ```
 
 ### collect
