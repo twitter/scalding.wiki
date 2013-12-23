@@ -344,6 +344,22 @@ val usersWithImpressions =
 
 <a name="sortBy" href="#wiki-sortBy">#</a> group.<b>sortBy</b>(<i>fields</i>)
 
+Using **sortBy** you can sort the output before writing it into some output sink.
+
+```scala
+users.groupAll { _.sortBy('age) }
+```
+
+<a name="reverse" href="#wiki-reverse">#</a> group.sortBy(<i>fields</i>).<b>reverse</b>
+
+You can also **reverse** the sort-order used (descending, instead of ascending):
+
+```scala
+users.groupAll { _.sortBy('age).reverse }
+```
+
+At the moment it is a limitation that **reverse** _must_ be called after a **sortBy**, so this: `_.reverse.sortBy('age) /* wrong */` would compile, it would throw an "Cannot sort when reducing" error during the planning phase.
+
 ### reduce, foldLeft
 
 <a name="reduce" href="#wiki-reduce">#</a> group.<b>reduce</b>(<i>field</i>){<i>function</i>}
