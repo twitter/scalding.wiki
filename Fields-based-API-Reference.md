@@ -192,7 +192,7 @@ val data = people.unpack[Person]('person -> ('age, 'height))
 The default reflection-based unpacker works for case classes as well as standard Thrift- and Protobuf-generated classes.
 
 If you want to use tuple packing and unpacking for objects that do not depend on Java reflection, then you need to implement the `TuplePacker` and `TupleUnpacker` abstract classes and define implicit conversions in the context of your `Job` class.
-See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/TuplePacker.scala)
+See [`TuplePacker.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/TuplePacker.scala)
 for more.
 
 ## <a name="grouping-functions" href="#wiki-grouping-functions"> <b>Grouping</b> functions</a>
