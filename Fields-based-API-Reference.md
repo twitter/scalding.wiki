@@ -205,7 +205,7 @@ Most of these functions are inspired by the [scala.collection.Iterable](http://w
 
 <a name="groupBy" href="#wiki-groupBy">#</a> pipe.<b>groupBy</b>(<i>fields</i>){ <i>group => ...</i> }
 
-Groups your pipe by the values in the specified set of fields, and then applies a set of operations to the group to create a new set of fields. All the entries with the same value (in the field we are grouping by) are send to the same reducer for processing. But, different values can be sent to different reducers.
+Groups your pipe by the values in the specified set of fields, and then applies a set of operations to the group to create a new set of fields. All the entries with the same value (in the field we are grouping by) are sent to the same reducer for processing. But, different values can be sent to different reducers.
 
 ```scala
 // Create a new pipe with (word, count) fields.
