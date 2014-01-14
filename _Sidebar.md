@@ -27,7 +27,6 @@
 ## Third Party Modules
 
 * [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra)
-* [Scalding Avro](https://github.com/ccsevers/scalding.avro)
 * [Spy Glass](https://github.com/ParallelAI/SpyGlass)
 
 ## Videos
