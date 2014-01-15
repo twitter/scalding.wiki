@@ -349,7 +349,16 @@ Using **sortBy** you can sort the output before writing it into some output sink
 ```scala
 users.groupAll { _.sortBy('age) }
 ```
+Note: When reading from a CSV, the data types are set to String,hence the sorting will be alphabetically, therefore to sort by age, an int, you need to convert it to an integer. For example, 
+```scala
+  val users = Csv(file_source, separator = ",", fields = Schema)
+    .read
+    .map ('age-> 'ageInt) {x:Int => x}
+    .groupAll { _.sortBy('ageInt) } // will sort age as a number. 
+```
 
+
+ 
 <a name="reverse" href="#wiki-reverse">#</a> group.sortBy(<i>fields</i>).<b>reverse</b>
 
 You can also **reverse** the sort-order used (descending, instead of ascending):
