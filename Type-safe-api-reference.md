@@ -366,5 +366,5 @@ everybody.map { person => (1L, if(person.ridesFixie) 1L else 0L, if(person.rimme
 Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/GeneratedAbstractAlgebra.scala))
 
 ## <a id="algebird">**Powerful Aggregation with Algebird**</a>
-[See this example on Locality Sensitive Hashing](https://twitter.com/argyris/status/411364441909776386) via [@argyris](https://twitter.com/argyris).
+[See this example on Locality Sensitive Hashing](https://gist.github.com/azymnis/7940080) via [@argyris](https://twitter.com/argyris/status/411364441909776386).
 
