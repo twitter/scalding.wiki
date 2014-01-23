@@ -37,6 +37,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Running Scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
 * Running Scalding with HBase support: [[Scalding HBase]] wiki
 * [Using the distributed cache](https://github.com/twitter/scalding/wiki/Using-the-distributed-cache)
+* [[Calling Scalding from inside your application]]
 
 ## Tutorials
 
