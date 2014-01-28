@@ -18,3 +18,39 @@ mode.newFlowConnector(config).connect(flowDef).complete
 (taken from Job.scala, buildFlow/run).
 
 And you will have run this FlowDef run for this Mode.
+
+## Working example:
+**WordCountJob.scala**
+```scala 
+class WordCountJob(args: Args) extends Job(args) {
+  TextLine(args("input")).read.
+    flatMap('line -> 'word) {
+    line: String => line.split("\\s+")
+  }.groupBy('word) {
+    _.size
+  }.write(Tsv(args("output")))
+}
+```
+
+**Runner.scala**
+```scala 
+object Runner extends App {
+  val hadoopConfiguration: Configuration = new Configuration
+  hadoopConfiguration.set("mapred.job.tracker","hadoop-master:8021")
+  hadoopConfiguration.set("fs.defaultFS","hdfs://hadoop-master:8020")
+
+  val hdfsMode = Hdfs(strict = true, hadoopConfiguration)
+  val arguments = Mode.putMode(hdfsMode, Args("--input in.txt --output counts.tsv")) // in scalding 0.9.0, otherwise see below
+  // the mode needs to be paired with the args in scalding 0.9.0, prior to that you need:
+  // Mode.mode = hdfsMode to set a global static var.
+
+  // Now create the job after the mode is set up properly.
+  val job: WordCountJob = new WordCountJob(arguments)
+  val flow = job.buildFlow
+  // before scalding 0.9.0:
+  // val flow = job.buildFlow(Mode.mode)
+  flow.complete()
+}
+```
+
+And then you can run your App on any server, that have access to Hadoop cluster
