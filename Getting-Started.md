@@ -4,7 +4,7 @@ To get started with Scalding, first clone the [Scalding repository](https://gith
 
     git clone https://github.com/twitter/scalding.git
 
-Next, build the code using [sbt](https://github.com/harrah/xsbt/wiki) (a standard Scala build tool). Make sure you have Scala (download [here](http://www.scala-lang.org/downloads)) installed (Mac OS X folks using Homebrew can also check out [[this page|Scala and sbt for Homebrew users]] to get their Scala version correct), and run the following commands:
+Next, build the code using [sbt](https://github.com/harrah/xsbt/wiki) (a standard Scala build tool). Make sure you have Scala (download [here](http://www.scala-lang.org/downloads), see scalaVersion in project/Build.scala for the correct version to download), and run the following commands:
 
     ./sbt update
     ./sbt test     # runs the tests; if you do 'sbt assembly' below, these tests, which are long, are repeated
@@ -19,12 +19,6 @@ Scalding works with Scala 2.8.1, 2.9.1, 2.9.2, and 2.9.3, though a few configura
     libraryDependencies += "org.scala-tools.testing" % "specs_2.9.1" % "1.6.9" % "test"
 
 to correspond to the proper version of scala (_2.9.1 should work with scala 2.9.2). You can find the published versions [here](http://mvnrepository.com/artifact/org.scala-tools.testing).
-
-One last change that is necessary is to edit scripts/scald.rb The following line
-
-    COMPILE_CMD="java -cp #{SBT_HOME}/boot/scala-2.9.2/lib/scala-library.jar:#{SBT_HOME}/boot/scala-2.9.2/lib/scala-compiler.jar -Dscala.home=#{SBT_HOME}/boot/scala-2.9.2/lib/ scala.tools.nsc.Main"
-
-should reflect the version of Scala you wish to use (the default is currently 2.8.1).
 
 ## IDE Support
 
