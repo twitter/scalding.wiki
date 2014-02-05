@@ -33,6 +33,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## How-tos
 * [[Scalding with CDH3U2 in a Maven project]]
 * [Running your Scalding jobs in Eclipse](http://hokiesuns.blogspot.com/2012/07/running-your-scalding-jobs-in-eclipse.html)
+* [Run/Test jobs locally from Intellij IDEA](https://github.com/twitter/scalding/wiki/Run-in-Intellij-IDEA)
 * [Running your Scalding jobs in IDEA intellij](http://willwhim.wpengine.com/2013/02/28/using-intellij-with-twitters-scalding/)
 * [Running Scalding jobs on EMR](https://github.com/snowplow/scalding-example-project)
 * Running Scalding with HBase support: [[Scalding HBase]] wiki
