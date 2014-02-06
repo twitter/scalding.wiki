@@ -1,4 +1,4 @@
-http://twitter.github.io/scalding/#com.twitter.scalding.GroupBuilder
+[com.twitter.scalding.GroupBuilder](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/GroupBuilder.scala?source=cc)
 
 ### mapStream
 
