@@ -11,21 +11,18 @@ val res_pipe= inputpipe.groupBy('firstname){
 Example 2:
 
 ```
-case class Person
-(firstname: String="",
- lastname: String = ""
-)
+case class Person(firstname: String="", lastname: String = "")
 
 val res_pipe= inputpipe.flatMap(('firstname,'lastname)->('firstname,'person)){
 in: (String, String) =>
 val (firstname,lastname) = in
-val person= new ProfileData(firstname= firstname,lastname= lastname)
+val person= Person(firstname= firstname,lastname= lastname)
 (firstname,person)
 }
 .groupBy('firstname){
 .reduce('person->'combinedperson){
       (personAccumulated: Person, person: Person) =>
-       val combined_lastname_person= new ProfileData(
+       val combined_lastname_person= Person(
        firstname= personAccumulated.firstname,
        lastname= personAccumulated.lastname + ","+ person.lastname,
        )
