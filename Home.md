@@ -45,7 +45,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Scalding for the impatient](http://sujitpal.blogspot.com/2012/08/scalding-for-impatient.html) great set of tutorials on using scalding walking through simple to more complex examples (including TF-IDF).
 * [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
 * [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
-* [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
+* [Poker collusion detection with Mahout and Scalding](http://www.javacodegeeks.com/2012/08/mahout-and-scalding-for-poker-collusion.html)
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
 * [Dean Wampler's Scalding Workshop](https://github.com/deanwampler/scalding-workshop). Presented by [Dean](https://twitter.com/deanwampler) at [StrangeLoop 2012](https://thestrangeloop.com/).
