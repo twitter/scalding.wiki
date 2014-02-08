@@ -17,3 +17,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://stripe.com">Stripe</a> | Stripe uses Scalding for ETL and machine learning to support our analytics and fraud prevention teams. | - |
 | <a href="http://www.move.com">Move</a> | Move uses Scalding on Hadoop for advanced analytics and personalization for <a href="http://www.realtor.com/">Realtor.com</a> and its mobile real estate apps. | - |
 | <a href="http://www.tapad.com">Tapad</a> | Tapad uses scalding to manage productized analytics and reporting, internal ad-hoc data mining, and to support our data science team's research and development efforts. | - |
+| <a href="http://www.tumblr.com">Tumblr</a> | Tumblr uses scalding as a sort of MVC framework for Hadoop.  Applications include recommendations/discovery, spam detection, and general ETL. | - | 
