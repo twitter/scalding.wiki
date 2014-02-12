@@ -37,6 +37,18 @@ We recommend cases classes **defined outside of your Job**. Case classes defined
 
 See the [discussion on cascading-user](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/kjpohwyC03Y).
 
+### How do I pass parameters to my hadoop job (number of reducers , memory options , etc.) ?
+```
+hadoop jar myjar \
+com.twitter.scalding.Tool \
+-D mapred.output.compress=false  \
+-D mapred.child.java.opts=-Xmx2048m \
+-D mapred.reduce.tasks=20 \
+com.class.myclass \
+--hdfs \
+--input $input \
+--output $output 
+```
 ### How do I access the jobConf?
 
 If you want to update the jobConf in your job, the way to do it is to override the config method in Job:
