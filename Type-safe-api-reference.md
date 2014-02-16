@@ -327,7 +327,7 @@ scala> List(Record("Bob", 180.3), Record("Lisa", 154.3)).map { r =>
 res23: List[Record] = List(Record(Bob,190.3), Record(Lisa,164.3))
 ```
 
-In exactly the same way, we you can update just one or two fields in a case class on scalding with the typed API.
+In exactly the same way, you can update just one or two fields in a case class on scalding with the typed API.
 
 This is how we recommend making records, but WATCH OUT: you need to define case classes OUTSIDE of your job due to serialization reasons (otherwise they create circular references).
 
