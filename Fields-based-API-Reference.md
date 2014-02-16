@@ -197,7 +197,7 @@ for more.
 
 ## <a name="grouping-functions" href="#wiki-grouping-functions"> <b>Grouping</b> functions</a>
 
-Grouping/reducing functions operate over <i>groups</i> of rows in a pipe, often aggregating them in some way. They usually involve a reduce phase. These functions are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/GroupBuilder.scala).
+Grouping/reducing functions operate over <i>groups</i> of rows in a pipe, often aggregating them in some way. They usually involve a reduce phase. These functions are defined in [`GroupBuilder.scala`](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/GroupBuilder.scala).
 
 Most of these functions are inspired by the [scala.collection.Iterable](http://www.scala-lang.org/api/current/scala/collection/Iterable.html) API.
 
