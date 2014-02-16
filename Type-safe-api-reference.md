@@ -363,7 +363,7 @@ everybody.map { person => (1L, if(person.ridesFixie) 1L else 0L, if(person.rimme
   .map { results => (results._1, results._2, results._3, results._4.name)
   .write(TypedTsv[(Long, Long, Long, String)]("maxHipster"))
 ```
-Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/scalding/blob/master/src/main/scala/com/twitter/scalding/mathematics/GeneratedAbstractAlgebra.scala))
+Scalding automatically knows how to sum tuples (it does so element-wise, see [GeneratedAbstractAlgebra.scala](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/GeneratedAbstractAlgebra.scala).
 
 ## <a id="algebird">**Powerful Aggregation with Algebird**</a>
 [See this example on Locality Sensitive Hashing](https://gist.github.com/azymnis/7940080) via [@argyris](https://twitter.com/argyris/status/411364441909776386).
