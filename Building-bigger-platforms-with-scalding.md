@@ -23,7 +23,7 @@ Just do what you would with cascading:
         implicit val mode = Hdfs(new JobConf()) 
         implicit val flowDef = new FlowDef
         flowDef.setName(jobName)
-        val result = myFunctionThatTakesFlowDefAndMode(flowDef, mode))
+        val result = myFunctionThatTakesFlowDefAndMode(flowDef, mode)
         // Now we have a populated flowDef, time to let Cascading do it's thing:
         mode.newFlowConnector(config).connect(flowDef).complete
 ```
