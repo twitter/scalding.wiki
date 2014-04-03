@@ -318,10 +318,10 @@ wordCounts.groupBy('count) { _.toList[String]('word -> 'words) }
 Sums over a column in the group.
 
 ```scala
-expenses.groupBy('shoppingLocation) { _.sum('cost) }
+expenses.groupBy('shoppingLocation) { _.sum[Double]('cost) }
 
 // Same, but call the summed column 'totalCost'.
-expenses.groupBy('shoppingLocation) { _.sum('cost -> 'totalCost) }
+expenses.groupBy('shoppingLocation) { _.sum[Double]('cost -> 'totalCost) }
 ```
 
 <a name="max" href="#wiki-max">#</a> group.<b>max</b>(<i>field</i>), group.<b>min</b>(<i>field</i>)
@@ -450,7 +450,7 @@ Override the number of reducers used in the groupBy.
 Chain together multiple GroupBuilder operations to apply different reductions to different fields:
 
 ```scala
-group.sum('x).max('y)
+group.sum[Long]('x).max('y)
 ```
 
 ### pivot, unpivot
