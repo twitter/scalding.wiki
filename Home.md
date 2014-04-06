@@ -39,6 +39,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * Running Scalding with HBase support: [[Scalding HBase]] wiki
 * [Using the distributed cache](https://github.com/twitter/scalding/wiki/Using-the-distributed-cache)
 * [[Calling Scalding from inside your application]]
+* [Unit Testing Scalding Jobs](http://www.agileatwork.com/unit-testing-scalding-jobs/)
 
 ## Tutorials
 
