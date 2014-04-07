@@ -7,6 +7,9 @@ This probably is also a jar version problem.
 ## java.lang.NoSuchMethodError
 This probably is also a jar version problem.
 
+## java.lang.ClassNotFoundException
+Your classpath or jar is missing a needed class. Check your build, or perhaps the name of the job you are trying to run.
+
 ## java.util.zip.ZipException
    : invalid CEN header (bad signature)
 
