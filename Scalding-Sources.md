@@ -1,4 +1,4 @@
-Scalding sources are how you get data into and out of your scalding jobs. There are several useful sources baked into the project and a few more in the [scalding-commons](https://github.com/twitter/scalding-commons/tree/develop/src/main/scala/com/twitter/scalding/commons/source) repository. Here are a few basic ones to get you started:
+Scalding sources are how you get data into and out of your scalding jobs. There are several useful sources baked into the project and a few more in the [scalding-commons](https://github.com/twitter/scalding/tree/develop/scalding-commons/src/main/scala/com/twitter/scalding/commons/source) repository. Here are a few basic ones to get you started:
 * To read a text file line-by-line, use `TextLine(filename)`.  For every line in `filename`, this source creates a tuple with two fields:
   * `line` contains the text in the given line
   * `offset` contains the byte offset of the given line within `filename`
