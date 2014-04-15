@@ -22,3 +22,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://www.elance.com">Elance</a> | Elance uses scalding for constructing data sets for search ranking, recommendation systems, other modeling problems. | - | 
 | <a href="https://www.commbank.com.au/">Commonwealth Bank Of Australia</a> | Commbank uses scalding as a key component within its big data infrastructure. Both on the ETL side, and for the implementation of data science pipelines for building various predictive models | <a href="https://github.com/CommBank/">Github</a> | 
 | <a href="http://sabrelabs.com">Sabre Labs</a> | Sabre Labs uses Scalding for ETL and ad hoc data analysis of trip information. | |
+| <a href="http://www.gutefrage.net">gutefrage.net</a> | gutefrage.net uses Scalding for it's Data Products and general ETL flows. | |
