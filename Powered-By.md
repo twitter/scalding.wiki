@@ -24,3 +24,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://sabrelabs.com">Sabre Labs</a> | Sabre Labs uses Scalding for ETL and ad hoc data analysis of trip information. | |
 | <a href="http://www.gutefrage.net">gutefrage.net</a> | gutefrage.net uses Scalding for it's Data Products and general ETL flows. | |
 | <a href="http://www.mediamath.com">MediaMath</a> | MediaMath uses Scalding to power its Data Platform, the centralized data store that powers our ad hoc analytics, client log delivery and new optimization/insight-based products. | |
+| <a href="http://www.thesearchparty.com/">The Search Party</a> | The Search Party is using Scalding to build production machine learning libraries for clustering, recommendation and text analysis of recruitment related data. Scalding is a breath of fresh air! | |
