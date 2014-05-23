@@ -6,13 +6,13 @@ map and flatMap in the Type safe API are similar to the mapTo and flatMapTo func
 2. Due to the previous statement, there is no need to name fields.
 
 Chapters:
-* [Interoperating between Fields API and Type-safe API](#fieldsinterop)
-* [Map-like functions](#mapfn)
-* [Groups and Joins (CoGroups)](#cogroup)
-* [Aggregation and Stream processing](#aggregation)
-* [ValuePipe: summing everything](#valuepipe)
+* [Interoperating between Fields API and Type-safe API](#interoperating-between-fields-api-and-type-safe-api)
+* [Map-like functions](#map-like-functions)
+* [Groups and Joins (CoGroups)](#creating-groups-and-joining-cogrouping)
+* [ValuePipe: summing everything](#valuepipe-working-with-values-that-will-be-computed)
 * [Working with Records](#records)
-* [Powerful Aggregation with Algebird](#algebird)
+* [Aggregation and Stream processing](#aggregation-and-stream-processing)
+* [Powerful Aggregation with Algebird](#powerful-aggregation-with-algebird)
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
 
