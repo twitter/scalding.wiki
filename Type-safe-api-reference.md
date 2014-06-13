@@ -6,6 +6,7 @@ map and flatMap in the Type safe API are similar to the mapTo and flatMapTo func
 2. Due to the previous statement, there is no need to name fields.
 
 Chapters:
+* [Basics](#basics)
 * [Interoperating between Fields API and Type-safe API](#interoperating-between-fields-api-and-type-safe-api)
 * [Map-like functions](#map-like-functions)
 * [Groups and Joins (CoGroups)](#creating-groups-and-joining-cogrouping)
@@ -13,6 +14,23 @@ Chapters:
 * [Working with Records](#records)
 * [Aggregation and Stream processing](#aggregation-and-stream-processing)
 * [Powerful Aggregation with Algebird](#powerful-aggregation-with-algebird)
+
+## <a id="basics">Basics
+
+Most of the Typed API is available simply by importing `com.twitter.scalding._`. Most sources, even the simple `TextLine` source, are typed (implement the `TypedSource` trait), which means it is easy to get a `TypedPipe` to begin performing operations on.
+
+```scala
+import com.twitter.scalding._
+
+val lines : TypedPipe[String] = TypedPipe.from(TextLine("hello.txt"))
+
+// do word count
+lines.flatMap(_.split("\\s+")).
+val reversedLines : TypedPipe[String] = lines.map(_.reverse)
+reversedLines.write(TypedTsv[String]("output.tsv"))
+```
+
+In the above example we show the preferred way to get a `TypedPipe` — using `TypedPipe.from()`, and then demonstrate running a map operation and writing out to a typed sink (`TypedTsv`).
 
 ## <a id="fieldsinterop">**Interoperating between Fields API and Type-safe API**</a>
 
