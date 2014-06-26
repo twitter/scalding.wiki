@@ -87,8 +87,8 @@ import com.twitter.scalding._
 
 class ScaldingTestJob(args: Args) extends Job(args) {
   Tsv("tweets.tsv", 'text)
-    .flatMap('text -> 'word) { text : String => text.split("\\s+") }
-    .groupBy('word) { _.size }
+    .flatMap('text -> 'word)[String, String](_.split("\\s+"))
+    .groupBy('word)(_.size)
     .write(Tsv("word_counts.tsv"))
 }
 ```
@@ -141,8 +141,7 @@ results = FILTER tweets BY (text MATCHES '$PATTERN');
 ```scala
 val Pattern = ".*hello.*";
 
-Tsv("tweets.tsv", 'text)
-  .filter('text) { text : String => text.matches(Pattern) }
+Tsv("tweets.tsv", 'text).filter('text)[String](_.matches(Pattern))
 ```
 
 ## Inverted Index
@@ -220,16 +219,10 @@ inverted_index = FOREACH word_groups GENERATE group AS word, words.tweet_id;
 ### Scalding
 
 ```scala
-val tweets = Tsv("tweets.tsv", ('id, 'text))
-
-val wordToTweets =
-  tweets
-    .flatMap(('id, 'text) -> ('word, 'tweetId)) { 
-      fields : (Long, String) => 
-      val (tweetId, text) = fields
-      text.split("\\s+").map { word => (word, tweetId) }
-    }
-
-val invertedIndex =
-  wordToTweets.groupBy('word) {  _.toList[Long]('tweetId -> 'tweetIds) }
+val invertedIndex = 
+  Tsv("tweets.tsv", ('id, 'text))
+  .flatMap(('id, 'text) -> ('word, 'tweetId))[(String, String), (String, String)] { 
+    case (tweetId, text) => text.split("\\s+").map((_, tweetId))
+  }
+  .groupBy('word)(_.toList[Long]('tweetId -> 'tweetIds))
 ```
