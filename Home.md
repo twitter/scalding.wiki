@@ -12,6 +12,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [Scaladocs](http://twitter.github.com/scalding): Generated documentation for current version of Scalding. 
 * Note: `sbt doc` will build scaladocs under the `target/2.9.2/api/` directory, which you can then open in your browser.
 * [[Getting Started]]
+  * [[Scalding REPL]]: Learning is better when it's interactive. This tutorial shows off how to interact with your data using the Scalding REPL.
 * [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.  This also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
 * [[Type-safe API Reference]]. This API is very close to the scala collections API.
 * [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
