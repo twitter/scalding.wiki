@@ -10,6 +10,7 @@
 
 * [Scaladocs](http://twitter.github.com/scalding)
 * [[Getting Started]]
+  * [[Scalding REPL]]
 * [[Fields-based API Reference]]
   * [[Field Rules]]
 * [[Type-safe API Reference]]
