@@ -9,17 +9,21 @@ val (result, tryJobStats) = Execution.waitFor(Config.default, Local(true)) { imp
     .map { word => (word, 1L) }
     .sumByKey
     .write(TypedTsv("output"))
+  "this values goes into result"
 }
+assert(result == "this values goes into result", "oh no")
 
 // Or for Hadoop:
 val jobConf = new JobConf
-val (result, tryJobStats) = Execution.run(Config.hadoopWithDefaults(jobConf), Hdfs(jobConf, true)) { implicit ec: ExecutionContext =>
+val (result, tryJobStats) = Execution.waitFor(Config.hadoopWithDefaults(jobConf), Hdfs(jobConf, true)) { implicit ec: ExecutionContext =>
   TypedPipe.from(TextLine("input"))
     .flatMap(_.split("\\s+"))
     .map { word => (word, 1L) }
     .sumByKey
     .write(TypedTsv("output"))
+  42
 }
+println(result) // prints 42
 // If you want to be asynchronous, use run instead of waitFor and get a Future in return
 ```
 
