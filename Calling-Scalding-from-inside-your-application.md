@@ -1,4 +1,4 @@
-Starting in scalding 0.11, there is a clear API for doing this:
+Starting in scalding 0.11, there is a clear API for doing this. See ExecutionContext and Execution. Below is an example.
 
 ```scala
 // Running in local mode:
