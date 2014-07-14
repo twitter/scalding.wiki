@@ -238,8 +238,10 @@ on the right; this improves performance, but correctness is not impacted. First,
 
 <a id="join">join (inner-join)</a>
 ```scala
-def join[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,W)]
+def join[W](smaller : Grouped[K,W]) : CoGrouped[K,(V,W)]
 ```
+Note that CoGrouped extends KeyedListLike, so any reducing functions you are used to on Grouped will also work on a CoGrouped.
+
 We already know K and V. The only type that could be specified in the join function is W, which is the value in the key-valued group of the `smaller` group.
 ```scala
 //We have two libraries and we want to get a list of the books they have in common.
@@ -256,28 +258,28 @@ val L2 : TypedPipe[String, Int, Long] = library2.map { b : Extended_Book => (b.t
 val group2 = L2.groupBy{ book_info : (String, Int, Long) => book_info._1 }
 
 //If Library 1 is larger than Library 2, then we do:
-val TheJoin : CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), (String, Int, Long))] = group1.join(group2)
+val TheJoin : CoGrouped[String, ((String, Int), (String, Int, Long))] = group1.join(group2)
 ```
 
 <a id="join">leftJoin</a>
 ```scala
-def leftJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(V,Option[W])]
+def leftJoin[W](smaller : Grouped[K,W]) : CoGrouped[K,(V,Option[W])]
 ```
 Using the definitions from the previous example, assume you are the general manager of Library 1 and you are interested in a complete list of all the books in your library. In addition, you would like to know, which of those books can also be found in Library 2, in case the ones in your library are being used:
 ```scala
-val TheLeftJoin : CoGrouped2[String, (String, Int), (String, Int, Long), ((String, Int), Option(String, Int, Long))] = group1.leftJoin(group2)
+val TheLeftJoin : CoGrouped[String, ((String, Int), Option(String, Int, Long))] = group1.leftJoin(group2)
 ```
 
 <a id="join">rightJoin</a>
 ```scala
-def rightJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(Option[V],W)]
+def rightJoin[W](smaller : Grouped[K,W]) : CoGrouped[K,(Option[V],W)]
 ```
 
 <a id="join">outerJoin</a>
 ```scala
-def outerJoin[W](smaller : Grouped[K,W]) : CoGrouped2[K,V,W,(Option[V],Option[W])]
+def outerJoin[W](smaller : Grouped[K,W]) : CoGrouped[K,(Option[V],Option[W])]
 ```
-The most useful function of `CoGrouped2` is `toTypedPipe`.
+A useful function of `CoGrouped` is `toTypedPipe`.
 ```scala
 val myJoin : CoGrouped2[K,V,W,(V,W)]
 val tpipe : TypedPipe[K,(V,W)] = myJoin.toTypedPipe
