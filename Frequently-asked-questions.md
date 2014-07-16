@@ -129,8 +129,11 @@ A. If your job has dependencies that clash with Hadoop's, Hadoop can replace you
 
 ### Q. I'm getting a NotSerializableException on Hadoop job submission.
 
-A. All fields in Job get serialized and sent to Hadoop. Your job contains an object that 
-is not serializable, even with Kryo.
+A. All fields in Job get serialized and sent to Hadoop. Your job contains an
+object that is not serializable, even with Kryo. This issue may exhibit itself
+as other exceptions, such as `InvocationTargetException`, `KryoException`, or
+`IllegalAccessException`. What all these potential exceptions have in common
+is being related to serialization failures during Hadoop job submission.
 
 First, try to figure out which object is causing the problem.
 
