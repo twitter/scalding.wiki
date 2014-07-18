@@ -25,7 +25,12 @@ import com.twitter.scalding._
 val lines : TypedPipe[String] = TypedPipe.from(TextLine("hello.txt"))
 
 // do word count
-lines.flatMap(_.split("\\s+")).
+lines.flatMap(_.split("\\s+"))
+  .group
+  .sum
+  .write(TypedTsv[(String, Long)]("output"))
+
+// reverse all lines in the file
 val reversedLines : TypedPipe[String] = lines.map(_.reverse)
 reversedLines.write(TypedTsv[String]("output.tsv"))
 ```
