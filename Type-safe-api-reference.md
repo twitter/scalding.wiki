@@ -312,7 +312,7 @@ def hashJoin[W](tiny : Grouped[K,W]) : TypedPipe[(K,(V,W))]
 
 
 > Tip: All groups and joins have .withReducers(n) to explicitly set the number of reducers for that step. 
-> For other options, refer to: http://twitter.github.io/scalding/#com.twitter.scalding.typed.Grouped and http://twitter.github.io/scalding/#com.twitter.scalding.typed.CoGrouped
+> For other options, please refer to: http://twitter.github.io/scalding/#com.twitter.scalding.typed.Grouped and http://twitter.github.io/scalding/#com.twitter.scalding.typed.CoGrouped
 
 ## <a id="valuepipe">**ValuePipe: working with values that will be computed**</a>
 
