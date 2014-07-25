@@ -311,7 +311,7 @@ def hashJoin[W](tiny : Grouped[K,W]) : TypedPipe[(K,(V,W))]
 ```
 
 
-> Tip: All groups and joins have a .withReducers to explicitly set the number of reducers for that step.
+> Tip: All groups and joins have a .withReducers(n) to explicitly set the number of reducers for that step.
 
 ## <a id="valuepipe">**ValuePipe: working with values that will be computed**</a>
 
