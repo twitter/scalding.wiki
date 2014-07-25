@@ -310,6 +310,10 @@ A very efficient join, which works when the right side is tiny, is hashJoin. All
 def hashJoin[W](tiny : Grouped[K,W]) : TypedPipe[(K,(V,W))]
 ```
 
+```
+Tip: All groups and joins have a .withReducers to explicitly set the number of reducers for that step.
+```
+
 ## <a id="valuepipe">**ValuePipe: working with values that will be computed**</a>
 
 Sometimes we reduce everything down to one value:
@@ -392,4 +396,3 @@ Scalding automatically knows how to sum tuples (it does so element-wise, see [Ge
 
 ## <a id="algebird">**Powerful Aggregation with Algebird**</a>
 [See this example on Locality Sensitive Hashing](https://gist.github.com/azymnis/7940080) via [@argyris](https://twitter.com/argyris/status/411364441909776386).
-
