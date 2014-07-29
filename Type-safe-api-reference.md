@@ -362,7 +362,9 @@ This is how we recommend making records, but WATCH OUT: you need to define case 
 
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
 
-Both ```Grouped[K,R]``` and ```CoGrouped[K,V,W,R]``` extend ```KeyedList[K,R]```, which is the class that represents sublists of ```R``` sharded by ```K``` and on which you can do ```reduce``` or entire stream processing via ```mapValueStream```.  *If you can prefer ```reduce``` or methods implemented via ```reduce``` which can in general be partially performed on the mappers before passing to the reducers*.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
+A common pattern is called data-cubing. This is where you have some commutative sum that you want to materialize sums of all possible binary queries where part of the key is present or absent (making each point of the key space into a hyper-cube). Here is an (example of how to do this with the typed-API:)[https://gist.github.com/johnynek/dfa319c55934b8a38524]
+
+Both ```Grouped[K,R]``` and ```CoGrouped[K,R]``` extend ```KeyedListLike[_,K,R]```, which is the class that represents sublists of ```R``` sharded by ```K``` and on which you can do ```reduce``` or entire stream processing via ```mapValueStream```.  *If you can prefer ```reduce``` or methods implemented via ```reduce``` which can in general be partially performed on the mappers before passing to the reducers*.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
 
 The [[Fields-based API Reference]] has a builder-pattern object called GroupBuilder which allows you to easily create a tuple of
 several parallel aggregations, e.g. counting, summing, and taking the max, all in one pass through the data.  The type-safe
