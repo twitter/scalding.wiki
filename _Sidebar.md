@@ -11,6 +11,7 @@
 * [Scaladocs](http://twitter.github.com/scalding)
 * [[Getting Started]]
   * [[Scalding REPL]]
+  * [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2)
 * [[Fields-based API Reference]]
   * [[Field Rules]]
 * [[Type-safe API Reference]]
