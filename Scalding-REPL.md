@@ -48,7 +48,10 @@ ReplImplicits also includes the execution context, which can be tweaked manually
 - `ScaldingShell.prompt: () => String`: A function to produce the prompt displayed by Scalding. This can also be customized. For instance, to print the current directory at the prompt:
   ~~~scala
   ScaldingShell.prompt = { () =>
-    "scalding(" + System.getProperty("user.dir").replace(System.getProperty("user.home"),"~") + ")>"
+    "scalding(" +
+    System.getProperty("user.dir")
+      .replace(System.getProperty("user.home"),"~") +
+    ")>"
   }
   ~~~
 
