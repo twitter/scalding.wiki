@@ -16,7 +16,7 @@ To run full HDFS mode, build the assembly jar:
 
 ~~~ scala
 > ./sbt assembly
-> ./scripts/scald.rb
+> ./scripts/scald.rb --repl --hdfs --host <host to ssh to and launch jobs from>
 ~~~
 
 ## Enrichments available on TypedPipe/Grouped/CoGrouped objects:
