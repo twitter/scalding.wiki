@@ -26,3 +26,8 @@ This happens when data is missing from the path you provied.
 
 ## java.lang.RuntimeException: Please only provide a single value for --some input key here
 Try putting quotes around your input value
+
+## cascading.flow.FlowException: step failed: (1/2) .../algos/4/data/userIds.tsv, with job id: ...
+Common exception when running hadoop commands with sudo.
+Check that you have given permissions for the user (root) in hdfs
+`sudo addgroup supergroup; sudo adduser root supergroup`
