@@ -9,10 +9,10 @@ Overview of REPL-specific features, for users already familiar with Scalding. *N
 Starting up the REPL in local mode is as easy as:
 
 ~~~ scala
-> ./sbt scalding-repl/console
+> ./sbt "scalding-repl/run --local"
 ~~~
 
-To run full HDFS mode, build the assembly jar:
+To run full HDFS mode on a remote machine, you must build the assembly jar and use the `scald.rb` script to rsync and ssh to the right machine:
 
 ~~~ scala
 > ./sbt assembly
@@ -58,7 +58,7 @@ ReplImplicits also includes the execution context, which can be tweaked manually
 
 Assuming you've checked out the Scalding code, the fastest way to start running Scalding is to launch the REPL in Local mode. Simply run:
 
-    > ./sbt scalding-repl/console
+    > ./sbt "scalding-repl/run --local"
 
 It will spend some time downloading and compiling, but should eventually show:
 
@@ -68,7 +68,7 @@ import com.twitter.scalding._
 import com.twitter.scalding.ReplImplicits._
 import com.twitter.scalding.ReplImplicitContext._
 ...
-scala> 
+scalding> 
 ```
 
 As you can see, we've imported a bunch of Scalding code, including implicits that make it easier to run jobs interactively. Several of these enhancements are "enrichments" on Scalding's `TypedPipe`. The tutorial will go into them in more detail.
@@ -80,10 +80,10 @@ First, `dump` allows you to print what's in a TypedPipe:
 
 ```scala
 // load a plain text file into a TypedPipe
-scala> val hello = TypedPipe.from(TextLine("tutorial/data/hello.txt"))
+scalding> val hello = TypedPipe.from(TextLine("tutorial/data/hello.txt"))
 hello: TypedPipe[String] = TypedPipeInst(/*...tutorial/data/hello.txt...*/)
 
-scala> hello.dump
+scalding> hello.dump
 Hello world
 Goodbye world
 ```
@@ -91,7 +91,7 @@ Goodbye world
 We can also load the contents into memory as a list:
 
 ```scala
-scala> val lst = hello.toList
+scalding> val lst = hello.toList
 lst: List[String] = List(Hello world, Goodbye world)
 ```
 
@@ -103,10 +103,10 @@ Remember that each of these operations run *locally*, so if you *are* actually w
 Usually in Scalding, results are written to a Sink using `.write()`. However, the write only happens when the flow is actually run. That way you can build up a complicated flow with multiple sources and sinks and intermediate calculations and run it as one big job. When running interactively, however, we want a way to immediately run part of a job to see if it's correct before moving on. When running in the REPL, `save` can be used in place of `write` to immediately run that pipe and write out the results.
 
 ```scala
-scala> val hello = TypedPipe.from(TextLine("tutorial/data/hello.txt"))
+scalding> val hello = TypedPipe.from(TextLine("tutorial/data/hello.txt"))
 hello: TypedPipe[String] = TypedPipeInst(/*...tutorial/data/hello.txt...*/)
 
-scala> val words = hello.flatMap(_.split("\\s+")).save(TypedTsv("words.tsv"))
+scalding> val words = hello.flatMap(_.split("\\s+")).save(TypedTsv("words.tsv"))
 INFO flow.Flow: [ScaldingShell] starting
 INFO flow.Flow: [ScaldingShell]  source: FileTap["tutorial/data/hello.txt"]
 INFO flow.Flow: [ScaldingShell]  sink: FileTap["words.tsv"]
@@ -130,11 +130,11 @@ Snapshots should only be used within a single REPL session. In local mode, you h
 ```scala
 // (using 'hello' TypedPipe declared above)
 // split into words, returns TypedPipe all set to do the work (but not run yet)
-scala> val words = hello.flatMap(_.split("\\s+")).map(_.toLowerCase)
+scalding> val words = hello.flatMap(_.split("\\s+")).map(_.toLowerCase)
 words: TypedPipe[String] = TypedPipeInst(/*...tutorial/data/hello.txt...*/)
 
 // save a snapshot
-scala> val s = words.snapshot
+scalding> val s = words.snapshot
 INFO flow.Flow: [ScaldingShell] starting
 INFO flow.Flow: [ScaldingShell]  source: FileTap["tutorial/data/hello.txt"]
 INFO flow.Flow: [ScaldingShell]  sink: MemoryTap
@@ -145,7 +145,7 @@ INFO flow.FlowStep: [ScaldingShell] starting step: local
 s: TypedPipe[String] = IterablePipe(/*...*/)
 
 // now take a look at what's in the snapshot
-scala> s.dump
+scalding> s.dump
 hello
 world
 goodbye
@@ -155,10 +155,10 @@ world
 You can see to create the snapshot, it ran a small Cascading job, and returned a TypedPipe with the result to us. Now, rather than spending that enormous amount of time to re-generate "words", we can use `s`, our snapshot, to, for a change, count some words:
 
 ```scala
-scala> val wordCount = s.map((_, 1)).sumByKey
+scalding> val wordCount = s.map((_, 1)).sumByKey
 wordCount: UnsortedGrouped[String,Int] = /*...*/
 
-scala> wordCount.snapshot.dump
+scalding> wordCount.snapshot.dump
 INFO flow.Flow: [ScaldingShell] starting
 INFO flow.Flow: [ScaldingShell]  source: MemoryTap
 INFO flow.Flow: [ScaldingShell]  sink: MemoryTap
@@ -175,9 +175,9 @@ Notice above how running `wordCount` with `snapshot` used the MemoryTap (snapsho
 
 ```scala
 // remember, 'words' was a TypedPipe which reads from the original text file
-scala> words
+scalding> words
 res0: TypedPipe[String] = /*... TextLineWrappedArray(tutorial/data/hello.txt) */
-scala> words.map((_, 1)).sumByKey.dump
+scalding> words.map((_, 1)).sumByKey.dump
 INFO flow.Flow: [ScaldingShell] starting
 INFO flow.Flow: [ScaldingShell]  source: FileTap["tutorial/data/hello.txt"]
 INFO flow.Flow: [ScaldingShell]  sink: MemoryTap
