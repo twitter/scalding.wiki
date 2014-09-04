@@ -1,4 +1,4 @@
-You might want to see: [Calling-Scalding-from-inside-your-application]
+You might want to see: [[Calling-Scalding-from-inside-your-application]]
 
 You can implement methods on `object`s or on `class`es that do scalding computations.
 
