@@ -610,7 +610,7 @@ pipe.mapTo(()->('age, 'weight) { ... }
 //pipe now contains the average weights of adults (above 18) and minors.
 ```
 * `p.sample(percentage)` where 0.00 < percentage < 1.00, note that percentage is actually a decimal
-* `p.then{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
+* `p.thenDo{ p : Pipe => if(scala.util.Random.nextInt(2) > 0) p.insert('foo, 1) else p }`
 * `p.write(Tsv("myfile"))`
 
 ### On groups
