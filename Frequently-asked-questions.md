@@ -53,7 +53,7 @@ com.class.myclass \
 
 If you want to update the jobConf in your job, the way to do it is to override the config method in Job:
 
-https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/Job.scala#L95
+https://github.com/twitter/scalding/blob/cee3bb99ebb00db9622c387bee0b2718ab9cea61/scalding-core/src/main/scala/com/twitter/scalding/Job.scala#L163
 
 If you really want to just read from the jobConf, you can do it with code like:
 ```scala
