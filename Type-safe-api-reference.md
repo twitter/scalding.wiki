@@ -378,7 +378,7 @@ case class MyObject(name : String, ridesFixie : Boolean, rimmedGlasses : Boolean
 
 // Monoid which chooses the highest hipster score
 implicit val hipsterMonoid = new Monoid[MyObject] {
-  def zero = MyObject("zeroHipster", false, false, Double.PositiveInfinity)
+  def zero = MyObject("zeroHipster", false, false, Double.NegativeInfinity)
   def plus(left : MyObject, right : MyObject) = { List(left, right).maxBy { _.hipsterScore } }
 }
 
