@@ -1,3 +1,7 @@
+# Motivation
+
+SQL is a very popular language for data analytics. Scalding is a more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding.
+
 # Create dataset
 ## SQL
 ```sql
@@ -51,7 +55,7 @@ scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 2
 ```
 
-# Count, Count distinct, Sum
+# Count, Count distinct, Sum in one query
 ## SQL
 ```sql
 pwagle=> select count(1), count(distinct state), sum(sales) from test.allsales;
@@ -66,3 +70,14 @@ scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 scala> salesPipe.map{x => (1, Set(x.state), x.sale) }.groupAll.sum.values.map{ case(count, set, sum) => (count, set.size, sum) }.dump
 (3,2,95)
 ```
+
+# TODO
+
+# Group and Aggregate
+
+# Join
+
+# Analytic / Window Functions (Rank, Ntile, Lag/Lead)
+Running Total, Moving Average, Sessionization
+
+
