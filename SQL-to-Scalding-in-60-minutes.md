@@ -50,3 +50,19 @@ pwagle=> select count(distinct state) from test.allsales;
 scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 2
 ```
+
+# Count, Count distinct, Sum
+## SQL
+```sql
+pwagle=> select count(1), count(distinct state), sum(sales) from test.allsales;
+ count | count | sum 
+-------+-------+-----
+     3 |     2 |  95
+```
+
+```scala
+## Scalding
+scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
+scala> salesPipe.map{x => (1, Set(x.state), x.sale) }.groupAll.sum.values.map{ case(count, set, sum) => (count, set.size, sum) }.dump
+(3,2,95)
+```
