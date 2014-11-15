@@ -1,9 +1,9 @@
-# Motivation
+## Motivation
 
 SQL is a popular language for data analytics. Scalding is a relative newcomer that is more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding.
 
-# Create dataset
-## SQL
+## Create dataset
+### SQL
 ```sql
 pwagle=> select * from test.allsales;
  state | name | sales 
@@ -13,7 +13,7 @@ pwagle=> select * from test.allsales;
  CA    | A    |    20
 (3 rows)
 ```
-## Scalding
+### Scalding
 ```scala
 scala> case class Sale(state: String, name: String, sale: Int)
 defined class Sale
@@ -25,8 +25,8 @@ scala> val salesPipe = TypedPipe.from(salesList)
 salesPipe: com.twitter.scalding.typed.TypedPipe[Sale] = IterablePipe(List(Sale(CA,A,60), Sale(CA,A,15), Sale(VA,B,20)))
 ```
 
-# Simple Count
-## SQL
+## Simple Count
+### SQL
 ```sql
 pwagle=> select count(1) from test.allsales;
  count 
@@ -35,13 +35,13 @@ pwagle=> select count(1) from test.allsales;
 ```
 
 ```scala
-## Scalding
+### Scalding
 scala> salesPipe.groupAll.size.values.dump
 3
 ```
 
-# Count distinct
-## SQL
+## Count distinct
+### SQL
 ```sql
 pwagle=> select count(distinct state) from test.allsales;
  count 
@@ -50,13 +50,13 @@ pwagle=> select count(distinct state) from test.allsales;
 ```
 
 ```scala
-## Scalding
+### Scalding
 scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 2
 ```
 
-# Count, Count distinct, Sum in one query
-## SQL
+## Count, Count distinct, Sum in one query
+### SQL
 ```sql
 pwagle=> select count(1), count(distinct state), sum(sales) from test.allsales;
  count | count | sum 
@@ -65,19 +65,19 @@ pwagle=> select count(1), count(distinct state), sum(sales) from test.allsales;
 ```
 
 ```scala
-## Scalding
+### Scalding
 scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 scala> salesPipe.map{x => (1, Set(x.state), x.sale) }.groupAll.sum.values.map{ case(count, set, sum) => (count, set.size, sum) }.dump
 (3,2,95)
 ```
 
-# TODO
+## TODO
 
-# Group and Aggregate
+### Group and Aggregate
 
-# Join
+### Join
 
-# Analytic / Window Functions (Rank, Ntile, Lag/Lead)
+### Analytic / Window Functions (Rank, Ntile, Lag/Lead)
 Running Total, Moving Average, Sessionization
 
 
