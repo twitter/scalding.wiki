@@ -1,6 +1,6 @@
 # Motivation
 
-SQL is a very popular language for data analytics. Scalding is a more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding.
+SQL is a popular language for data analytics. Scalding is a relative newcomer that is more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding.
 
 # Create dataset
 ## SQL
