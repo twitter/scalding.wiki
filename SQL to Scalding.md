@@ -3,7 +3,7 @@
 SQL is a popular language for data analytics. Scalding is a relative newcomer that is more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding.
 
 ## Create dataset
-### SQL
+**SQL**
 ```sql
 pwagle=> select * from test.allsales;
  state | name | sales 
@@ -13,7 +13,7 @@ pwagle=> select * from test.allsales;
  CA    | A    |    20
 (3 rows)
 ```
-### Scalding
+**Scalding**
 ```scala
 scala> case class Sale(state: String, name: String, sale: Int)
 defined class Sale
@@ -26,7 +26,7 @@ salesPipe: com.twitter.scalding.typed.TypedPipe[Sale] = IterablePipe(List(Sale(C
 ```
 
 ## Simple Count
-### SQL
+**SQL**
 ```sql
 pwagle=> select count(1) from test.allsales;
  count 
@@ -34,39 +34,36 @@ pwagle=> select count(1) from test.allsales;
      3
 ```
 
+**Scalding**
 ```scala
-### Scalding
 scala> salesPipe.groupAll.size.values.dump
 3
 ```
 
 ## Count distinct
-### SQL
+**SQL**
 ```sql
 pwagle=> select count(distinct state) from test.allsales;
  count 
 -------
      2
 ```
-
+**Scalding**
 ```scala
-### Scalding
-scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
+scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 2
 ```
 
 ## Count, Count distinct, Sum in one query
-### SQL
+**SQL**
 ```sql
 pwagle=> select count(1), count(distinct state), sum(sales) from test.allsales;
  count | count | sum 
 -------+-------+-----
      3 |     2 |  95
 ```
-
+**Scalding**
 ```scala
-### Scalding
-scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
 scala> salesPipe.map{x => (1, Set(x.state), x.sale) }.groupAll.sum.values.map{ case(count, set, sum) => (count, set.size, sum) }.dump
 (3,2,95)
 ```
