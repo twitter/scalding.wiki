@@ -21,17 +21,32 @@ scala> val salesPipe = TypedPipe.from(salesList)
 salesPipe: com.twitter.scalding.typed.TypedPipe[Sale] = IterablePipe(List(Sale(CA,A,60), Sale(CA,A,15), Sale(VA,B,20)))
 ```
 
-# Count, count distinct, sum
+# Simple Count
+## SQL
 ```sql
-pwagle=> select count(1), sum(sales), count(distinct state) from test.allsales;
- count | sum | count 
--------+-----+-------
-     3 |  95 |     2
-(1 row)
+pwagle=> select count(1) from test.allsales;
+ count 
+-------
+     3
 ```
 
 ```scala
 ## Scalding
 scala> salesPipe.groupAll.size.values.dump
 3
+```
+
+# Count distinct
+## SQL
+```sql
+pwagle=> select count(distinct state) from test.allsales;
+ count 
+-------
+     2
+```
+
+```scala
+## Scalding
+scala> scala> salesPipe.map{x => x.state}.distinct.groupAll.size.values.dump
+2
 ```
