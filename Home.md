@@ -24,6 +24,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Scalding Sources]]
 * [[Scalding-Commons]]. The README of the former scalding-commons library.
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
+* [[SQL to Scalding]]. Canonical ways of translating common SQL idioms to Scalding.
 * [Oscar's Scalding Talk at the Hadoop Summit](http://www.slideshare.net/johnynek/scalding). Slides from Oscar's talk at the Hadoop Summit.
 
 ## Third Party Modules
