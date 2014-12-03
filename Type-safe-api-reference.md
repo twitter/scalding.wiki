@@ -110,13 +110,13 @@ val notBirds = animals.filterNot { _.kind == "bird" }
 ### collect
 
 ```scala
-def collect(f : PartialFunction[T,U]): TypedPipe[U]
+def collect(f: PartialFunction[T, U]): TypedPipe[U]
 ```
 
 Filters and maps with Scala's partial function syntax (case):
 
 ```scala
-case class Animal(name : String, kind: String)
+case class Animal(name: String, kind: String)
 val animals : TypedPipe[Animal] = getAnimals
 val birds: TypedPipe[String] = animals.collect { case Animal(name, "bird") => name }
 //This is the same as flatMapping an Option.
@@ -130,7 +130,7 @@ These are all methods on ```TypedPipe[T]```. Notice that these methods do not re
 
 <a id="groupBy">groupBy</a>
 ```scala
-def groupBy[K](g : (T => K))(implicit  ord : Ordering[K]) : Grouped[K,T]
+def groupBy[K](g: T => K)(implicit ord: Ordering[K]) : Grouped[K,T]
 ```
 
 Call ```g : T => K``` on a ```TypedPipe[T]``` to create a ```Grouped[K,T]```.
@@ -139,27 +139,28 @@ Subsequent aggregation methods use ```K``` as the type of the grouping key. We c
 Groups need an `Ordering` (i.e. a comparator) for the key `K` that we are grouping by. This is implemented for all the standard variable types that we use, in which case no explicit declaration is necessary.
 
 ```scala
-case class Book(title : String, author : String, year : Int)
+case class Book(title: String, author: String, year: Int)
 val books : TypedPipe[Book] = getBooks
-val fields : TypedPipe[String, String, Int] = books.map { b : Book => (b.title, b.author, b.year) }
+val fields : TypedPipe[(String, String, Int)] = books.map { b => (b.title, b.author, b.year) }
 //We want to group all the books based on their author
-fields.groupBy{ book_info : (String, String, Int) => book_info._2 }
+fields.groupBy { case (title, author, year) => author }
 //Now, we have Grouped[String*, (String, String, Int)**].
 //*This String corresponds to the author.
 //**This Tuple corresponds to the original fields found on the TypedPipe named fields.
 fields.size
-//This creates a TypedPipe[String, Int], where the String corresponds to the author and the Int corresponds to the number of books that the author wrote.
+//This creates a KeyedList[String, Int], where the String corresponds to the author and the Int corresponds to the number of books that the author wrote. KeyedList objects are automatically converted to TypedPipes as needed, or you can call .toTypedPipe if you prefer.
 ```
 
 <a id="group">group (implicit grouping)</a>
 ```scala
-def group[K,V](implicit ev : =:=[T,(K,V)], ord : Ordering[K]) : Grouped[K,V]
+// uses scala's <:< to require that T is a subclass of (K, V).
+def group[K, V](implicit ev: T <:< (K, V), ord : Ordering[K]): Grouped[K, V]
 ```
 
-Special case of ```groupBy``` that can be called on ```TypedPipe[(K,V)]```. Uses ```K``` as the grouping key.
+Special case of ```groupBy``` that can be called on ```TypedPipe[(K, V)]```. Uses ```K``` as the grouping key.
 
 <a id="groupAll">groupAll (send everything to one reducer)</a>
-
+In scala there is a type that has one less value than Boolean, and that is Unit. There is only value in the type Unit. The value is written as `()`.
 ```scala
 def groupAll : Grouped[Unit,T]
 ```
@@ -173,19 +174,16 @@ group.keys
 //Creates a TypedPipe[K] consisting of the keys in the (key, value) pairs of group.
 group.values 
 //Creates a TypedPipe[V] consisting of the values in the (key, value) pairs of group.
-group.mapValues{values:V => mapingFuncion(values)} 
+group.mapValues { values => mappingFunction(values) } 
 //Creates a Grouped[K, V'], where the keys in the (key, value) pairs of group are unchanged, but the values are changed to V'.
 ```
 
 ### Joining/CoGrouping
-General information about Joins can be found at the Fields API documentation, in the [Joins](https://github.com/twitter/scalding/wiki/Fields-based-API-Reference#joins) section.
-
-These are all methods on ```Grouped[K,V]```.  Always, put the smaller grouping
-on the right; this improves performance, but correctness is not impacted. First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
+These are all methods on ```CoGroupable[K, V]```. ```TypedPipe[K, V]```, ```Grouped[K, V]``` and even ```CoGrouped[K, V]``` are CoGroupable. If possible, put the CoGroupable with the fewest values per key on the right; this improves performance, but correctness is not impacted. First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
 
 <a id="join">join (inner-join)</a>
 ```scala
-def join[W](smaller : Grouped[K,W]) : CoGrouped[K,(V,W)]
+def join[W](smaller : CoGroupable[K, W]) : CoGrouped[K, (V, W)]
 ```
 Note that CoGrouped extends KeyedListLike, so any reducing functions you are used to on Grouped will also work on a CoGrouped.
 
@@ -193,43 +191,44 @@ We already know K and V. The only type that could be specified in the join funct
 ```scala
 //We have two libraries and we want to get a list of the books they have in common.
 //The books of Library 2 have an additional field "copies."
-case class Book(title : String, year : Int)
-case class Extended_Book(title : String, year : Int, copies : Long)
+case class Book(title: String, year: Int)
+case class ExtendedBook(title: String, year: Int, copies: Long)
 //Group the books of Library 1 by book title.
 val library1 : TypedPipe[Book] = getBooks1
-val L1 : TypedPipe[String, Int] = library1.map { b : Book => (b.title, b.year) }
-val group1 = L1.groupBy{ book_info : (String, Int) => book_info._1 }
+val L1 : TypedPipe[(String, Int)] = library1.map { b : Book => (b.title, b.year) }
+val group1 = L1.groupBy { case (title, year) => title }
 //Similarly, group the books of Library 2 by book title.
-val library2 : TypedPipe[Extended_Book] = getBooks2
-val L2 : TypedPipe[String, Int, Long] = library2.map { b : Extended_Book => (b.title, b.year, b.copies) }
-val group2 = L2.groupBy{ book_info : (String, Int, Long) => book_info._1 }
+val library2 : TypedPipe[ExtendedBook] = getBooks2
+val L2 : TypedPipe[(String, Int, Long)] = library2.map { b: ExtendedBook => (b.title, b.year, b.copies) }
+val group2 = L2.groupBy { case (title, year, copies) => title }
 
 //If Library 1 is larger than Library 2, then we do:
-val TheJoin : CoGrouped[String, ((String, Int), (String, Int, Long))] = group1.join(group2)
+val theJoin: CoGrouped[String, ((String, Int), (String, Int, Long))] = group1.join(group2)
 ```
 
 <a id="join">leftJoin</a>
 ```scala
-def leftJoin[W](smaller : Grouped[K,W]) : CoGrouped[K,(V,Option[W])]
+def leftJoin[W](smaller: CoGroupable[K, W]): CoGrouped[K, (V, Option[W])]
 ```
 Using the definitions from the previous example, assume you are the general manager of Library 1 and you are interested in a complete list of all the books in your library. In addition, you would like to know, which of those books can also be found in Library 2, in case the ones in your library are being used:
 ```scala
-val TheLeftJoin : CoGrouped[String, ((String, Int), Option(String, Int, Long))] = group1.leftJoin(group2)
+val theLeftJoin : CoGrouped[String, ((String, Int), Option(String, Int, Long))] = group1.leftJoin(group2)
 ```
 
 <a id="join">rightJoin</a>
 ```scala
-def rightJoin[W](smaller : Grouped[K,W]) : CoGrouped[K,(Option[V],W)]
+def rightJoin[W](smaller: CoGroupable[K, W]): CoGrouped[K, (Option[V], W)]
 ```
 
 <a id="join">outerJoin</a>
 ```scala
-def outerJoin[W](smaller : Grouped[K,W]) : CoGrouped[K,(Option[V],Option[W])]
+def outerJoin[W](smaller: CoGroupable[K, W]): CoGrouped[K, (Option[V], Option[W])]
 ```
-A useful function of `CoGrouped` is `toTypedPipe`.
+
+Like all KeyedListLike instances, `CoGrouped` has `toTypedPipe` to explicitly convert to TypedPipe. However, this is automatic (implicit from `KeyedListLike[K, V, _] => TypedPipe[(K, V)]` in object KeyedListLike).
 ```scala
-val myJoin : CoGrouped2[K,V,W,(V,W)]
-val tpipe : TypedPipe[K,(V,W)] = myJoin.toTypedPipe
+val myJoin: CoGrouped[K, (V, W)]
+val tpipe: TypedPipe[(K, (V, W))] = myJoin.toTypedPipe
 ```
 
 ### Map-side (replicated) joins:
@@ -241,7 +240,7 @@ Suppose we want to send every value from one `TypedPipe[U]` to each value of a `
 
 ```scala
 // Implements a cross product.  The right side should be tiny.
-def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
+def cross[U](tiny: TypedPipe[U]): TypedPipe[(T,U)]
 ```
 
 <a id="hashJoin">hashJoin</a>
@@ -249,7 +248,7 @@ def cross[U](tiny : TypedPipe[U]) : TypedPipe[(T,U)]
 A very efficient join, which works when the right side is tiny, is hashJoin. All the (key, value) pairs from the right side are stored in a hash table for quick retrieval. The hash table is replicated on every mapper and the hashJoin operation takes place entirely on the mappers (no reducers involved).
 ```scala
 // Again, the right side should be tiny.
-def hashJoin[W](tiny : Grouped[K,W]) : TypedPipe[(K,(V,W))]
+def hashJoin[W](tiny: HashJoinable[K, W]): TypedPipe[(K, (V, W))]
 ```
 
 
@@ -306,7 +305,7 @@ This is how we recommend making records, but WATCH OUT: you need to define case 
 
 A common pattern is called data-cubing. This is where you have some commutative sum that you want to materialize sums of all possible binary queries where part of the key is present or absent (making each point of the key space into a hyper-cube). Here is an [example of how to do this with the typed-API:](https://gist.github.com/johnynek/dfa319c55934b8a38524)
 
-Both ```Grouped[K,R]``` and ```CoGrouped[K,R]``` extend ```KeyedListLike[_,K,R]```, which is the class that represents sublists of ```R``` sharded by ```K``` and on which you can do ```reduce``` or entire stream processing via ```mapValueStream```.  *If you can prefer ```reduce``` or methods implemented via ```reduce``` which can in general be partially performed on the mappers before passing to the reducers*.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
+Both ```Grouped[K, R]``` and ```CoGrouped[K, R]``` extend ```KeyedListLike[K, R, _]```, which is the class that represents sublists of ```R``` sharded by ```K``` and on which you can do ```reduce``` or entire stream processing via ```mapValueStream```.  *If you can prefer ```reduce``` or methods implemented via ```reduce``` which can in general be partially performed on the mappers before passing to the reducers*.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
 
 The [[Fields-based API Reference]] has a builder-pattern object called GroupBuilder which allows you to easily create a tuple of
 several parallel aggregations, e.g. counting, summing, and taking the max, all in one pass through the data.  The type-safe
