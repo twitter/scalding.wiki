@@ -1,33 +1,24 @@
-Starting in scalding 0.11, there is a clear API for doing this. See ExecutionContext and Execution. Below is an example.
+Starting in scalding 0.12, there is a clear API for doing this. See `Execution[T]`, which describes a set of map/reduce operations that when executed return a `Future[T]`. Below is an example.
 
 ```scala
-// Running in local mode:
-import ExecutionContext._ // needed to get FlowDef and Mode implicitly from ExecutionContext
-val (result, tryJobStats) = Execution.waitFor(Config.default, Local(true)) { implicit ec: ExecutionContext =>
+val job: Execution[Unit] =
   TypedPipe.from(TextLine("input"))
     .flatMap(_.split("\\s+"))
     .map { word => (word, 1L) }
     .sumByKey
-    .write(TypedTsv("output"))
-  "this values goes into result"
-}
-assert(result == "this values goes into result", "oh no")
+    .writeExecution(TypedTsv("output"))
+// Now we run it in Local mode
+val u: Unit = job.waitFor(Config.default, Local(true))
 
 // Or for Hadoop:
 val jobConf = new JobConf
-val (result, tryJobStats) = Execution.waitFor(Config.hadoopWithDefaults(jobConf), Hdfs(jobConf, true)) { implicit ec: ExecutionContext =>
-  TypedPipe.from(TextLine("input"))
-    .flatMap(_.split("\\s+"))
-    .map { word => (word, 1L) }
-    .sumByKey
-    .write(TypedTsv("output"))
-  42
-}
-println(result) // prints 42
+val u: Unit = job.waitFor(Config.hadoopWithDefaults(jobConf), Hdfs(jobConf, true))
 // If you want to be asynchronous, use run instead of waitFor and get a Future in return
 ```
 
-You can also just run existing Jobs in your own code. For instance:
+# Running Existing Jobs Inside A Library
+
+We recommend the above approach to build composable jobs with Executions. But if you have an existing Job, you can also run that:
 
 ## Working example:
 **WordCountJob.scala**
