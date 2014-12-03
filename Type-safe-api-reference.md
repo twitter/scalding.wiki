@@ -11,7 +11,7 @@ Chapters:
 * [Powerful Aggregation with Algebird](#powerful-aggregation-with-algebird)
 * [Interoperating between Fields API and Type-safe API](#interoperating-between-fields-api-and-type-safe-api)
 
-## <a id="basics">Basics
+## <a id="basics">Basics</a>
 
 Most of the Typed API is available simply by importing `com.twitter.scalding._`. Most sources, even the simple `TextLine` source, are typed (implement the `TypedSource` trait), which means it is easy to get a `TypedPipe` to begin performing operations on.
 
@@ -82,7 +82,7 @@ Filters out rows.
 **filter**
 
 ```scala
-def filter(f : T => Boolean) : TypedPipe[T]
+def filter(f: T => Boolean): TypedPipe[T]
 ```
 
 If you return `true` you keep the row, otherwise the row is ignored.
@@ -162,7 +162,7 @@ Special case of ```groupBy``` that can be called on ```TypedPipe[(K, V)]```. Use
 <a id="groupAll">groupAll (send everything to one reducer)</a>
 In scala there is a type that has one less value than Boolean, and that is Unit. There is only value in the type Unit. The value is written as `()`.
 ```scala
-def groupAll : Grouped[Unit,T]
+def groupAll: Grouped[Unit,T]
 ```
 
 Uses ```Unit``` as the grouping key. Useful to send all tuples to 1 reducer.
@@ -302,10 +302,48 @@ In exactly the same way, you can update just one or two fields in a case class o
 This is how we recommend making records, but WATCH OUT: you need to define case classes OUTSIDE of your job due to serialization reasons (otherwise they create circular references).
 
 ## <a id="aggregation">**Aggregation and Stream Processing**</a>
+Both ```Grouped[K, R]``` and ```CoGrouped[K, R]``` extend ```KeyedListLike[K, R, _]```, which is the class that represents sublists of ```R``` sharded by ```K```. The following methods are the main aggregations or stream processes you can run.
+
+### sum: Generalized reduction
+
+```scala
+def sum[U >: V](implicit s: Semigroup[U]): KeyedListLike[K, U]
+```
+
+Scalding uses a type from Algebird called a Semigroup for sums. A semigroup is just a reduce function that has the property that ```plus(plus(a, b), c) == plus(a, plus(b, c))```. The default Semigroup is what you probably expect: addition for numbers, union for sets, concatenation for lists, maps do an outer join on their keys and then do the semigroup for their value types.
+
+If there is no sorting on the values, scalding assumes that order does not matter and it will partially apply the sum on the mappers. This can dramatically reduce the communication cost of the job depending on how many keys there are in your data set.
+
+### reduce: an ad-hoc Semigroup
+```scala
+def reduce(fn: (V, V) => V): KeyedListLike[K, V]
+```
+This defines the plus function for a Semigroup, and then calls sum with that Semigroup. See the documentation there.
+
+### aggregate: Using Aggregators for reusablity
+```scala
+def aggregate[B,C](a: Aggregator[V, B, C]): KeyedListLike[K, C]
+```
+
+### foldLeft and fold
+```scala
+def foldLeft[U](init: U)(fn: (U, V) => V): KeyedListLike[K, U]
+```
+foldLeft is used where you might make a loop in some language. U is the some state you are updating every time you see a new value V.  An example might be training a model on some data. U is your model. V are you data points. Your fn looks like:  ```foldLeft(defaultModel) { (model, data) => updateModel(model, data) }```.
+
+### mapGroup and mapValueStream: totally general reducer functions
+
+```scala
+def mapGroup[U](fn: (K, Iterator[V]) => Iterator[U]): KeyedListLike[K, U]
+def mapValueStream[U](fn: Iterator[V] => Iterator[U]): KeyedListLike[K, U]
+```
+These functions give you an Iterator over the values on your reducer, and in the case of mapGroup the key, and you can transform just the values, not the key. If you need to change the key, output the new key and value in the U type, and then discard the keys using the `.values` method.
+
+Using mapGroup/mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory, so prefer to operate one at time on the Iterators you are given.
+
+### Example: Datacubing
 
 A common pattern is called data-cubing. This is where you have some commutative sum that you want to materialize sums of all possible binary queries where part of the key is present or absent (making each point of the key space into a hyper-cube). Here is an [example of how to do this with the typed-API:](https://gist.github.com/johnynek/dfa319c55934b8a38524)
-
-Both ```Grouped[K, R]``` and ```CoGrouped[K, R]``` extend ```KeyedListLike[K, R, _]```, which is the class that represents sublists of ```R``` sharded by ```K``` and on which you can do ```reduce``` or entire stream processing via ```mapValueStream```.  *If you can prefer ```reduce``` or methods implemented via ```reduce``` which can in general be partially performed on the mappers before passing to the reducers*.  Using mapValueStream always forces all the data to reducers.  Realizing the entire stream of values at once (i.e. manually reversing or rescanning the data) can explode the memory.
 
 The [[Fields-based API Reference]] has a builder-pattern object called GroupBuilder which allows you to easily create a tuple of
 several parallel aggregations, e.g. counting, summing, and taking the max, all in one pass through the data.  The type-safe
