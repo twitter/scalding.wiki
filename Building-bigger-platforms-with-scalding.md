@@ -1,16 +1,13 @@
-You might want to see: [[Calling-Scalding-from-inside-your-application]]
-
-You can implement methods on `object`s or on `class`es that do scalding computations.
-
-## Using the Typed-API outside of a Job constructor
-This is the recommended approach because you can see the types going in and out, and the compiler can help you get it right.
-
-Talk about `import TDsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
+As of scalding 0.12, we have an API for this around the Execution type. It is described
+in [[Calling-Scalding-from-inside-your-application]]
+This is the recommended approach because it is type-safe, and allows you to compose multiple Executions together.
 
 ## Using the Fields-API outside of a Job constructor
-This is bit challenging because you have to be careful about what fields you leave in the Pipe and there is little help from the compiler.
+We consider the Fields-API to be a legacy API which is in maintenance mode. If you really need to use it in new code
+be aware that sharing code between jobs in the Fields API is
+a bit challenging because you have to be careful about what fields you leave in the Pipe and there is little help from the compiler.
 
-Talk about `import Dsl._` and taking `(implicit flow: FlowDef, mode: Mode)` in any function doing reading or writing of a source.
+Generally you will write functions that take `Pipe`s and `Fields` and return `Pipe`s and `Field`s. Any time you are reading or writing data, you will need to take `(implicit flow: FlowDef, mode: Mode)` as implicit arguments to your methods. To get the Dsl syntax, you will want to `import com.twitter.scalding.Dsl._` in any file or object that has this shared code.
 
 ## Customizing Job execution
 
