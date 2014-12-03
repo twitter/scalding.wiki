@@ -2,6 +2,10 @@ Scalding comes with an executable tutorial set that does not require a Hadoop
 cluster.  If you're curious about Scalding, why not invest a bit of time and run the tutorial
 yourself and make your own judgement?
 
+The fact is, the APIs of these systems are all very similar if we compare the TypedAPI of Scalding to Scrunch or Scoobi (or Spark). Scalding is probably the most heavily used in terms of total data processed, given the heavy use at Twitter, Stripe, Etsy and many other places.
+
+# Difference between the Fields API of scalding and Scoobi and Scrunch
+
 Scalding was developed before either of those projects
 were announced publicly and has been used in production at Twitter for more than six months
 (though it has been through a few iterations internally).
