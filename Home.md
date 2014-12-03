@@ -16,11 +16,12 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Getting Started]]
   * [[Scalding REPL]]: Learning is better when it's interactive. This tutorial shows off how to interact with your data using the Scalding REPL.
   * [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2): Step-by-step example of using Scalding in Local mode in the REPL.
-* [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.  This also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
 * [[Type-safe API Reference]]. This API is very close to the scala collections API.
 * [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
 * [[Matrix-API-Reference]] 
 * [[Building Bigger Platforms With Scalding]] some approaches for modular design and composing with scalding.
+* [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.
+We highly recommend the Type-safe API, using TypedPipe, for any new code. This page also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
 * [[Scalding Sources]]
 * [[Scalding-Commons]]. The README of the former scalding-commons library.
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
