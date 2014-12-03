@@ -15,6 +15,18 @@ val jobConf = new JobConf
 val u: Unit = job.waitFor(Config.hadoopWithDefaults(jobConf), Hdfs(jobConf, true))
 // If you want to be asynchronous, use run instead of waitFor and get a Future in return
 ```
+For testing or cases where you aggregate data down to a manageable level, `.toIterableExecution` on TypedPipe is very useful:
+
+```scala
+val job: Execution[Iterable[(String, Long)]] =
+  TypedPipe.from(TextLine("input"))
+    .flatMap(_.split("\\s+"))
+    .map { word => (word, 1L) }
+    .sumByKey
+    .toIterableExecution
+// Now we run it in Local mode
+val counts: Map[String, Long] = job.waitFor(Config.default, Local(true)).toMap
+```
 
 # Running Existing Jobs Inside A Library
 
