@@ -164,7 +164,7 @@ t match {
 }
 ```
 Which translate to: if t is a Tuple2, assign t._1 to a and t._2 to b and return a
-You don't need to name things you don't use. The ```_``` wildcard can be used:
+You don't need to name things you don't use. The _ wildcard can be used:
 ```
 t match {
   case (a, _) => a
