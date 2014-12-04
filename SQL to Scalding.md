@@ -104,6 +104,8 @@ The above query will have performance issues if count(distinct state) is large. 
 * Group by state first (TODO)
 * Using an approximate data structure like HyperLogLog (TODO)
 
+Also see [[Aggregation using Algebird Aggregators]].
+
 ## Where
 **SQL**
 ```sql
