@@ -1,4 +1,7 @@
 # Pig to Scalding
+
+This pages intends to help Pig users to learn Scalding by listing corresponding statements and basic Scala knowledge.
+
 ## FOREACH
 Pig:
 ```
@@ -24,13 +27,16 @@ a.filter{ case (foo, _) => foo == 0 }
 ## FOREACH A GENERATE FLATTEN(...)
 in Scalding the use of flatMap is similar to the following in Pig:
 ```
-B = FOREACH A GENERATE FLATTEN(/* expression that returns a Bag */)
+B = FOREACH A GENERATE FLATTEN(Tokenize(text))
 ```
 in Scalding:
 ```
-b = a.flatMap(/* function that returns a Collection */)
+def tokenize(s: String) = s.split(" ").toList
+b = a.flatMap(tokenize(_))
 // which produces the same result as:
-b = a.map(/* function that returns a Collection */).flatten()
+b = a.map(tokenize(_)).flatten()
+// and the same as 
+b = a.map(tokenize(_)).flatten // empty parens are usually omitted
 ```
 
 ## Aggregating
@@ -48,7 +54,7 @@ notice the _ shorthand used here.
 It is recommended to know the basics of Scala when trying out Scalding.
 Here are some common things Scala noobs may become confused about coming from Java and Pig.
 
-## primitive types:
+## Primitive types:
 Scala uses the java primitive type names but with the first letter capitalized. (Scala uses the boxed type automatically when needed.)
 ex:
 Java:
@@ -72,7 +78,7 @@ def f(x:Int): Int = x * 2 // same thing with explicit return type
 
 ### case classes
 Immutable data class that can be used in pattern matching
-e:
+ex:
 ```
 case class User(val firstname: String, val lastname: String)
 ```
@@ -139,6 +145,29 @@ var v = u match {
 }
 ```
 
+More advanced pattern matching
+```
+case class Name(first: String, middle:String, last:String)
+case class Address(street: String, zip: String, city: String)
+case class Person(name:Name, age: Int, address: Address)
+val p = Person(Name("Bob", "E.", "Roberts"), 42, Address("23 colorado st.", "99999", "Las Vegas"))
+// unwrap Person
+p match  { case Person(a,b,c) => (a,b,c) }
+// unwrap Person and Name
+p match  { case Person(Name(f,m,l), b, c) => (f, m, l, b, c) }
+// multiple case statements (anonymizing minors not in the "Roberts" familly)
+p match  { 
+  case Person(Name(first, _,"Roberts"), _, _) => first // matches only when lastname in Name is "Roberts"
+  case Person(Name(first, _, _), age, _) if (age > 21) => first // predicate can be applied as well
+  case _ => "anonymous" // default case if none of the above applies 
+}
+// just extracting age
+p match  { case Person(_, age, _) => age }
+// this one could be
+p.age
+// flattening the entire structure
+p match  { case Person(Name(f,m,l), age, Address(street, zip, city)) => (f, m, l, age, street, zip, city) }
+```
 ## Typed pipes basics
 ### map
 If we have the following 
@@ -159,7 +188,7 @@ which can be used in map
 ```
 p.map( (a) => a + 1 )
 ```
-Here we are defining a function that takes one parameter named a and we apply it to all elements of p
+Here we are defining a function that takes one parameter named ```a``` and apply it to all elements of p
 
 ### map variations
 with p1 of type Pipe[(Int, String)] (a Pipe of Tuple2[Int, String])
@@ -171,8 +200,8 @@ When a function takes only one parameter *and* is extremely simple, we can use t
 ```
 p1.map( _._1 )
 ```
-This syntax defines a function that takes one parameter on which we call ._1
-WARNING: _ expands only to the expression directly around it. ``` _._1._2 ``` works but ``` (_._1)._2 ``` does not. (it turns into ``` ((t) => (t._1))._2 ``` which does not compile)
+This syntax defines a function that takes one parameter on which we call ._1 (get the first element of the tuple)
+WARNING: ```_``` expands only to the expression directly around it. ``` _._1._2 ``` works but ``` (_._1)._2 ``` does not. (it turns into ``` ((t) => (t._1))._2 ``` which does not compile)
 always fallback to the full syntax when in doubt: ``` (t) => (t._1)._2 ``` works
 
 In Scala the syntax for getting a field is the same as for calling a parameter-less method (parens are omitted). In fact getting a fields is calling a parameter-less methods.
