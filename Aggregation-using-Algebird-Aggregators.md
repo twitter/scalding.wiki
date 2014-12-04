@@ -24,7 +24,7 @@ trait Aggregator[-A, B, +C]  {
 In this section we will use the data below to show SQL aggregate functions and how to build similar aggregate functions in Scalding.
 
 | OrderID | OrderDate  | OrderPrice | OrderQuantity | CustomerName |
-|---------|:----------:|:----------:|:-------------:|-------------:|
+|:-------:|:----------:|:----------:|:-------------:|:------------:|
 |1	  | 12/22/2005 |    160	    |       2	    |   Smith      |
 |2	  | 08/10/2005 |    190	    |       2	    |   Johnson    |
 |3	  | 07/13/2005 |    500	    |       5	    |   Baldwin    | 
