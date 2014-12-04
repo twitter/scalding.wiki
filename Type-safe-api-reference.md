@@ -331,6 +331,23 @@ def foldLeft[U](init: U)(fn: (U, V) => V): KeyedListLike[K, U]
 ```
 foldLeft is used where you might make a loop in some language. U is the some state you are updating every time you see a new value V.  An example might be training a model on some data. U is your model. V are you data points. Your fn looks like:  ```foldLeft(defaultModel) { (model, data) => updateModel(model, data) }```.
 
+```scala
+def fold[U](f: Fold[V, U]): KeyedListLike[K, U]
+def foldWithKey[U](fn: K => Fold[V, U]): KeyedListLike[K, U]
+```
+A com.twitter.algebird.Fold is an instance that encapsulates a fold function. The value of this is two fold:
+
+1. Logic can be packaged in a Fold and shared across many jobs, for instance [`Fold.size`](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/Fold.scala#L328)
+2. Folds can be combined together so many functions can be applied in one pass over the data.
+
+```scala
+val myWork: Fold[Int, (Long, Boolean, Int)] = Fold.size
+               .join(Fold.forall { i: Int => i > 0 })
+               .join(Fold.sum[Int])
+               .map { case ((size, pos), sum) => (size, pos, sum) }
+```
+Folds are similar to Aggregators, with the exception that they MUST be run only on the reducers. If you can express an aggregation in terms of Aggregators, it is worthwhile to do so in that it can give you map-side reduction before going to the reducers.
+
 ### mapGroup and mapValueStream: totally general reducer functions
 
 ```scala
