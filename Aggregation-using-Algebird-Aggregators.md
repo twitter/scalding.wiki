@@ -194,6 +194,25 @@ Output:
 3.0
 ```
 
+### Top K 
+
+```scala
+ import com.twitter.algebird.mutable.PriorityQueueToListAggregator
+
+ val topK = new PriorityQueueToListAggregator[Long](2)
+             .composePrepare[Order](_.orderQuantity)
+
+ TypedPipe.from(orders)
+      .groupBy(_.customerName)
+      .aggregate(topK)
+
+Output:
+(Baldwin,List(2, 5))
+(Johnson,List(2))
+(Smith,List(2, 2))
+(Wood,List(4))
+```
+
 ### Composing Aggregators
 Aggregators can be composed to perform multiple aggregation in one pass. 
 
@@ -235,9 +254,7 @@ Output:
 (Wood,4.0)
 ```
 
-### Additional Aggregators
-
-#### Max, Min, Sum, Count, Mean, Standard Deviation in one pass
+you can join up to 22 `aggregators` by using `GeneratedTupleAggregator`. Example below show calculating Max, Min, Sum, Count, Mean and Standard Deviation in one pass by joining different aggregators.
 
 ```scala
    import com.twitter.algebird.Aggregator._
@@ -266,21 +283,3 @@ Output:
 (Wood,(1000,1000,1000,1,1000.0,0.0))
 ```
 
-#### Top K 
-
-```scala
- import com.twitter.algebird.mutable.PriorityQueueToListAggregator
-
- val topK = new PriorityQueueToListAggregator[Long](2)
-             .composePrepare[Order](_.orderQuantity)
-
- TypedPipe.from(orders)
-      .groupBy(_.customerName)
-      .aggregate(topK)
-
-Output:
-(Baldwin,List(2, 5))
-(Johnson,List(2))
-(Smith,List(2, 2))
-(Wood,List(4))
-```
