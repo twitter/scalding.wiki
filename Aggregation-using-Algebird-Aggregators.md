@@ -171,6 +171,33 @@ import com.twitter.algebird.Aggregator.minBy
       .aggregate(min)
 ```
 
+### AVG
+
+The SQL AVG function calculates average value of a numeric column.
+
+```sql
+SQL:
+SELECT CustomerName, AVG(OrderQuantity) 
+FROM Order
+GROUP BY CustomerName
+```
+
+```scala
+import com.twitter.algebird._
+
+ val avg = AveragedValue.aggregator.composePrepare[Order](_.orderQuantity)
+
+ TypedPipe.from(orders)
+      .groupBy(_.customerName)
+      .aggregate(avg)
+
+Output:
+(Baldwin,3.5)
+(Johnson,2.0)
+(Smith,2.66)
+(Wood,4.0)
+```
+
 ### Distinct
 The SQL DISTINCT function selects distinct values  from a column.
 
