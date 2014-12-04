@@ -2,7 +2,7 @@
 
 Aggregators enable creation of reusable and compassable aggregation functions. There are three main functions on Aggregator trait.
 
-```
+```scala
 trait Aggregator[-A, B, +C] extends  { 
   /**
    * Transform the input before the reduction.
@@ -33,7 +33,7 @@ In this section we will use the data below to show SQL aggregate functions and h
 |6	  | 10/2/2005  |    820	    |       4	    |   Smith      |
 |7	  | 11/03/2005 |    2000    |	    2	    |   Baldwin    |
 
-```
+```scala
  case class Order(orderId: Int, orderDate: String, orderPrice: Long, orderQuantity: Long, 
                   customerName: String)
 
@@ -50,23 +50,23 @@ In this section we will use the data below to show SQL aggregate functions and h
 ### Count
 The SQL COUNT function returns the number of rows in a table satisfying the criteria specified in the WHERE clause.
 
-```
+```sql
 SQL:
 SELECT COUNT (*) FROM Orders
 WHERE CustomerName = 'Smith'
 ```
-```
+```scala
 Scalding:
 TypedPipe.from(orders)
       .aggregate(count(_.customerName == "Smith"))
 ```
 If you don’t specify a WHERE clause when using COUNT, your statement will simply return the total number of rows in the table
 
-```
+```sql
 SQL:
 SELECT COUNT(*) FROM Orders
 ```
-```
+```scala
 Scalding:
 TypedPipe.from(orders)
       .aggregate(size)
@@ -74,13 +74,13 @@ TypedPipe.from(orders)
 
 You can also use aggregate functions with `Group By`.
 
-```
+```sql
 SQL:
 Select CustomerName, Count(CustomerName)
 From Orders
 Group by CustomerName 
 ```
-```
+```scala
 Scalding:
 TypedPipe.from(orders)
       .groupBy(_.customerName)
@@ -96,12 +96,13 @@ Output:
 ### Sum
 The SQL SUM function is used to return the sum of an expression in a SELECT statement
 
-```SQL:
+```sql
+SQL:
 SELECT SUM(OrderQuantity) 
 FROM Orders
 GROUP BY CustomerName
 ```
-```
+```scala
 Scalding:
 TypedPipe.from(orders)
       .groupBy(_.customerName)
@@ -117,13 +118,13 @@ Output:
 ### Max
 The SQL MAX function retrieves the maximum numeric value from a column.
 
-```
+```sql
 SQL:
 SELECT CustomerName, MAX(OrderQuantity) 
 FROM Order
 GROUP By CustomerName
 ```
-```
+```scala
 Scalding:
  val max = maxBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
@@ -142,13 +143,13 @@ Output:
 ### Min
 The SQL MIN function selects the smallest number from a column.
 
-```
+```sql
 SQL:
 SELECT CustomerName, MIN(OrderQuantity) 
 FROM Order
 GROUP By CustomerName
 ```
-```
+```scala
 Scalding:
  val min = minBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
@@ -161,12 +162,12 @@ Scalding:
 ### Distinct
 The SQL DISTINCT function selects distinct values  from a column.
 
-```
+```sql
 SQL:
 SELECT DISTINCT CustomerName 
 FROM Order
 ```
-```
+```scala
 Scalding:
 val unique = HyperLogLogAggregator
       .sizeAggregator(4)
@@ -182,7 +183,7 @@ Output:
 ### Composing Aggregators
 Aggregators can be composed to perform multiple aggregation in one pass. 
 
-```
+```scala
   val max = maxBy[Order, Long](_.orderQuantity)
   val min = minBy[Order, Long](_.orderPrice)
   val combinedMetric = max.join(min)
@@ -199,7 +200,7 @@ Output:
 ```
 composition can also be used to combine two or more aggregators to derive a new aggregate function.
 
-```
+```scala
  val sumAggregator = sumBy[Order, Long](_.orderQuantity)
  val sizeAggregator = size
  val avg = sumAggregator.join(sizeAggregator)
@@ -220,7 +221,7 @@ Output:
 
 #### Max, Min, Sum, Count, Mean, Standard Deviation in one pass
 
-```
+```scala
    val max = maxBy[Order, Long](_.orderPrice)
     val min = minBy[Order, Long](_.orderPrice)
     val sum = sumBy[Order, Long](_.orderPrice)
@@ -246,11 +247,17 @@ Output:
 
 #### Top K 
 
-```
+```scala
  val topK = new PriorityQueueToListAggregator[Long](2)
              .composePrepare[Order](_.orderQuantity)
 
  TypedPipe.from(orders)
       .groupBy(_.customerName)
       .aggregate(topK)
+
+Output:
+(Baldwin,List(2, 5))
+(Johnson,List(2))
+(Smith,List(2, 2))
+(Wood,List(4))
 ```
