@@ -272,7 +272,7 @@ composition can also be used to combine two or more aggregators to derive a new 
  val sumAggregator = sumAfter[Order, Long](_.orderQuantity)
  val sizeAggregator = size
  /*
-   Use more efficientAveragedValue.aggregator for AVG calculation. This example 
+   Use more efficient `AveragedValue.aggregator` for AVG calculation. This example 
    is only to show how to combine two aggregators.
   */
  val avg = sumAggregator.join(sizeAggregator)
