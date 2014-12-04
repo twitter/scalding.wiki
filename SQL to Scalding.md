@@ -1,11 +1,28 @@
+## Table of Contents
+* Motivation
+* Create datasets
+* Simple Count
+* Count distinct
+* Count, Count distinct, Sum in one query
+* Where
+* Order by X, Y limit N
+* Union
+* Group and Aggregate
+* Join
+* Histogram, Ntile
+* TODO
+
 ## Motivation
 
 SQL is a popular language for data analytics. Scalding is a relative newcomer that is more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding type-safe API which is preferred over the fields-based API. We are using Vertica SQL variant that is based on PSQL and has support for analytic functions. We have purposely picked trivial example datasets so that it is easy to experiment using the REPL and view intermediate results to get a better understanding of what each method does. More information on how to use the REPL is in [[Scalding REPL]] and [Learning Scalding with Alice](https://gist.github.com/johnynek/a47699caa62f4f38a3e2).
 
 Prerequisites:
-**** Elementary knowledge of Scala
-**** Basic ability to decipher types in Scalding methods
+* Elementary knowledge of Scala
+* Basic ability to decipher types in Scalding methods
+
 You should not expect Scalding to be as intuitive as SQL but at the same time it is not as hard as it may seem when you see the plethora of classes and methods in the Scalding docs.
+
+To get a deeper understanding of monoids like QTree, please see [Learning Algebird Monoids with REPL](https://github.com/twitter/algebird/wiki/Learning-Algebird-Monoids-with-REPL)
 
 ## Create datasets
 **SQL**
