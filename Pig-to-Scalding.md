@@ -2,6 +2,29 @@
 
 This pages intends to help Pig users to learn Scalding by listing corresponding statements and basic Scala knowledge.
 
+## LOAD
+Pig:
+```
+A = LOAD 'foo'
+```
+Scalding:
+```
+// The TextLine source splits the input by lines.
+val textSource = TextLine(args("input"))
+// Create a type-safe pipe from the TextLine.
+val lines: TypedPipe[String] = TypedPipe.from[String](textSource) 
+```
+
+## STORE
+Pig:
+```
+STORE B INTO 'bar'
+```
+Scalding:
+```
+b.write(TypedTsv[String](args("output")))
+```
+
 ## FOREACH
 Pig:
 ```
@@ -42,13 +65,24 @@ b = a.map(tokenize(_)).flatten // empty parens are usually omitted
 ## Aggregating
 Pig:
 ``` 
-B = FOREACH (GROUP A BY field) GENERATE COUNT(A)
+B = FOREACH (GROUP A BY $0) GENERATE COUNT(A)
 ```
 Scalding:
 ```
-b = a.groupBy(field) { _.size } 
+val b = a.groupBy(_._1).size 
 ```
 notice the _ shorthand used here.
+
+## Join
+Pig:
+```
+C = JOIN A BY $0, B BY $0
+```
+Scalding:
+assuming a and b are both a Pipe[(K,V)], you can join them as follows
+```
+val c = a.join(b)
+```
 
 # Scala cheat sheet:
 It is recommended to know the basics of Scala when trying out Scalding.
