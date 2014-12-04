@@ -1,7 +1,7 @@
 #Aggregators
 For this tutorial, you need to be using Algebird 0.7.2, 0.8.2 or 0.9 or later. You may need to update your build file (prefer 0.7.2 if you are on scalding 0.11 or scalding 0.12).
 
-Aggregators enable creation of reusable and compassable aggregation functions. There are three main functions on Aggregator trait.
+Aggregators enable creation of reusable and composable aggregation functions. There are three main functions on Aggregator trait.
 
 ```scala
 trait Aggregator[-A, B, +C]  { 
