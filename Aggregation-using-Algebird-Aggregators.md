@@ -199,7 +199,7 @@ Output:
 ```
 
 ### Distinct
-The SQL DISTINCT function selects distinct values  from a column.
+The SQL DISTINCT function selects distinct values  from a column. In scalding we use a probabilistic data structure called [HyperLogLog](https://github.com/twitter/algebird/blob/develop/algebird-core/src/main/scala/com/twitter/algebird/HyperLogLog.scala) to calculate distinct values.   
 
 ```sql
 SQL:
@@ -211,14 +211,17 @@ FROM Order
 import com.twitter.algebird.HyperLogLogAggregator
 
 val unique = HyperLogLogAggregator
-      .sizeAggregator(4)
+       //HLL Error is about 1.04/sqrt(2^{bits}), so you want something like 12 bits for 1% error
+      // which means each HLLInstance is about 2^{12} = 4kb per instance.
+      .sizeAggregator(bits = 12)
+       //convert customer names to UTF-8 encoded bytes as HyperLogLog expects a byte array.
       .composePrepare[Order](_.customerName.getBytes("UTF-8"))
     
 TypedPipe.from(orders)
       .aggregate(unique)
 
 Output:
-3.0
+4.0
 ```
 
 ### Top K 
