@@ -2,6 +2,11 @@
 
 SQL is a popular language for data analytics. Scalding is a relative newcomer that is more powerful and complex. The goal of this document is to translate commonly used SQL idioms to Scalding type-safe API which is preferred over the fields-based API. We are using Vertica SQL variant that is based on PSQL and has support for analytic functions. We have purposely picked trivial example datasets so that it is easy to experiment using the REPL and view intermediate results to get a better understanding of what each method does. More information on how to use the REPL is in [[Scalding REPL]] and [Learning Scalding with Alice](https://gist.github.com/johnynek/a47699caa62f4f38a3e2).
 
+Prerequisites:
+**** Elementary knowledge of Scala
+**** Basic ability to decipher types in Scalding methods
+You should not expect Scalding to be as intuitive as SQL but at the same time it is not as hard as it may seem when you see the plethora of classes and methods in the Scalding docs.
+
 ## Create datasets
 **SQL**
 ```sql
@@ -82,6 +87,74 @@ The above query will have performance issues if count(distinct state) is large. 
 * Group by state first (TODO)
 * Using an approximate data structure like HyperLogLog (TODO)
 
+## Where
+**SQL**
+```sql
+select state, name, sales
+from test.allsales
+where
+state = 'CA';
+```
+**Scalding**
+```scala
+salesPipe.filter(sale => sale.state == "CA").values.dump
+
+scala> salesPipe.filter(sale => (sale.state == "CA")).dump
+Sale(CA,A,60)
+Sale(CA,A,20)
+```
+## Order by X, Y limit N
+**SQL**
+```sql
+select state, name, sale
+from test.allsales
+order by state, name
+limit 1;
+```
+**Scalding**
+```scala
+scala> object SaleOrderingWithState extends Ordering[Sale] {
+     |   def compare(a: Sale, b: Sale) = a.state compare b.state
+     | }
+defined module SaleOrderingWithState
+
+scala> implicit val saleOrderingWithState = SaleOrderingWithState
+saleOrderingWithState: SaleOrderingWithState.type = SaleOrderingWithState$@3c91b77c
+
+scala> salesPipe.groupAll.sorted.values.dump
+Sale(CA,A,60)
+Sale(CA,A,20)
+Sale(VA,B,15)
+
+salesPipe.groupAll.sorted.take(1).values.dump
+
+salesPipe.groupAll.sortedTake(1).values.dump
+
+```
+
+## Union
+**SQL**
+```sql
+select state, name, sales from test.allsales
+UNION ALL
+select state, name, sales from test.allsales2
+```
+**Scalding**
+```scala
+scala> val salesPipe1 = TypedPipe.from(salesList)
+salesPipe1: com.twitter.scalding.typed.TypedPipe[Sale] = IterablePipe(List(Sale(CA,A,60), Sale(CA,A,20), Sale(VA,B,15)))
+
+scala> val salesPipe2 = TypedPipe.from(salesList)
+salesPipe2: com.twitter.scalding.typed.TypedPipe[Sale] = IterablePipe(List(Sale(CA,A,60), Sale(CA,A,20), Sale(VA,B,15)))
+
+scala> (salesPipe1 ++ salesPipe2).dump
+Sale(CA,A,60)
+Sale(CA,A,20)
+Sale(VA,B,15)
+Sale(CA,A,60)
+Sale(CA,A,20)
+Sale(VA,B,15)
+```
 ## Group and Aggregate
 **SQL**
 ```sql
@@ -151,11 +224,49 @@ scala> outerJoin.dump
 (c,(None,Some(Table2Row(c,4))))
 ```
 
+## Histogram, Ntile
+**SQL**
+```sql
+TODO
+```
+**Scalding Histogram Fields-based Only**
+```scala
+val inputTp: TypedPipe[Int] = TypedPipe.from(List(5, 2, 3, 3, 4, 4, 4, 1, 15, 30))
+val p = inputTp.toPipe(('value)) 
+val p1 = p.groupAll { group => group.histogram('value -> 'histogram) }
+  .map('histogram -> ('min, 'q1, 'median, 'q3, 'max, 'mean)) {
+     x: Histogram => (x.min, x.q1, x.median, x.q3, x.max, x.mean)
+   }
+val outputTp = p1.toTypedPipe[(Double, Double, Double, Double, Double, Double)](('min, 'q1, 'median, 'q3, 'max, 'mean))
+outputTp.dump
+(1.0,3.0,4.0,5.0,30.0,7.1)
+```
+**Scalding QTree**
+```scala
+
+val inputTp: TypedPipe[Int] = TypedPipe.from(List(5, 2, 3, 3, 4, 4, 4, 1, 15, 30))
+implicit val qtSemigroup = new QTreeSemigroup[Long](6)
+val v = inputTp.map {x => QTree(x)}.groupAll.sum.values
+
+scala> val inputTp: TypedPipe[Int] = TypedPipe.from(List(5, 2, 3, 3, 4, 4, 4, 1, 15, 30))
+inputTp: com.twitter.scalding.package.TypedPipe[Int] = IterablePipe(List(5, 2, 3, 3, 4, 4, 4, 1, 15, 30))
+
+scala> val v = inputTp.map {x => QTree(x)}.groupAll.sum.values
+<console>:41: error: Cannot find Semigroup type class for com.twitter.algebird.QTree[Long]
+       val v = inputTp.map {x => QTree(x)}.groupAll.sum.values
+                                                    ^
+
+scala> implicit val qtSemigroup = new QTreeSemigroup[Long](6)
+qtSemigroup: com.twitter.algebird.QTreeSemigroup[Long] = com.twitter.algebird.QTreeSemigroup@4e92c2ed
+
+scala> val v = inputTp.map {x => QTree(x)}.groupAll.sum.values
+v: com.twitter.scalding.typed.TypedPipe[com.twitter.algebird.QTree[Long]] = com.twitter.scalding.typed.TypedPipeFactory@7925e180
+
+scala> v.map { q => (q.count, q.upperBound, q.lowerBound, q.quantileBounds(.5), q.quantileBounds(.95)) }.dump
+(10,32.0,0.0,(4.0,5.0),(15.0,16.0))
+```
+
 ## TODO
-
-### Order by 
-
-### Union, Union All
 
 ### Analytic / Window Functions (Rank, Ntile, Lag/Lead)
 Running Total, Moving Average, Sessionization
