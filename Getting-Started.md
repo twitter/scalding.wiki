@@ -14,7 +14,7 @@ Now you're good to go!
 
 ## Using Scalding with other versions of Scala
 
-Scalding works with Scala 2.8.1, 2.9.1, 2.9.2, and 2.9.3, though a few configuration files must be changed for this to work. In project/Build.scala, ensure that the proper scalaVersion value is set. Additionally, you'll need to ensure the proper version of specs in the same config. Change the following line
+Scalding works with Scala 2.9 and 2.10, though a few configuration files must be changed for this to work. In project/Build.scala, ensure that the proper scalaVersion value is set. Additionally, you'll need to ensure the proper version of specs in the same config. Change the following line
 
     libraryDependencies += "org.scala-tools.testing" % "specs_2.9.1" % "1.6.9" % "test"
 
@@ -32,10 +32,11 @@ Let's look at a simple WordCount job.
 import com.twitter.scalding._
 
 class WordCountJob(args : Args) extends Job(args) {
-  TextLine( args("input") )
-    .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
-    .groupBy('word) { _.size }
-    .write( Tsv( args("output") ) )
+  TypedPipe.from(TextLine(args("input")))
+    .flatMap { line => line.split("""\s+""") }
+    .groupBy { word => word }
+    .size
+    .write(TypedTsv(args("output")))
 }
 ```
 
@@ -46,10 +47,6 @@ To run the job, copy the source code above into a `WordCountJob.scala` file, cre
     scripts/scald.rb --local WordCountJob.scala --input someInputfile.txt --output ./someOutputFile.tsv
 
 This runs the WordCount job in _local_ mode (i.e., not on a Hadoop cluster). After a few seconds, your first Scalding job should be done!
-
-### Alternative using Leiningen
-
-If you're averse to SBT and scripts/scald.rb, [https://github.com/masverba/scalding-on-leiningen](https://github.com/masverba/scalding-on-leiningen) provides a complete, runnable example of this WordCount job, built using [Leiningen](http://leiningen.org).
 
 ## WordCount dissection
 
@@ -63,61 +60,66 @@ Let's take a closer look at the job.
 TextLine(args("input")) // args("input") contains a filename to read from
 ```
 
-Another common source is a `Tsv` source that reads tab-delimited files. You can also create sources that read directly from LZO-compressed files on HDFS (possibly containing Protobuf- or Thrift-encoded objects!), or even database sources that read directly from a MySQL table.
+Another common source is a `TypedTsv` source that reads tab-delimited files. You can also create sources that read directly from LZO-compressed files on HDFS (possibly containing Protobuf- or Thrift-encoded objects!), or even database sources that read directly from a MySQL table. See the scalding-commons module for lzo, thrift and protobuf support. Also see scalding-avro if you use avro.
 
 ### flatMap
 
 `flatMap` is an example of a function that you can apply to a stream of tuples.
 
 ```scala
-TextLine(args("input"))
-  // flat map the "line" field to a new "word" field
-  .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
+TypedPipe.from(TextLine(args("input")))
+  // flat map the "line" field to a new words separated by one or more space
+  .flatMap { line => line.split("""\s+""") }
 ```
 
-First, we specify the name of the field we want to flatMap over (`line`, in this case), as well as the name of the *additional* output field (`word`). We then pass in a function that describes how to flat map over these fields (here, we split each line into individual words).
+The above works just like calling flatMap on a List in scala.
 
 Our tuple stream now contains something like the following:
 
+    input             output
     this is a line    this
-    this is a line    is
-    this is a line    a
-    this is a line    line
-    ...
+    line 2            is
+                      a
+                      line
+                      line
+                      2
 
-See the [[API Reference]] for more examples of `flatMap` (including how to flat map from and to multiple fields), as well as examples of other functions you can apply to a tuple stream.
+See the [[Type-safe api reference]] for more examples of `flatMap` (including how to flat map from and to multiple fields), as well as examples of other functions you can apply to a tuple stream.
 
 ### groupBy
 
 Next, we group the same words together, and count the size of each group.
 
 ```scala
-TextLine(args("input"))
-  .read
-  .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
-  .groupBy('word) { _.size } // equivalent to .groupBy('word) { group => group.size }
+TypedPipe.from(TextLine(args("input")))
+  .flatMap { line => line.split("""\s+""") }
+  .groupBy { word => word }
+  .size
 ```
 
-Here, we group the tuple stream into groups of tuples with the same `word`, and then add a new field with the size of each group. By default, the new field is simply called `size`, but we can also specify the name via `_.size('numWords`).
+Here, we group the stream into groups of tuples with the same `word`, and then we make the value for each keyed group the size of that group.
 
 The tuple stream now looks like:
 
-    hello    5
-    world    3
-    this     1
+    (line, 2)
+    (this, 1)
+    (is, 1)
     ...
 
-Again, see the [[API Reference]] for more examples of grouping functions.
+Again, see the [[Type-safe api reference]]  for more examples of grouping functions.
 
 ### write, Tsv
 
-Finally, just as we read from a `TextLine` source, we can also output our computations to a `Tsv` source.
+Finally, just as we read from a `TextLine` source, we can also output our computations to a `TypedTsv` source.
+A TypedTsv can see the types it is putting in each column. We could write `TypedTsv[(String, Long)]` below
+to be sure we are writing what we intend, but scala can usually infer the types if we leave them off (though, when you get in trouble, try adding the types near the compilation error and see if you can get a better message as to what is going on).
 
 ```scala
-TextLine(args("input"))
-  .flatMap('line -> 'word) { line : String => line.split("""\s+""") }
-  .groupBy('word) { _.size }
-  .write(Tsv(args("output")))
+  TypedPipe.from(TextLine(args("input")))
+    .flatMap { line => line.split("""\s+""") }
+    .groupBy { word => word }
+    .size
+    .write(TypedTsv(args("output")))
 ```
 
 ### scald.rb
@@ -138,6 +140,7 @@ For an alternative based on Leiningen, see [https://github.com/masverba/scalding
 
 You now know the basics of Scalding! To learn more, check out the following resources:
 
+* REPL Example: Try the [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2) which shows how to use Scalding step by step to learn about the book's text.
 * [tutorial/](https://github.com/twitter/scalding/tree/master/tutorial): this folder contains an introductory series of runnable jobs.
 * [[API Reference]]: includes code snippets explaining different kinds of Scalding functions (e.g., map, filter, project, groupBy, join) and much more.
 * [[Matrix API Reference]]: the API reference for the Type-safe Matrix library
