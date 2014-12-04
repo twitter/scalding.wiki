@@ -75,11 +75,7 @@ animals.flatMap { an =>
 }
 ```
 
-### filter, filterNot
-
-Filters out rows.
-
-**filter**
+### filter
 
 ```scala
 def filter(f: T => Boolean): TypedPipe[T]
@@ -93,7 +89,7 @@ val animals : TypedPipe[Animal] = getAnimals
 val birds = animals.filter { _.kind == "bird" }
 ```
 
-**filterNot**
+### filterNot
 
 ```scala
 def filterNot(f : T => Boolean) : TypedPipe[T]
