@@ -110,11 +110,11 @@ GROUP BY CustomerName
 ```
 ```scala
 //Scalding:
-import com.twitter.algebird.Aggregator.sumBy
+import Aggregator.{ prepareMonoid => sumAfter }
 
 TypedPipe.from(orders)
       .groupBy(_.customerName)
-      .aggregate(sumBy(_.orderQuantity))
+      .aggregate(sumAfter(_.orderQuantity))
 
 Output:
 (Baldwin,7)
@@ -267,8 +267,9 @@ composition can also be used to combine two or more aggregators to derive a new 
 
 ```scala
  import com.twitter.algebird.Aggregator._
+ import Aggregator.{ prepareMonoid => sumAfter }
 
- val sumAggregator = sumBy[Order, Long](_.orderQuantity)
+ val sumAggregator = sumAfter[Order, Long](_.orderQuantity)
  val sizeAggregator = size
  val avg = sumAggregator.join(sizeAggregator)
             .andThenPresent{ case (sum, count) => sum.toDouble / count.toDouble }
@@ -289,10 +290,11 @@ you can join up to 22 `aggregators` by using `GeneratedTupleAggregator`. Example
 ```scala
    import com.twitter.algebird.Aggregator._
    import com.twitter.algebird.{GeneratedTupleAggregator, MomentsAggregator, Moments }
+   import Aggregator.{ prepareMonoid => sumAfter }
 
    val maxOp = maxBy[Order, Long](_.orderPrice)
    val minOp = minBy[Order, Long](_.orderPrice)
-   val sum = sumBy[Order, Long](_.orderPrice)
+   val sum = sumAfter[Order, Long](_.orderPrice)
    val moments = Moments.aggregator.composePrepare[Order](_.orderPrice.toDouble)
 
    val multiAggregator = GeneratedTupleAggregator
@@ -312,4 +314,3 @@ Output:
 (Smith,(820,160,1400,3,466.66,271.46))
 (Wood,(1000,1000,1000,1,1000.0,0.0))
 ```
-
