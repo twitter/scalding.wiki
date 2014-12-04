@@ -227,7 +227,7 @@ Output:
 ### Top K 
 
 ```scala
- import import com.twitter.algebird.Aggregator.sortedReverseTake
+ import com.twitter.algebird.Aggregator.sortedReverseTake
 
  val topK = new sortedReverseTake[Long](2)
              .composePrepare[Order](_.orderQuantity)
