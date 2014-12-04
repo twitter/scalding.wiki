@@ -56,7 +56,7 @@ SELECT COUNT (*) FROM Orders
 WHERE CustomerName = 'Smith'
 ```
 ```scala
-Scalding:
+//Scalding:
 TypedPipe.from(orders)
       .aggregate(count(_.customerName == "Smith"))
 ```
@@ -67,7 +67,7 @@ SQL:
 SELECT COUNT(*) FROM Orders
 ```
 ```scala
-Scalding:
+//Scalding:
 TypedPipe.from(orders)
       .aggregate(size)
 ```
@@ -81,7 +81,7 @@ From Orders
 Group by CustomerName 
 ```
 ```scala
-Scalding:
+//Scalding:
 TypedPipe.from(orders)
       .groupBy(_.customerName)
       .aggregate(size)
@@ -103,7 +103,7 @@ FROM Orders
 GROUP BY CustomerName
 ```
 ```scala
-Scalding:
+//Scalding:
 TypedPipe.from(orders)
       .groupBy(_.customerName)
       .aggregate(sumBy(_.orderQuantity))
@@ -125,7 +125,7 @@ FROM Order
 GROUP By CustomerName
 ```
 ```scala
-Scalding:
+//Scalding:
  val max = maxBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
@@ -150,7 +150,7 @@ FROM Order
 GROUP By CustomerName
 ```
 ```scala
-Scalding:
+//Scalding:
  val min = minBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
@@ -168,7 +168,7 @@ SELECT DISTINCT CustomerName
 FROM Order
 ```
 ```scala
-Scalding:
+//Scalding:
 val unique = HyperLogLogAggregator
       .sizeAggregator(4)
       .composePrepare[Order](_.customerName.getBytes("UTF-8"))
