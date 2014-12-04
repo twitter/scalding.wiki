@@ -136,12 +136,12 @@ GROUP By CustomerName
 //Scalding:
 import com.twitter.algebird.Aggregator.maxBy
 
- val max = maxBy[Order, Long](_.orderQuantity)
+ val maxOp = maxBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
  TypedPipe.from(orders)
       .groupBy(_.customerName)
-      .aggregate(max)
+      .aggregate(maxOp)
 
 Output:
 (Baldwin,5)
@@ -163,12 +163,12 @@ GROUP By CustomerName
 //Scalding:
 import com.twitter.algebird.Aggregator.minBy
 
- val min = minBy[Order, Long](_.orderQuantity)
+ val minOp = minBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
  TypedPipe.from(orders)
       .groupBy(_.customerName)
-      .aggregate(min)
+      .aggregate(minOp)
 ```
 
 ### AVG
@@ -246,9 +246,9 @@ Aggregators can be composed to perform multiple aggregation in one pass.
 ```scala
   import com.twitter.algebird.Aggregator._
 
-  val max = maxBy[Order, Long](_.orderQuantity)
-  val min = minBy[Order, Long](_.orderPrice)
-  val combinedMetric = max.join(min)
+  val maxOp = maxBy[Order, Long](_.orderQuantity)
+  val minOp = minBy[Order, Long](_.orderPrice)
+  val combinedMetric = maxOp.join(minOp)
 
   TypedPipe.from(orders)
       .groupBy(_.customerName)
@@ -287,13 +287,13 @@ you can join up to 22 `aggregators` by using `GeneratedTupleAggregator`. Example
    import com.twitter.algebird.Aggregator._
    import com.twitter.algebird.{GeneratedTupleAggregator, MomentsAggregator, Moments }
 
-   val max = maxBy[Order, Long](_.orderPrice)
-   val min = minBy[Order, Long](_.orderPrice)
+   val maxOp = maxBy[Order, Long](_.orderPrice)
+   val minOp = minBy[Order, Long](_.orderPrice)
    val sum = sumBy[Order, Long](_.orderPrice)
    val moments = Moments.aggregator.composePrepare[Order](_.orderPrice.toDouble)
 
    val multiAggregator = GeneratedTupleAggregator
-      .from4(max, min, sum, moments)
+      .from4(maxOp, minOp, sum, moments)
       .andThenPresent {
         case (mmax, mmin, ssum, moment) => 
               (mmax.orderPrice, mmin.orderPrice, ssum, moment.count, moment.mean, moment.stddev)
