@@ -124,7 +124,7 @@ val birds: TypedPipe[String] = animals.collect { case Animal(name, "bird") => na
 
 These are all methods on ```TypedPipe[T]```. Notice that these methods do not return a ```TypedPipe[T]``` anymore; instead, they return ```Grouped[K,T]```.
 
-<a id="groupBy">groupBy</a>
+### groupBy
 ```scala
 def groupBy[K](g: T => K)(implicit ord: Ordering[K]) : Grouped[K,T]
 ```
@@ -147,7 +147,7 @@ fields.size
 //This creates a KeyedList[String, Int], where the String corresponds to the author and the Int corresponds to the number of books that the author wrote. KeyedList objects are automatically converted to TypedPipes as needed, or you can call .toTypedPipe if you prefer.
 ```
 
-<a id="group">group (implicit grouping)</a>
+### group (implicit grouping)
 ```scala
 // uses scala's <:< to require that T is a subclass of (K, V).
 def group[K, V](implicit ev: T <:< (K, V), ord : Ordering[K]): Grouped[K, V]
@@ -155,7 +155,7 @@ def group[K, V](implicit ev: T <:< (K, V), ord : Ordering[K]): Grouped[K, V]
 
 Special case of ```groupBy``` that can be called on ```TypedPipe[(K, V)]```. Uses ```K``` as the grouping key.
 
-<a id="groupAll">groupAll (send everything to one reducer)</a>
+### groupAll (send everything to one reducer)
 In scala there is a type that has one less value than Boolean, and that is Unit. There is only value in the type Unit. The value is written as `()`.
 ```scala
 def groupAll: Grouped[Unit,T]
@@ -174,10 +174,10 @@ group.mapValues { values => mappingFunction(values) }
 //Creates a Grouped[K, V'], where the keys in the (key, value) pairs of group are unchanged, but the values are changed to V'.
 ```
 
-### Joining/CoGrouping
+## Joining/CoGrouping
 These are all methods on ```CoGroupable[K, V]```. ```TypedPipe[K, V]```, ```Grouped[K, V]``` and even ```CoGrouped[K, V]``` are CoGroupable. If possible, put the CoGroupable with the fewest values per key on the right; this improves performance, but correctness is not impacted. First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
 
-<a id="join">join (inner-join)</a>
+### join (inner-join)
 ```scala
 def join[W](smaller : CoGroupable[K, W]) : CoGrouped[K, (V, W)]
 ```
@@ -202,7 +202,7 @@ val group2 = L2.groupBy { case (title, year, copies) => title }
 val theJoin: CoGrouped[String, ((String, Int), (String, Int, Long))] = group1.join(group2)
 ```
 
-<a id="join">leftJoin</a>
+### leftJoin
 ```scala
 def leftJoin[W](smaller: CoGroupable[K, W]): CoGrouped[K, (V, Option[W])]
 ```
@@ -211,12 +211,12 @@ Using the definitions from the previous example, assume you are the general mana
 val theLeftJoin : CoGrouped[String, ((String, Int), Option(String, Int, Long))] = group1.leftJoin(group2)
 ```
 
-<a id="join">rightJoin</a>
+### rightJoin
 ```scala
 def rightJoin[W](smaller: CoGroupable[K, W]): CoGrouped[K, (Option[V], W)]
 ```
 
-<a id="join">outerJoin</a>
+### outerJoin
 ```scala
 def outerJoin[W](smaller: CoGroupable[K, W]): CoGrouped[K, (Option[V], Option[W])]
 ```
@@ -230,7 +230,7 @@ val tpipe: TypedPipe[(K, (V, W))] = myJoin.toTypedPipe
 ### Map-side (replicated) joins:
 These methods do not require a reduce step, but should only be used on extremely small arguments since each mapper will read the entire argument to do the join.
 
-<a id="cross">cross</a>
+### cross
 
 Suppose we want to send every value from one `TypedPipe[U]` to each value of a `TypedPipe[T]`. `List(1,2,3) cross List(4,5)` gives `List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))`.  The final size is `left.size * right.size`.
 
@@ -239,7 +239,7 @@ Suppose we want to send every value from one `TypedPipe[U]` to each value of a `
 def cross[U](tiny: TypedPipe[U]): TypedPipe[(T,U)]
 ```
 
-<a id="hashJoin">hashJoin</a>
+### hashJoin
 
 A very efficient join, which works when the right side is tiny, is hashJoin. All the (key, value) pairs from the right side are stored in a hash table for quick retrieval. The hash table is replicated on every mapper and the hashJoin operation takes place entirely on the mappers (no reducers involved).
 ```scala
