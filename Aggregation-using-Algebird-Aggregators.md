@@ -3,7 +3,7 @@
 Aggregators enable creation of reusable and compassable aggregation functions. There are three main functions on Aggregator trait.
 
 ```scala
-trait Aggregator[-A, B, +C] extends  { 
+trait Aggregator[-A, B, +C]  { 
   /**
    * Transform the input before the reduction.
    */
