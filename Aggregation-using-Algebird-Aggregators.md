@@ -230,7 +230,7 @@ Output:
 ```scala
  import com.twitter.algebird.Aggregator.sortedReverseTake
 
- val topK = new sortedReverseTake[Long](2)
+ val topK = sortedReverseTake[Long](2)
              .composePrepare[Order](_.orderQuantity)
 
  TypedPipe.from(orders)
