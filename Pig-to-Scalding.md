@@ -1,6 +1,7 @@
 # Pig to Scalding
 
 This pages intends to help Pig users to learn Scalding by listing corresponding statements and basic Scala knowledge.
+You should also take a look at the [tutorial](https://github.com/twitter/scalding/blob/develop/tutorial/TypedTutorial.scala).
 
 ## LOAD
 Pig:
