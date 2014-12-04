@@ -226,7 +226,7 @@ p.map( (a) => a + 1 )
 Here we are defining a function that takes one parameter named ```a``` and apply it to all elements of p
 
 ### map variations
-with p1 of type Pipe[(Int, String)] (a Pipe of Tuple2[Int, String])
+with p1 of type ```Pipe[(Int, String)]``` (a Pipe of Tuple2[Int, String])
 mapping elements in p1:
 ```
 p1.map( (t) => t._1 )
@@ -236,8 +236,8 @@ When a function takes only one parameter *and* is extremely simple, we can use t
 p1.map( _._1 )
 ```
 This syntax defines a function that takes one parameter on which we call ._1 (get the first element of the tuple)
-WARNING: ```_``` expands only to the expression directly around it. ``` _._1._2 ``` works but ``` (_._1)._2 ``` does not. (it turns into ``` ((t) => (t._1))._2 ``` which does not compile)
-always fallback to the full syntax when in doubt: ``` (t) => (t._1)._2 ``` works
+WARNING: _ expands only to the expression directly around it. _._1._2 works but (_._1)._2 does not. (it turns into ((t) => (t._1))._2 which does not compile)
+always fallback to the full syntax when in doubt: (t) => (t._1)._2 works
 
 In Scala the syntax for getting a field is the same as for calling a parameter-less method (parens are omitted). In fact getting a fields is calling a parameter-less methods.
 
