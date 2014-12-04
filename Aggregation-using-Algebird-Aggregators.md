@@ -227,9 +227,9 @@ Output:
 ### Top K 
 
 ```scala
- import com.twitter.algebird.mutable.PriorityQueueToListAggregator
+ import import com.twitter.algebird.Aggregator.sortedReverseTake
 
- val topK = new PriorityQueueToListAggregator[Long](2)
+ val topK = new sortedReverseTake[Long](2)
              .composePrepare[Order](_.orderQuantity)
 
  TypedPipe.from(orders)
@@ -237,9 +237,9 @@ Output:
       .aggregate(topK)
 
 Output:
-(Baldwin,List(2, 5))
+(Baldwin,List(5, 2))
 (Johnson,List(2))
-(Smith,List(2, 2))
+(Smith,List(4, 2))
 (Wood,List(4))
 ```
 
