@@ -57,6 +57,8 @@ WHERE CustomerName = 'Smith'
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.Aggregator.count
+
 TypedPipe.from(orders)
       .aggregate(count(_.customerName == "Smith"))
 ```
@@ -68,6 +70,8 @@ SELECT COUNT(*) FROM Orders
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.Aggregator.size
+
 TypedPipe.from(orders)
       .aggregate(size)
 ```
@@ -82,6 +86,8 @@ Group by CustomerName
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.Aggregator.size
+
 TypedPipe.from(orders)
       .groupBy(_.customerName)
       .aggregate(size)
@@ -104,6 +110,8 @@ GROUP BY CustomerName
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.Aggregator.sumBy
+
 TypedPipe.from(orders)
       .groupBy(_.customerName)
       .aggregate(sumBy(_.orderQuantity))
@@ -126,6 +134,8 @@ GROUP By CustomerName
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.Aggregator.maxBy
+
  val max = maxBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
@@ -151,6 +161,8 @@ GROUP By CustomerName
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.Aggregator.minBy
+
  val min = minBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
@@ -169,6 +181,8 @@ FROM Order
 ```
 ```scala
 //Scalding:
+import com.twitter.algebird.HyperLogLogAggregator
+
 val unique = HyperLogLogAggregator
       .sizeAggregator(4)
       .composePrepare[Order](_.customerName.getBytes("UTF-8"))
@@ -184,6 +198,8 @@ Output:
 Aggregators can be composed to perform multiple aggregation in one pass. 
 
 ```scala
+  import com.twitter.algebird.Aggregator._
+
   val max = maxBy[Order, Long](_.orderQuantity)
   val min = minBy[Order, Long](_.orderPrice)
   val combinedMetric = max.join(min)
@@ -201,6 +217,8 @@ Output:
 composition can also be used to combine two or more aggregators to derive a new aggregate function.
 
 ```scala
+ import com.twitter.algebird.Aggregator._
+
  val sumAggregator = sumBy[Order, Long](_.orderQuantity)
  val sizeAggregator = size
  val avg = sumAggregator.join(sizeAggregator)
@@ -222,12 +240,15 @@ Output:
 #### Max, Min, Sum, Count, Mean, Standard Deviation in one pass
 
 ```scala
-   val max = maxBy[Order, Long](_.orderPrice)
-    val min = minBy[Order, Long](_.orderPrice)
-    val sum = sumBy[Order, Long](_.orderPrice)
-    val moments = Moments.aggregator.composePrepare[Order](_.orderPrice.toDouble)
+   import com.twitter.algebird.Aggregator._
+   import com.twitter.algebird.{GeneratedTupleAggregator, MomentsAggregator, Moments }
 
-    val multiAggregator = GeneratedTupleAggregator
+   val max = maxBy[Order, Long](_.orderPrice)
+   val min = minBy[Order, Long](_.orderPrice)
+   val sum = sumBy[Order, Long](_.orderPrice)
+   val moments = Moments.aggregator.composePrepare[Order](_.orderPrice.toDouble)
+
+   val multiAggregator = GeneratedTupleAggregator
       .from4(max, min, sum, moments)
       .andThenPresent {
         case (mmax, mmin, ssum, moment) => 
@@ -248,6 +269,8 @@ Output:
 #### Top K 
 
 ```scala
+ import com.twitter.algebird.mutable.PriorityQueueToListAggregator
+
  val topK = new PriorityQueueToListAggregator[Long](2)
              .composePrepare[Order](_.orderQuantity)
 
