@@ -324,6 +324,7 @@ This defines the plus function for a Semigroup, and then calls sum with that Sem
 ```scala
 def aggregate[B,C](a: Aggregator[V, B, C]): KeyedListLike[K, C]
 ```
+check the [aggregator](https://github.com/twitter/scalding/wiki/Aggregation-using-Algebird-Aggregators) tutorial for more explanation and examples.
 
 ### foldLeft and fold
 ```scala
