@@ -7,6 +7,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 ## Getting help
 * [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). We are using this Google Group for Scalding questions as well.
 * [@Scalding on Twitter](http://twitter.com/scalding)
+* [IRC: #scalding on freenode](http://webchat.freenode.net/?channels=scalding)
 * [[Frequently Asked Questions]]
 
 ## Documentation
