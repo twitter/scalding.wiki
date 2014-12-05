@@ -10,12 +10,13 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * [[Frequently Asked Questions]]
 
 ## Documentation
-* [[Upgrading to 0.9.0]] means fixing some compile issues. These [sed rules](https://gist.github.com/johnynek/6632488) may help.
 * [Scaladocs](http://twitter.github.com/scalding): Generated documentation for current version of Scalding. 
 * Note: `sbt doc` will build scaladocs under the `target/2.9.2/api/` directory, which you can then open in your browser.
 * [[Getting Started]]
   * [[Scalding REPL]]: Learning is better when it's interactive. This tutorial shows off how to interact with your data using the Scalding REPL.
   * [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2): Step-by-step example of using Scalding in Local mode in the REPL.
+  * [[SQL to Scalding]]. Canonical ways of translating common SQL idioms to Scalding.
+  * [[Aggregation using Algebird Aggregators]]. Continuing the SQL analogy, we see how to use composable Aggregators. 
 * [[Type-safe API Reference]]. This API is very close to the scala collections API.
 * [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
 * [[Matrix-API-Reference]] 
@@ -25,8 +26,8 @@ We highly recommend the Type-safe API, using TypedPipe, for any new code. This p
 * [[Scalding Sources]]
 * [[Scalding-Commons]]. The README of the former scalding-commons library.
 * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
-* [[SQL to Scalding]]. Canonical ways of translating common SQL idioms to Scalding.
 * [Oscar's Scalding Talk at the Hadoop Summit](http://www.slideshare.net/johnynek/scalding). Slides from Oscar's talk at the Hadoop Summit.
+* [[Upgrading to 0.9.0]] means fixing some compile issues. These [sed rules](https://gist.github.com/johnynek/6632488) may help.
 
 ## Third Party Modules
 * [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra) support for reading/writing cassandra
