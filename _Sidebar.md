@@ -36,6 +36,7 @@
 
 * [Scalding: Powerful & Concise MapReduce Programming](http://www.youtube.com/watch?v=LaAEhPoIm_A)
 * [Scalding lecture for UC Berkeley's Analyzing Big Data with Twitter class](http://blogs.ischool.berkeley.edu/i290-abdt-s12/2012/11/03/video-lecture-intro-to-scalding-by-posco-and-argyris/)
+* [Scalding REPL with Eclipse Scala Worksheets](http://youtu.be/Forl4hpg7kA)
 
 ## How-tos
 
