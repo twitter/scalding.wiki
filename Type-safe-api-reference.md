@@ -139,11 +139,11 @@ case class Book(title: String, author: String, year: Int)
 val books : TypedPipe[Book] = getBooks
 val fields : TypedPipe[(String, String, Int)] = books.map { b => (b.title, b.author, b.year) }
 //We want to group all the books based on their author
-fields.groupBy { case (title, author, year) => author }
+val byAuthor = fields.groupBy { case (title, author, year) => author }
 //Now, we have Grouped[String*, (String, String, Int)**].
 //*This String corresponds to the author.
 //**This Tuple corresponds to the original fields found on the TypedPipe named fields.
-fields.size
+byAuthor.size
 //This creates a KeyedList[String, Int], where the String corresponds to the author and the Int corresponds to the number of books that the author wrote. KeyedList objects are automatically converted to TypedPipes as needed, or you can call .toTypedPipe if you prefer.
 ```
 
