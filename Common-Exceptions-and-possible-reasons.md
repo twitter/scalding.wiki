@@ -9,7 +9,7 @@ This probably is also a jar version problem.
 
 ## java.lang.ClassNotFoundException
 1. Your classpath or jar is missing a needed class. Check your build, or perhaps the name of the job you are trying to run.  
-1. Make sure you specified the fully packaged name of the class you wish to run package.JobName nad not just JobName.
+1. Make sure you specified the fully packaged name of the class you wish to run package.JobName and not just JobName.
 
 ## java.util.zip.ZipException
    : invalid CEN header (bad signature)
