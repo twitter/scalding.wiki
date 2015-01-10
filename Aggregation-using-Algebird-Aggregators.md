@@ -22,7 +22,7 @@ trait Aggregator[-A, B, +C]  {
 
 ##Examples
 
-In this section we will use the data below to show SQL aggregate functions and how to build similar aggregate functions in Scalding.
+In this section we will use the data below to show SQL aggregate functions and how to build similar aggregate functions in Scalding. You can run these in the scalding repo by typing: `./sbt "scalding-repl/run --local"` and then use the `.dump` method to print results (or .get on `ValuePipe`s).
 
 | OrderID | OrderDate  | OrderPrice | OrderQuantity | CustomerName |
 |:-------:|:----------:|:----------:|:-------------:|:------------:|
@@ -63,6 +63,9 @@ import com.twitter.algebird.Aggregator.count
 TypedPipe.from(orders)
       .aggregate(count(_.customerName == "Smith"))
 ```
+```
+Output: 3
+```
 If you don’t specify a WHERE clause when using COUNT, your statement will simply return the total number of rows in the table
 
 ```sql
@@ -77,6 +80,9 @@ TypedPipe.from(orders)
       .aggregate(size)
 ```
 
+```
+Output: 7
+```
 You can also use aggregate functions with `Group By`.
 
 ```sql
@@ -163,6 +169,7 @@ GROUP By CustomerName
 //Scalding:
 import com.twitter.algebird.Aggregator.minBy
 
+ // Rather than using composePrepare, we could also use minBy with andThenPresent:
  val minOp = minBy[Order, Long](_.orderQuantity)
       .andThenPresent(_.orderQuantity)
 
@@ -249,8 +256,8 @@ Aggregators can be composed to perform multiple aggregation in one pass.
 ```scala
   import com.twitter.algebird.Aggregator._
 
-  val maxOp = maxBy[Order, Long](_.orderQuantity)
-  val minOp = minBy[Order, Long](_.orderPrice)
+  val maxOp = maxBy[Order, Long](_.orderQuantity).andThenPresent(_.orderQuantity)
+  val minOp = minBy[Order, Long](_.orderPrice).andThenPresent(_.orderPrice)
   val combinedMetric = maxOp.join(minOp)
 
   TypedPipe.from(orders)
