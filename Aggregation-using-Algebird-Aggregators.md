@@ -135,10 +135,9 @@ GROUP By CustomerName
 ```
 ```scala
 //Scalding:
-import com.twitter.algebird.Aggregator.maxBy
+import com.twitter.algebird.Aggregator.max
 
- val maxOp = maxBy[Order, Long](_.orderQuantity)
-      .andThenPresent(_.orderQuantity)
+val maxOp = Aggregator.max[Long].composePrepare { o: Order => o.orderQuantity }
 
  TypedPipe.from(orders)
       .groupBy(_.customerName)
