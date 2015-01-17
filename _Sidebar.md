@@ -53,8 +53,8 @@
 
 * [Scalding for the impatient](http://sujitpal.blogspot.com/2012/08/scalding-for-impatient.html)
 * [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
-* [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html)
-* [Poker collusion detection with Mahout and Scalding](http://blog.vasilrem.com/poker-collusion-detection-with-mahout-and-sca)
+* [Generating Recommendations with MapReduce and Scalding](https://blog.twitter.com/2012/generating-recommendations-with-mapreduce-and-scalding)
+* [Poker collusion detection with Mahout and Scalding](http://www.javacodegeeks.com/2012/08/mahout-and-scalding-for-poker-collusion.html)
 * [Portfolio Management in Scalding](http://www.jasq.org/2/post/2012/12/portfolio-mgmt-in-scalding.html)
 * [Find the Fastest Growing County in US, 1969-2011, using Scalding](https://gist.github.com/4696053)
 * [Mod-4 matrix arithmetic with Scalding and Algebird](https://github.com/wibiclint/mod4matrix-arithmetic/blob/master/Mod4.scala)
