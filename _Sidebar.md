@@ -48,6 +48,7 @@
 * [Using the distributed cache](https://github.com/twitter/scalding/wiki/Using-the-distributed-cache)
 * [Unit Testing Scalding Jobs](http://www.agileatwork.com/unit-testing-scalding-jobs/)
 * [TDD for Scalding](http://scalding.io/2014/07/applying-tdd-to-scalding-development/)
+* [Using counters](https://github.com/tomer-ben-david-examples/scalding-counters-example)
 
 ## Tutorials
 
