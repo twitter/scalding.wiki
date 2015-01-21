@@ -48,6 +48,7 @@ We highly recommend the Type-safe API, using TypedPipe, for any new code. This p
 * [Using the distributed cache](https://github.com/twitter/scalding/wiki/Using-the-distributed-cache)
 * [[Calling Scalding from inside your application]]
 * [Unit Testing Scalding Jobs](http://www.agileatwork.com/unit-testing-scalding-jobs/)
+* [Using counters](https://github.com/tomer-ben-david-examples/scalding-counters-example)
 
 ## Tutorials
 
