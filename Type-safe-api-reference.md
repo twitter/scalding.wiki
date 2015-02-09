@@ -244,7 +244,7 @@ These methods do not require a reduce step, but should only be used on extremely
 
 ### cross
 
-Suppose we want to send every value from one `TypedPipe[U]` to each value of a `TypedPipe[T]`. `List(1,2,3) cross List(4,5)` gives `List((1,4),(1,5),(2,4),(2,5),(3,4),(3.5))`.  The final size is `left.size * right.size`.
+Suppose we want to send every value from one `TypedPipe[U]` to each value of a `TypedPipe[T]`. `List(1,2,3) cross List(4,5)` gives `List((1,4),(1,5),(2,4),(2,5),(3,4),(3,5))`.  The final size is `left.size * right.size`.
 
 ```scala
 // Implements a cross product.  The right side should be tiny.
