@@ -28,6 +28,11 @@ val job: Execution[Iterable[(String, Long)]] =
 val counts: Map[String, Long] = job.waitFor(Config.default, Local(true)).toMap
 ```
 
+To run an Execution as a stand-alone job, see:
+
+1. [ExecutionApp](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/ExecutionApp.scala#L75) Make an `object MyExJob extends ExecutionApp` for a job you can run like a normal java application (by using java on the classname).
+2. [ExecutionJob](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/Job.scala#L441) - use this only if you have an existing tooling around launching scalding.Job subclasses.
+
 # Some rules
 1. When using Execution NEVER use `.write` or `.toPipe` (or call any method that takes an implicit flowDef). Instead use `.writeExecution`, `.toIterableExecution`, or `.forceToDiskExecution`. (see [scaladocs](http://twitter.github.io/scalding/#com.twitter.scalding.Execution)).
 
