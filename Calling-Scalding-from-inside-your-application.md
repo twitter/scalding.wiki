@@ -36,7 +36,7 @@ To run an Execution as a stand-alone job, see:
 # Some rules
 1. When using Execution NEVER use `.write` or `.toPipe` (or call any method that takes an implicit flowDef). Instead use `.writeExecution`, `.toIterableExecution`, or `.forceToDiskExecution`. (see [scaladocs](http://twitter.github.io/scalding/#com.twitter.scalding.Execution)).
 
-2. Avoid calling `.waitFor` or `.run` AS LONG AS POSSIBLE. Try to compose your entire job into on large Execution using `.zip` or `.flatMap` to combine `Executions`. `waitFor` is the same as `run` except it waits on the future.
+2. Avoid calling `.waitFor` or `.run` AS LONG AS POSSIBLE. Try to compose your entire job into on large Execution using `.zip` or `.flatMap` to combine `Executions`. `waitFor` is the same as `run` except it waits on the future. There will be 1 (and should be only 1) calling to .waitFor or .run in each Execution App/Job.
 
 3. Only mutate vars or perform side effects using `.onComplete`. If you `run` the result of `onComplete`, your function you pass will be run when the result up to that point is available and you will get the `Try[T]` for the result. Avoid this if possible. It is here to deal with external IO, or existing APIs, and designed for experts that are comfortable using .onComplete on scala Futures (which is all this method is doing under the covers).
 
