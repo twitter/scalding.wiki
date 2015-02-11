@@ -520,11 +520,13 @@ When in doubt, choose `joinWithSmaller` and optimize if that step seems to be ta
 
 <a name="joinWithSmaller" href="#wiki-joinWithSmaller">#</a> pipe1.<b>joinWithSmaller</b>(<i>fields</i>, <i>pipe2</i>)
 
-Joins two pipes on a specified set of fields. Use this when `pipe2` has fewer rows than `pipe1`.
+Joins two pipes on a specified set of fields. Use this when `pipe2` has fewer values per key than `pipe1`.
 
 ```scala
-// `people` is a large pipe with a "birthCityId" field. 
-// Join it against the smaller `cities` pipe, which contains an "id" field.
+// `people` is a pipe with a "birthCityId" field.
+// It is "larger" because there are many people and many share the same birthCityId
+// Join it against the `cities` pipe, which contains an "id" field.
+// Cities is "smaller" because it has a smaller number of values per id (in this case 1)
 val peopleWithBirthplaces = people.joinWithSmaller('birthCityId -> 'id, cities)
 
 // Join on both city.id and state.id
@@ -533,11 +535,13 @@ val peopleWithBirthplaces = people.joinWithSmaller( ('birthCityId , 'birthStateI
 
 <a name="joinWithLarger" href="#wiki-joinWithLarger">#</a> pipe1.<b>joinWithLarger</b>(<i>fields</i>, <i>pipe2</i>)
 
-Joins two pipes on a specified set of fields. Use this when `pipe2` has more rows than `pipe1`.
+Joins two pipes on a specified set of fields. Use this when `pipe2` has more values per key than `pipe1`.
 
 ```scala
-// `cities` is a small pipe with an "id" field. 
-// Join it against the larger `people` pipe, which contains a "birthCityId" field.
+// `cities` is a pipe with an "id" field. 
+// `cities` is "smaller" because it has a smaller number of values per id (in this case 1)
+// Join it against the `people` pipe, which contains a "birthCityId" field.
+// `people` is "larger" because there are many people and many share the same birthCityId
 val peopleWithBirthplaces = cities.joinWithLarger('id -> 'birthCityId, people)
 ```
 
