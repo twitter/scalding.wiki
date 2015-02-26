@@ -237,7 +237,7 @@ val tpipe: TypedPipe[(K, (V, W))] = myJoin.toTypedPipe
 
 ### Joining multiple streams
 Since `CoGrouped` is `CoGroupable` it is perfectly legal to do `a.join(b).join(c).leftJoin(d).outerJoin(e)` and it will run in one map/reduce job, but the value type will be a bit ugly:
-`(Option[(((A, B), C), Option[D])], Option[E])`. To make this cleaner, in scalding 0.12 we introduce the `MultiJoin` object. `MultiJoin(a, b, c, d)` does an inner join with a value tuple of `(A, B, C, D)` as you might expect. You can also do `MultJoin.left` or `MultiJoin.outer`.
+`(Option[(((A, B), C), Option[D])], Option[E])`. To make this cleaner, in scalding 0.12 we introduce the `MultiJoin` object. `MultiJoin(a, b, c, d)` does an inner join with a value tuple of `(A, B, C, D)` as you might expect. You can also do `MultiJoin.left` or `MultiJoin.outer`.
 
 ### Map-side (replicated) joins:
 These methods do not require a reduce step, but should only be used on extremely small arguments since each mapper will read the entire argument to do the join.
