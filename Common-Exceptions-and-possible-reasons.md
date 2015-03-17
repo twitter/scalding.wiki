@@ -11,6 +11,9 @@ This probably is also a jar version problem.
 1. Your classpath or jar is missing a needed class. Check your build, or perhaps the name of the job you are trying to run.  
 1. Make sure you specified the fully packaged name of the class you wish to run package.JobName and not just JobName.
 
+## java.lang.UnsupportedClassVersionError
+You have compiled your code with a later version of javac/scalac than is supported by the java vm you are attempting to run with. You need to either downgrade the compiler or upgrade the java installation.
+
 ## java.util.zip.ZipException
    : invalid CEN header (bad signature)
 
