@@ -212,6 +212,13 @@ Q) What happens if I get OutOfMemoryErrors when running "sbt assembly"?
 A) Create ~/.sbtconfig with these options:
     SBT_OPTS="-XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled -XX:PermSize=256M -XX:MaxPermSize=512M"
 
+Q) What should I do if I get "value compare is not a member of object Integer" when running "./sbt compile"?
+
+A) You're probably using Java 6 instead of Java 7.  You can specify which version of Java SBT should use by passing it the `-java-home` option.  For example, on a Mac you're SBT command might look something like:
+
+```
+./sbt -java-home /Library/Java/JavaVirtualMachines/<insert folder name of desired JVM version>/Contents/Home/
+```
 
 # Contributing code
 
