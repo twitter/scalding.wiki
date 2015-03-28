@@ -139,8 +139,6 @@ This creates a symlink to the `scald.rb` script in your `$HOME/bin/` directory (
 
 See [[scald.rb]] for more information, including instructions on how to set up the script to run jobs remotely.
 
-For an alternative based on Leiningen, see [https://github.com/masverba/scalding-on-leiningen](https://github.com/masverba/scalding-on-leiningen).
-
 ## Next Steps
 
 You now know the basics of Scalding! To learn more, check out the following resources:
