@@ -445,7 +445,7 @@ In this example, we first sort by 'CountNewBorns, then by 'CityName and finally 
 
 Override the number of reducers used in the groupBy. Useful when outputting fewer files is desired.
 ```scala
-groupBy('key) {
+pipe.groupBy('key) {
     _.sortBy('count).reverse.reducers(6)
 }
 ```
