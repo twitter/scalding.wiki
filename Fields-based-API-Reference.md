@@ -437,14 +437,18 @@ val TopBirthPlaces=peoplePipe
 .flattenTo[(Long,String,String)]('top -> ('CountNewBorns, 'CityName, 'StateName)) //flatenTo as oppose to just flatten to exclude the intermediate top tuple.  
 }
 ```
-In this example, we first sort by 'CountNewBorns, then by 'CityName and finally by'StateName. Since it is decreasing order, the entry with most new borns will be the first one. All the fields are stored as a tuple in the 'top field, which we then flatten to get the original fields.
+In this example, we first sort by 'CountNewBorns, then by 'CityName and finally by'StateName. Since it is in decreasing order, the entry with most newborns will be the first one. All the fields are stored as a tuple in the 'top field, which we then flatten to get the original fields.
 
 ### reducers
 
 <a name="reducers" href="#wiki-reducers">#</a> group.<b>reducers</b>(<i>number</i>)
 
-Override the number of reducers used in the groupBy.
-
+Override the number of reducers used in the groupBy. Useful when outputting fewer files is desired.
+```scala
+groupBy('key) {
+    _.sortBy('count).reverse.reducers(6)
+}
+```
 ### Chained group operations
 
 Chain together multiple GroupBuilder operations to apply different reductions to different fields:
