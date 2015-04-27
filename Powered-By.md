@@ -27,4 +27,4 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 | <a href="http://www.thesearchparty.com/">The Search Party</a> | The Search Party is using Scalding to build production machine learning libraries for clustering, recommendation and text analysis of recruitment related data. Scalding is a breath of fresh air! | |
 | <a href="http://www.opower.com/">Opower</a> | Opower uses Scalding and [KijiExpress](https://github.com/kijiproject/kiji-express) to analyze the world's energy data and extract machine learning-based insights that power behavior change.  | |
 | <a href="http://www.barclays.co.uk//">Barclays</a> | Barclays uses Scalding for Data Warehousing, ETL and data tranformation into columnar (query optimized) data formats.  | |
-| <a href="http://www.devsisters.com/"Devsisters</a> | Devsisters uses Scalding for game log analysis (<a href="https://github.com/twitter/scalding/issues/1264">1264</a>) | |
+| <a href="http://www.devsisters.com/">Devsisters</a> | Devsisters uses Scalding for game log analysis (<a href="https://github.com/twitter/scalding/issues/1264">1264</a>) | |
