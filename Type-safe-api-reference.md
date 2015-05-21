@@ -336,7 +336,7 @@ check the [aggregator](https://github.com/twitter/scalding/wiki/Aggregation-usin
 
 ### foldLeft and fold
 ```scala
-def foldLeft[U](init: U)(fn: (U, V) => V): KeyedListLike[K, U]
+def foldLeft[U](init: U)(fn: (U, V) => U): KeyedListLike[K, U]
 ```
 foldLeft is used where you might make a loop in some language. U is the some state you are updating every time you see a new value V.  An example might be training a model on some data. U is your model. V are you data points. Your fn looks like:  ```foldLeft(defaultModel) { (model, data) => updateModel(model, data) }```.
 
