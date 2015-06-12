@@ -183,7 +183,7 @@ group.mapValues { values => mappingFunction(values) }
 ```
 
 ## Joining/CoGrouping
-These are all methods on ```CoGroupable[K, V]```. ```TypedPipe[K, V]```, ```Grouped[K, V]``` and even ```CoGrouped[K, V]``` are CoGroupable. If possible, put the CoGroupable with the fewest values per key on the right; this improves performance, but correctness is not impacted. In extreme cases failure to do so can lead to OutOfMemoryError's. First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
+These are all methods on ```CoGroupable[K, V]```. ```TypedPipe[K, V]```, ```Grouped[K, V]``` and even ```CoGrouped[K, V]``` are CoGroupable. If possible, put the CoGroupable with the most values per key on the left; this greatly improves performance, but correctness is not impacted. In extreme cases failure to do so can lead to OutOfMemoryError's. First, we group the pipe by key of type `K` to get Grouped[K, V]. Then, we join with another group of the same key `K`, for example Grouped[K, W].
 
 ### join (inner-join)
 ```scala
