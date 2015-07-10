@@ -28,13 +28,13 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
   * [[Type-safe API Reference]]. This API is very close to the scala collections API.
   * [[REPL Reference]]
   * [[Matrix-API-Reference]]
-  * [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.
-  We highly recommend the Type-safe API, using TypedPipe, for any new code. This page also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
   * [[Scalding Sources]]
   * [[Scalding-Commons]]. The README of the former scalding-commons library.
   * [[Rosetta Code]]. A collection of MapReduce tasks translated (from Pig, Hive, Cascalog, MapReduce Streaming, etc.) into Scalding.
   * [Oscar's Scalding Talk at the Hadoop Summit](http://www.slideshare.net/johnynek/scalding). Slides from Oscar's talk at the Hadoop Summit.
   * [[Upgrading to 0.9.0]] means fixing some compile issues. These [sed rules](https://gist.github.com/johnynek/6632488) may help.
+  * **DEPRECATED**: [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.
+  We highly recommend the Type-safe API, using TypedPipe, for any new code. This page also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
 
 ## Third Party Modules
 * [Scalding-cassandra](https://github.com/sonarme/scalding-cassandra) support for reading/writing cassandra
