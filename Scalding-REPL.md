@@ -2,9 +2,6 @@ In addition to production batch jobs, Scalding can be run interactively to help 
 
 The Tutorial will walk through using the REPL in depth. Users already familiar with Scalding may wish to skip to the summary of REPL functionality below.
 
-# Interactive Scalding 
-Overview of REPL-specific features, for users already familiar with Scalding. *New users should go to the Tutorial below.*
-
 ## Quick Start
 Starting up the REPL in local mode is as easy as:
 
