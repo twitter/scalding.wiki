@@ -1,9 +1,4 @@
-## Five minute REPL walk through
-To get a feel for scalding, assuming you have git and java installed, try the [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2) which shows how to use Scalding step by step to learn about the book's text.
-
-After that, you can follow this guide to create your first Job outside of the REPL and run it.
-
-## Preliminaries for making your first Job
+## Installation
 
 To get started with Scalding, first clone the [Scalding repository](https://github.com/twitter/scalding) on Github:
 
