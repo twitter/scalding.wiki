@@ -79,6 +79,8 @@ override def config(implicit m: Mode): Map[AnyRef,AnyRef] = {
 
 ### What if I have more than 22 fields in my data-set?
 
+**Warning: this answer refers to the DEPRECATED Fields API.**
+
 Many of the examples (e.g. in the `tutorial/` directory) show that the fields argument is specified as a Scala Tuple when reading a delimited file. However Scala Tuples are currently limited to a maximum of 22 elements. To read-in a data-set with more than 22 fields, you can use a List of Symbols as fields specifier. E.g.
 
 ```
