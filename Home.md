@@ -18,6 +18,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
     * [[Getting Started]]
     * [[Scalding REPL]]: Learning is better when it's interactive. This tutorial shows off how to interact with your data using the Scalding REPL.
     * [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2): Step-by-step example of using Scalding in Local mode in the REPL.
+    * [[Intro to Scalding Jobs]]
   * Intermediate
     * [[Aggregation using Algebird Aggregators]]. Continuing the SQL analogy, we see how to use composable Aggregators.
     * [[SQL to Scalding]]. Canonical ways of translating common SQL idioms to Scalding.
