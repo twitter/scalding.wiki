@@ -26,6 +26,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
     * [Getting Started with the Matrix library](https://github.com/twitter/scalding/wiki/Introduction-to-Matrix-Library)
 * Reference/Other
   * [[Type-safe API Reference]]. This API is very close to the scala collections API.
+  * [[REPL Reference]]
   * [[Matrix-API-Reference]]
   * [[Fields-based API Reference]]. This is the original, Cascading DSL API to scalding using a named tuple model.
   We highly recommend the Type-safe API, using TypedPipe, for any new code. This page also contains many example code snippets illustrating each Scalding function.  See [[Field Rules]] for more on Fields.
