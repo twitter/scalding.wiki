@@ -59,6 +59,8 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 
 ## Tutorials
 
+NOTE: all of the following tutorials use the Fields API, which is deprecated
+
 * [Scalding for the impatient](http://sujitpal.blogspot.com/2012/08/scalding-for-impatient.html) great set of tutorials on using scalding walking through simple to more complex examples (including TF-IDF).
 * [Movie Recommendations and more in MapReduce and Scalding](http://blog.echen.me/2012/02/09/movie-recommendations-and-more-via-mapreduce-and-scalding/)
 * [Generating Recommendations with MapReduce and Scalding](http://engineering.twitter.com/2012/03/generating-recommendations-with.html), a shorter version of the above post.
