@@ -12,7 +12,7 @@ val u: Unit = job.waitFor(Config.default, Local(true))
 
 // Or for Hadoop:
 val jobConf = new JobConf
-val u: Unit = job.waitFor(Config.hadoopWithDefaults(jobConf), Hdfs(jobConf, true))
+val u: Unit = job.waitFor(Config.hadoopWithDefaults(jobConf), Hdfs(true, jobConf))
 // If you want to be asynchronous, use run instead of waitFor and get a Future in return
 ```
 For testing or cases where you aggregate data down to a manageable level, `.toIterableExecution` on TypedPipe is very useful:
