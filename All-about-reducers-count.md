@@ -2,7 +2,7 @@ Finding the right number of reducers for a flow, or part of it, is a very import
 
 By default, Scalding reads the "mapred.reduce.tasks" JobConf's value as the number of reducers used throughout *the whole flow*. If not present, it defaults to the value of 1.
 
-Job developer may specify a number of reducers for each aggregation results using the withReducer method on *Grouped instances.
+Job developer may specify the number of reducers for each aggregation results using the withReducer method on *Grouped instances.
 
 ## Reducers number estimation
 Scalding can optionally be instrumented to estimate the ideal number of reducers *at each step of the flow* using the facilities located in the [reducer_estimation](http://twitter.github.io/scalding/index.html#com.twitter.scalding.reducer_estimation.package) package.
@@ -21,7 +21,7 @@ A programmatically approach is also provided:
       ...
     }
 
-Whether estimators computed value takes precedence over programatically defined reducers number may be stated with
+Whether estimators computed value takes precedence over programmatically defined reducers number may be stated with
 
 `-Dscalding.reducer.estimator.override=boolean`  Defaults to false
 
@@ -29,7 +29,7 @@ Whether estimators computed value takes precedence over programatically defined 
 Scalding comes with two built-in ReducersEstimators implementations:
 - [InputSizeReducerEstimator](http://twitter.github.io/scalding/index.html#com.twitter.scalding.reducer_estimation.InputSizeReducerEstimator) computes the number of reducers based on input size and a fixed "bytesPerReducer" value.
 It can be set by passing `-Dscalding.reducer.estimator.bytes.per.reducer=12345` Defaults to 8GB
-- [RatioBasedEstimator](http://twitter.github.io/scalding/index.html#com.twitter.scalding.reducer_estimation.RatioBasedEstimator) computes the average ratio of mapper bytes to reducer bytes of previous steps and use that to scale the estimate produced by InputSizeReducerEstimator. 
+- [RatioBasedEstimator](http://twitter.github.io/scalding/index.html#com.twitter.scalding.reducer_estimation.RatioBasedEstimator) computes the average ratio of mapper bytes to reducer bytes of previous steps and uses that to scale the estimate produced by InputSizeReducerEstimator. 
 RatioBasedEstimator optionally ignores history items whose input size is drastically different than the current job.
 The `-Dscalding.reducer.estimator.input.ratio.threshold=float` parameter specifies the lower bound on allowable input size ratio. Defaults to 0.10 (10%), which sets the upper bound to 10x.
 The number of historical steps used for the computation can be set with
