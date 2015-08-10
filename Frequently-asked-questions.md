@@ -33,7 +33,7 @@ You want to use `GroupBuilder.scanLeft`.  A `scanLeft` is like a `foldLeft` exce
 You can't do that.  Instead you should use RichPipe.crossWithTiny to efficiently do a cartesian product of a small set of values to a larger set.  The small set might be a single output, from say `pipe.groupAll { _.size }`.  Alternatively, you might kick off a subsequent job in `Job.next`, and use `Source.readAtSubmitter` to read the value before you get going (or even in `Job.next` to see if you need to kick off the next job).
 
 ### How do I make simple records for use in my scalding job?
-We recommend cases classes **defined outside of your Job**. Case classes defined inside your job capture an $outer member variable that references the job that is wasteful for serialization. If you have a use case this doesn't cover, email the cascading-user list or mention [@scalding](http://twitter.com/scalding). Dealing with serialization issues well in systems like Hadoop is tricky, and we're still improving our approaches.
+We recommend cases classes **defined outside of your Job**. Case classes defined inside your job capture an $outer member variable that references the job that is wasteful for serialization. If you are having stack overflows during case class serialization this is likely your problem. If you have a use case this doesn't cover, email the cascading-user list or mention [@scalding](http://twitter.com/scalding). Dealing with serialization issues well in systems like Hadoop is tricky, and we're still improving our approaches.
 
 See the [discussion on cascading-user](https://groups.google.com/forum/?fromgroups#!topic/cascading-user/kjpohwyC03Y).
 
