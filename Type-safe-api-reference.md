@@ -23,7 +23,7 @@ val lines : TypedPipe[String] = TypedPipe.from(TextLine("hello.txt"))
 // do word count
 lines.flatMap(_.split("\\s+"))
   .groupBy { identity }
-  .sum
+  .size
   .write(TypedTsv[(String, Long)]("output"))
 
 // reverse all lines in the file
