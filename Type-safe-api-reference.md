@@ -22,7 +22,7 @@ val lines : TypedPipe[String] = TypedPipe.from(TextLine("hello.txt"))
 
 // do word count
 lines.flatMap(_.split("\\s+"))
-  .group
+  .groupBy { identity }
   .sum
   .write(TypedTsv[(String, Long)]("output"))
 
@@ -30,14 +30,6 @@ lines.flatMap(_.split("\\s+"))
 val reversedLines : TypedPipe[String] = lines.map(_.reverse)
 reversedLines.write(TypedTsv[String]("output.tsv"))
 ```
-
-The above example generates the following error
-```
-<console>:18: error: Cannot prove that String <:< (K, V).
-              lines.flatMap(_.split("\\s+")) .group .sum .write(TypedTsv[(String, Long)]("output"))
-                                              ^
-```
-The problem appears to be that you are running the group function on a TypedPipe[String] when it expects a TypedPipe[(K,V)]. Essentially you need a pipe of tuples in order to group.
 
 In the above example we show the preferred way to get a `TypedPipe` — using `TypedPipe.from()`, and then demonstrate running a map operation and writing out to a typed sink (`TypedTsv`).
 
