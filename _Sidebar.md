@@ -20,7 +20,7 @@
 * [[Scalding-Commons]]
 * [[Rosetta Code]]
 * [[SQL to Scalding]]
-* [Oscar's Scalding Talk at the Big Data Scala Meetup](http://dl.dropbox.com/u/10506/scalding/Scalding%20Talk.pdf)
+
 
 ## Matrix API
 
