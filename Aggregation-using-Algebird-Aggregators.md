@@ -308,8 +308,8 @@ you can join up to 22 `aggregators` by using `GeneratedTupleAggregator`. Example
    val sum = sumAfter[Order, Long](_.orderPrice)
    val moments = Moments.aggregator.composePrepare[Order](_.orderPrice.toDouble)
 
-   val multiAggregator = GeneratedTupleAggregator
-      .from4(maxOp, minOp, sum, moments)
+   // MultiAggregator is shorthand for GeneratedTupleAggregator.from4 
+   val multiAggregator = MultiAggregator(maxOp, minOp, sum, moments)
       .andThenPresent {
         case (mmax, mmin, ssum, moment) => 
               (mmax.orderPrice, mmin.orderPrice, ssum, moment.count, moment.mean, moment.stddev)
