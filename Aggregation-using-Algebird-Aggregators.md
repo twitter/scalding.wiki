@@ -274,7 +274,7 @@ composition can also be used to combine two or more aggregators to derive a new 
 
 ```scala
  import com.twitter.algebird.Aggregator._
- import Aggregator.{ prepareMonoid => sumAfter }
+ import com.twitter.algebird.Aggregator.{ prepareMonoid => sumAfter }
 
  val sumAggregator = sumAfter[Order, Long](_.orderQuantity)
  val sizeAggregator = size
@@ -301,7 +301,7 @@ you can join up to 22 `aggregators` by using `GeneratedTupleAggregator`. Example
 ```scala
    import com.twitter.algebird.Aggregator._
    import com.twitter.algebird.{GeneratedTupleAggregator, MomentsAggregator, Moments }
-   import Aggregator.{ prepareMonoid => sumAfter }
+   import com.twitter.algebird.Aggregator.{ prepareMonoid => sumAfter }
 
    val maxOp = maxBy[Order, Long](_.orderPrice)
    val minOp = minBy[Order, Long](_.orderPrice)
