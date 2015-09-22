@@ -117,7 +117,7 @@ GROUP BY CustomerName
 ```
 ```scala
 //Scalding:
-import Aggregator.{ prepareMonoid => sumAfter }
+import com.twitter.algebird.Aggregator.{ prepareMonoid => sumAfter }
 
 TypedPipe.from(orders)
       .groupBy(_.customerName)
