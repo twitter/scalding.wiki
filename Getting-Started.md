@@ -6,9 +6,9 @@ To get started with Scalding, first clone the [Scalding repository](https://gith
 
 Next, build the code using [sbt](https://github.com/sbt/sbt) (a standard Scala build tool). Make sure you have Scala (download [here](http://www.scala-lang.org/downloads), see scalaVersion in project/Build.scala for the correct version to download), and run the following commands:
 
-    sbt update
-    sbt test     # runs the tests; if you do 'sbt assembly' below, these tests, which are long, are repeated
-    sbt assembly # creates a fat jar with all dependencies, which is useful when using the scald.rb script
+    ./sbt update
+    ./sbt test     # runs the tests; if you do 'sbt assembly' below, these tests, which are long, are repeated
+    ./sbt assembly # creates a fat jar with all dependencies, which is useful when using the scald.rb script
 
 Now you're good to go!
 
