@@ -24,3 +24,6 @@ You can find the published versions [here](http://mvnrepository.com/artifact/org
 
 Scala's IDE support is generally not as strong as Java's, but there are several options that some people prefer. Both Eclipse and IntelliJ have plugins that support Scala syntax. To generate a project file for Scalding in Eclipse, refer to [this](https://github.com/typesafehub/sbteclipse/) project, and for IntelliJ files, [this](https://github.com/mpeltonen/sbt-idea) (note that with the latter, the 1.1 snapshot is recommended).
 
+## Reading material
+
+For a quick introduction into Scalding, design patterns, TDD and connecting with external systems refer to this book [Programming MapReduce with Scalding](http://www.amazon.com/Programming-MapReduce-Scalding-Antonios-Chalkiopoulos/dp/1783287012). You can code examples presented in the book [here](https://github.com/scalding-io/ProgrammingWithScalding)  
