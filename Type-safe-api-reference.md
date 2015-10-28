@@ -170,7 +170,7 @@ group.keys
 //Creates a TypedPipe[K] consisting of the keys in the (key, value) pairs of group.
 group.values 
 //Creates a TypedPipe[V] consisting of the values in the (key, value) pairs of group.
-group.mapValues { values => mappingFunction(values) } 
+group.mapValues { value => mappingFunction(value) } 
 //Creates a Grouped[K, V'], where the keys in the (key, value) pairs of group are unchanged, but the values are changed to V'.
 ```
 
