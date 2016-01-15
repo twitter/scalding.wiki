@@ -19,6 +19,23 @@ You have compiled your code with a later version of javac/scalac than is support
 
 This is the jar file exceeding 64k problem. The solution is to use --bundle option of scald.rb.
 
+## java.lang.NullPointerException
+
+    Caused by: java.lang.NullPointerException
+	at cascading.scheme.Scheme.setSourceFields(Scheme.java:166)
+	at cascading.scheme.Scheme.<init>(Scheme.java:108)
+	at ...my class initialization ...
+	at ...my class initialization ...
+	at ...my class initialization ...
+	... 10 more
+
+This null pointer occurs during initialization of classes: `Scheme<init>` refers to the initialization of static members in the `Scheme` class. A NullPointerException during the initialization of a class often happens because it references static fields in another class, which has not been initialised yet. This can be difficult to solve because Java has no way to specify the order in which classes are initialized. In my case I had:
+
+    import cascading.tuple.Fields;
+    var fields = Fields.ALL
+
+And I was passing the `fields` into the `Scheme` initialization. Writing directly `Fields.ALL` instead of using the variable `fields` solved the problem.
+
 ## cascading.flow.planner.PlannerException
 Cascading requires all sources to have final sinks on disk. 
 This exception happens when you miss an output for an input.
