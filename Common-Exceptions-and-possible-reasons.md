@@ -42,6 +42,8 @@ This exception happens when you miss an output for an input.
 
 It also could signify an attempt to write an unserializable datatype.
 
+This exception could also be triggered by creating a non-lazy Finagle client.
+
 ## com.twitter.scalding.InvalidSourceException
 This happens when data is missing from the path you provied.
 
