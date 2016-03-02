@@ -24,6 +24,7 @@ val lines : TypedPipe[String] = TypedPipe.from(TextLine("hello.txt"))
 lines.flatMap(_.split("\\s+"))
   .groupBy { identity }
   .size
+  .toTypedPipe
   .write(TypedTsv[(String, Long)]("output"))
 
 // reverse all lines in the file
