@@ -166,3 +166,12 @@ scalding$ ./sbt assembly
 # then launch the REPL
 scalding$ ./scripts/scald.rb --repl --hdfs
 ```
+
+You can perform basic filesystem operations such as cat, ls, etc provided by Hadoop's FsShell without leaving Scalding REPL. Instead of invoking `hadoop fs <command>` in a separate shell you can call `fsShell("<command>")` right in the REPL:
+
+```scala
+scalding> fsShell("-ls metrics")
+Found 1 items
+drwxr-xr-x   - testuser testgroup          0 2015-12-08 00:38 metrics/2015
+res6: Int = 0
+```
