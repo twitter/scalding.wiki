@@ -5,7 +5,7 @@ Scalding uses `implicit Ordering[K]` instances to do the sort for keys. If your 
 import com.twitter.scalding.serialization.macros.impl.BinaryOrdering._`
 ```
 If you are working with [scrooge](https://github.com/twitter/scrooge) thrift data, you might *instead* use:
-```
+```scala
 import com.twitter.scalding.thrift.macros.Macros._
 ```
 from the `scalding-thrift-macros` package.
