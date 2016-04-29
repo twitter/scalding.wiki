@@ -2,7 +2,7 @@
 
 Scalding uses `implicit Ordering[K]` instances to do the sort for keys. If your key type is a case class, primitive, collection, or recursion of these types you can automatically generate the `Ordering` using a macro:
 ```scala
-import com.twitter.scalding.serialization.macros.impl.BinaryOrdering._`
+import com.twitter.scalding.serialization.macros.impl.BinaryOrdering._
 ```
 If you are working with [scrooge](https://github.com/twitter/scrooge) thrift data, you might *instead* use:
 ```scala
