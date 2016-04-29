@@ -28,6 +28,7 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 * Reference/Other
   * [[Type-safe API Reference]]. This API is very close to the scala collections API.
   * [[REPL Reference]]
+  * [[Automatic Orderings, Monoids and Arbitraries]]: using macros to automatically generate needed Ordering, Moniod, Semigroup or Arbitrary instances for case classes and scala collections.
   * [[Matrix-API-Reference]]
   * [[Scalding Sources]]
   * [[Scalding-Commons]]. The README of the former scalding-commons library.
