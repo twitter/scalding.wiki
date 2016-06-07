@@ -45,7 +45,7 @@ It also could signify an attempt to write an unserializable datatype.
 This exception could also be triggered by creating a non-lazy Finagle client.
 
 ## com.twitter.scalding.InvalidSourceException
-This happens when data is missing from the path you provied.
+This happens when data is missing from the path you provided.
 
 ## java.lang.RuntimeException: Please only provide a single value for --some input key here
 Try putting quotes around your input value
