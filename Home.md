@@ -5,9 +5,9 @@ Scalding is built on top of [Cascading](http://www.cascading.org/), a Java libra
 *Need a suggestion for where to start?* Try the [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2) which shows how to use Scalding step by step to learn about the book's text.
 
 ## Getting help
-* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user). We are using this Google Group for Scalding questions as well.
+* [Scalding Google Group](https://groups.google.com/forum/#!forum/scalding-dev).
 * [@Scalding on Twitter](http://twitter.com/scalding)
-* [IRC: #scalding on freenode](http://webchat.freenode.net/?channels=scalding)
+* [Scalding Gitter](https://gitter.im/twitter/scalding)
 * [[Frequently Asked Questions]]
 
 ## Documentation
