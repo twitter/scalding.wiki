@@ -2,8 +2,9 @@
 
 ## Getting help
 
-* [Cascading Google Group](https://groups.google.com/forum/?fromgroups#!forum/cascading-user)
+* [Scalding Google Group](https://groups.google.com/forum/#!forum/scalding-dev)
 * [@Scalding on Twitter](http://twitter.com/scalding)
+* [Scalding on Gitter](https://gitter.im/twitter/scalding)
 * [[Frequently Asked Questions]]
 
 ## Documentation
@@ -12,14 +13,14 @@
 * [[Getting Started]]
   * [[Scalding REPL]]
   * [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2)
-* [[Fields-based API Reference]]
-  * [[Field Rules]]
 * [[Type-safe API Reference]]
+* [[SQL to Scalding]]
 * [[Building Bigger Platforms With Scalding]]
 * [[Scalding Sources]]
 * [[Scalding-Commons]]
 * [[Rosetta Code]]
-* [[SQL to Scalding]]
+* [[Fields-based API Reference]] (deprecated)
+  * [[Field Rules]]
 
 
 ## Matrix API
