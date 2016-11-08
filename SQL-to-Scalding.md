@@ -187,11 +187,11 @@ pwagle-> group by state;
 ```
 **Scalding**
 ```scala
-scala> salesPipe.map{x => (x.state, (1, Set(x.name), x.sale))}.group.sum.dump
+scala> salesPipe.map{x => (x.state, (1, Set(x.name), x.sale))}.sumByKey.dump
 (CA,(2,Set(A),80))
 (VA,(1,Set(B),15))
 
-scala> salesPipe.map{x => (x.state, (1, Set(x.name), x.sale))}.group.sum.map{ case (state, (count, set, sum)) => (state, (count, set.size, sum))}.dump
+scala> salesPipe.map{x => (x.state, (1, Set(x.name), x.sale))}.sumByKey.mapValues{ case (count, set, sum) => (count, set.size, sum)}.dump
 (CA,(2,1,80))
 (VA,(1,1,15))
 
