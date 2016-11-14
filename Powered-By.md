@@ -2,7 +2,8 @@ Want to be added to this page? Send a tweet to [@scalding](https://twitter.com/s
 
 | **Company** | **Scalding Use Case** | **Code** |
 |:------------|:----------------------|:---------|
-| <a href="https://twitter.com">Twitter</a> | We use Scalding often, for everything from custom ad targeting algorithms, market insight, click prediction, traffic quality to PageRank on the Twitter graph. We hope you will use it too! | - | 
+| <a href="https://twitter.com">Twitter</a> | We use Scalding often, for everything from custom ad targeting algorithms, market insight, click prediction, traffic quality to PageRank on the Twitter graph. We hope you will use it too! | - |
+| <a href="http://www.spotify.com">Spotify</a> | We use Scalding for almost everything including music recommendation features like [Discover Weekly](https://www.spotify.com/us/discoverweekly/) & Release Radar, key business metrics, analytics and music catalogue processing. | - | 
 | <a href="http://etsy.com">Etsy</a> | We're starting to use Scalding alongside the JRuby Cascading stack described <a href="http://codeascraft.etsy.com/2010/02/24/analyzing-etsys-data-with-hadoop-and-cascading/">here</a>. More to come as we use it further. | - |
 | <a href="http://www.ebay.com">eBay</a> | We use Scalding in our Search organization for ad-hoc data analysis jobs as well as more mature data pipelines that feed our production systems. | - |
 | <a href="http://snowplowanalytics.com">Snowplow Analytics</a> | Our data validation & enrichment process for event analytics is built on top of Scalding. | [GitHub](https://github.com/snowplow/snowplow/tree/master/3-enrich/hadoop-etl) |
