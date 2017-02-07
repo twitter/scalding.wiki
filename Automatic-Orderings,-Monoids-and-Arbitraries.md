@@ -28,7 +28,7 @@ import com.twitter.algebird.macros.caseclass._ // get the algebras if all the el
 ```
 If you add then `algebird-test` package to your dependencies you can also access:
 ```scala
-import com.twitter.algebird.ArbitraryCaseClassMacro
+import com.twitter.algebird.macros.ArbitraryCaseClassMacro
 
 case class Foo(i: Int, s: String)
 implicit val fooArb: Arbitrary[Foo] = ArbitraryCaseClassMacro.arbitrary[Foo]
