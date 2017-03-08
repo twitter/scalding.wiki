@@ -3,7 +3,7 @@ Scalding sources are how you get data into and out of your scalding jobs. There 
   * `line` contains the text in the given line
   * `offset` contains the byte offset of the given line within `filename`
 
-* To read or write a tab or comma-separated values file use `TypedText.tsv` and `TypedText.csv` respectively.
+* To read or write a tab or comma-separated values file use `TypedText.tsv` and `TypedText.csv` respectively. Source [here](https://github.com/twitter/scalding/blob/develop/scalding-core/src/main/scala/com/twitter/scalding/source/TypedText.scala).
 
   Example:
 
