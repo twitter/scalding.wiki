@@ -3,9 +3,20 @@ Scalding sources are how you get data into and out of your scalding jobs. There 
   * `line` contains the text in the given line
   * `offset` contains the byte offset of the given line within `filename`
 
-* To read or write a tab- or comma-separated values file, use `Tsv` or `Csv`.
-  * When reading a `Tsv` or `Csv`, Scalding will choose field names based on the input file's headers.
-  * When writing a `Tsv` or `Csv`, Scalding will write out headers with the field names.
+* To read or write a tab or comma-separated values file use `TypedText.tsv` and `TypedText.csv` respectively.
+
+  Example:
+
+```
+    import com.twitter.scalding.source.TypedText
+
+    TypedText.tsv[(String, Int)]("input")
+      .map {
+        case (name, age) =>
+          s"$name is $age years old"
+      }
+```
+
 
 * To create a pipe from data in a Scala `Iterable`, use the `IterableSource`.  For example, `IterableSource(List(4,8,15,16,23,42), 'foo)` will create a pipe with a field `'foo`.  `IterableSource` is especially useful for unit testing.
 
