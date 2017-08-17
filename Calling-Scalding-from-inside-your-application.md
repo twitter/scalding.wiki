@@ -1,4 +1,5 @@
-Starting in scalding 0.12, there is a clear API for doing this. See `Execution[T]`, which describes a set of map/reduce operations that when executed return a `Future[T]`. See the [scaladocs for Execution](http://twitter.github.io/scalding/#com.twitter.scalding.Execution). Below is an example.
+Starting in scalding 0.12, there is a clear API for doing this. See `Execution[T]`, which describes a set of map/reduce operations that when executed return a `Future[T]`. See the [scaladocs for Execution](http://twitter.github.io/scalding/#com.twitter.scalding.Execution) or the [detailed design discussion](https://github.com/twitter/scalding/blob/develop/tutorial/Execution.md) which explains why it works the
+way it does. Below is an example.
 
 ```scala
 val job: Execution[Unit] =
