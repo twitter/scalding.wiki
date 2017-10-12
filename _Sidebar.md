@@ -9,7 +9,7 @@
 
 ## Documentation
 
-* [Scaladocs](http://twitter.github.com/scalding)
+* [Scaladocs](http://twitter.github.com/scalding/api)
 * [[Getting Started]]
   * [[Scalding REPL]]
   * [Alice in Wonderland walkthrough](https://gist.github.com/johnynek/a47699caa62f4f38a3e2)
