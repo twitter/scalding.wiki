@@ -6,6 +6,7 @@
 * [@Scalding on Twitter](http://twitter.com/scalding)
 * [Scalding on Gitter](https://gitter.im/twitter/scalding)
 * [[Frequently Asked Questions]]
+* [[Cookbook!]]
 
 ## Documentation
 
