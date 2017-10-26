@@ -1,0 +1,1 @@
+Recipes that users have found useful when working with Scalding.
